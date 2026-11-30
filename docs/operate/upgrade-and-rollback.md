@@ -4,7 +4,6 @@
 > Written for GTM OS 0.3.2. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/operate/upgrade-and-rollback.html
 
 To move a GTM OS instance to 0.3.2, update the CLI first, then run `gtm upgrade`. The updater takes and checks a database backup before it changes anything, and a failed upgrade goes back by swapping the images. This page covers moving from 0.3.0 or 0.3.1 to 0.3.2. 0.3.2 is not released yet: the commands below name it so you can rehearse, but do not run the real upgrade until the release date is announced.
-
 An upgrade never removes or rewrites your data. Every migration in 0.3.2 only adds columns and tables. The updater refuses any release whose migrations are not additive, and there is no override.
 
 ## Before you start

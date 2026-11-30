@@ -8,7 +8,7 @@ updated: 2026-11-30
 ---
 Qualification is the engine that scores your accounts. It combines how well an account fits your ideal customer profile (ICP) with the signals about it, gives a score from 0 to 100, places the account in a band (Hot, Warm or Cold) and shows the reasons. In 0.3.2 the console shows this engine as Qualification. It used to be shown as Score.
 
-0.3.2 is not released yet. Items marked "From 0.3.2" do not exist on 0.3.1.
+<!-- release-status:start -->0.3.2 is not released yet. <!-- release-status:end -->Items marked "From 0.3.2" do not exist on 0.3.1.
 
 ## The name
 

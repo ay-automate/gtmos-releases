@@ -8,7 +8,7 @@ updated: 2026-11-30
 ---
 GTM OS holds anything that leaves your organization behind switches that only people can loosen, and it needs a person to approve each change. There are three Dry Mode switches (the organization switch, one per engine, and the AI hold), and one approval setting that says whether a second person must approve. This page lists each switch, where it lives, who can flip it and what you see when it holds something.
 
-From 0.3.2 every held message names the engine, the exact switch and where to change it. 0.3.2 is not released yet. On 0.3.1 some messages named the wrong switch: if a message says Dry Mode is on but the organization switch is off, look at the engine switch.
+From 0.3.2 every held message names the engine, the exact switch and where to change it. <!-- release-status:start -->0.3.2 is not released yet. <!-- release-status:end -->On 0.3.1 some messages named the wrong switch: if a message says Dry Mode is on but the organization switch is off, look at the engine switch.
 
 The short rule: an agent can only make things stricter, or propose. A person turns Dry Mode off, sets an engine live, releases the AI hold, approves and signs.
 
