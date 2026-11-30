@@ -423,7 +423,8 @@ ${header({ root: "", active: "" })}
           <li><b>Node 22 or later</b> for the <code>gtm</code> CLI.</li>
           <li><b>Claude Code</b>, which runs the setup with you.</li>
           <li><b>An AI model</b>: a provider key, or a Claude or Codex subscription from 0.3.2.</li>
-          <li><b>A data provider key</b> for signals and enrichment.</li>
+          <li><b>A looot API key</b>: looot is the data provider behind company data, enrichment and signal research.</li>
+          <li><b>A Composio account</b> and its project key (it starts with <code>ak_</code>), to connect your CRM and other apps in Integrations &gt; Apps.</li>
           <li><b>Your CRM</b>, if you have one. It is optional.</li>
         </ul>
       </div>

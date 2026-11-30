@@ -12,6 +12,7 @@ GTM OS is a self-hosted go-to-market system. It is run by a GTM engineer: the pe
 - **Claude Code**, to run the setup command `/setup-gtmos` and to work with GTM OS through MCP. Codex can connect too.
 - **An AI model.** An API key from a model provider (for example OpenRouter or Anthropic), or, from 0.3.2, your own Claude or ChatGPT subscription through the subscription runner. See [Subscription runner](https://ay-automate.github.io/gtmos-releases/operate/subscription-runner.html).
 - **A looot API key.** looot is the data provider behind company data, enrichment and signal research.
+- **A Composio account.** You link it once with its project key (it starts with `ak_`) from the "Link your Composio account" banner in Integrations > Apps. It connects your CRM and about 1,700 other apps. A Connect key (`ck_`) does not work.
 - **A CRM, if you have one** (for example HubSpot). It is optional for the quick start.
 
 ## Two ways in {#two-ways-in}
