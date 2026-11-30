@@ -548,7 +548,7 @@ If you promise a client exclusivity, set it in Settings > Exclusivity: the organ
 
 To move a GTM OS instance to 0.3.2, update the CLI first, then run `gtm upgrade`. The updater takes and checks a database backup before it changes anything, and a failed upgrade goes back by swapping the images. This page covers moving from 0.3.1 to 0.3.2 (from 0.3.0 the updater goes through 0.3.1 first).
 
-An upgrade never removes or rewrites your data. Every migration in 0.3.2 only adds columns and tables. The updater refuses any release whose migrations are not additive, and there is no override.
+An upgrade never removes or rewrites your data. Every migration in 0.3.2 is additive: new tables and columns, with their indexes and checks. The updater refuses any release whose migrations would drop, rename, retype, delete or overwrite data, and there is no override.
 
 ## Before you start
 
@@ -674,7 +674,7 @@ From 0.3.2. The CLI 0.3.1 and older have no `gtm backup` or `gtm restore`. On th
 - A `pg_dump` in custom format of the whole `gtmos` database: every organization, every table, the schema, the grants and the row-level security policies.
 - It is read back with `pg_restore --list` before it counts. An unreadable file is renamed with the ending `.unverified`, and the command fails.
 - A file named `<backup>.meta.json` sits beside it. It records when the backup was taken, the version, and a fingerprint of the master key that sealed your stored credentials. It never holds the key.
-- It holds no secrets: no `GTMOS_MASTER_KEY`, no role passwords, no Postgres password. Stored connection credentials are in it only as ciphertext.
+- It never holds your master key (`GTMOS_MASTER_KEY`), the role passwords or the Postgres password. Your stored connection credentials are in it, sealed with the master key. Keep the key apart from the backup: without it a restore brings your data back but not your connections.
 - It is not encrypted and it holds personal data. Keep the `backups` folder private (files are written readable by you only on Linux and macOS) and move copies off the machine.
 - It is taken while the apps run, so it is consistent as of one moment. It is not point-in-time recovery. Schedule `gtm backup` yourself (cron or Task Scheduler) and copy the files off the host.
 - `gtm upgrade` also takes its own `gtmos-pre-upgrade-<stamp>.dump` before every update and keeps the newest five. You can restore it the same way.
@@ -2738,7 +2738,7 @@ You should see credentials encrypted at rest and never shown again after you sav
 
 ### Upgrade GTM OS {#upgrade}
 
-Goal: move your instance to a newer release without losing anything. **An upgrade never touches, removes or loses your data.** Every release migration only adds (new tables, nullable or defaulted columns, indexes). The updater refuses any release that does not, and there is no override.
+Goal: move your instance to a newer release without losing anything. **An upgrade never touches, removes or loses your data.** Every release migration is additive: new tables, nullable or defaulted columns, and their indexes and checks. The updater refuses any release whose migrations would drop, rename, retype, delete or overwrite data, and there is no override.
 
 #### Which version am I on?
 
@@ -2873,7 +2873,7 @@ gtm backup --out /safe/place/before-change.dump
 
 - The backup is read back before it counts. An unreadable file is renamed `.unverified` and the command fails.
 - The `.meta.json` names the master key the backup needs as a fingerprint, never the key. `gtm backup` exits 3 when the key in your `.env` does not open the database's data keys; the backup is still kept.
-- It **holds no secrets**: no `GTMOS_MASTER_KEY`, no database role passwords, and stored credentials only as ciphertext.
+- It **never holds the master key**: no `GTMOS_MASTER_KEY` and no database role passwords. Your stored credentials are in it, sealed with the master key. Keep the key apart from the backup: without it a restore brings your data back but not your connections.
 - It is **not encrypted** and holds personal data. Keep the `backups` folder private and copy backups off the machine, encrypted.
 - It is a logical dump, consistent as of one moment, not point-in-time recovery. Schedule `gtm backup` yourself (cron, Task Scheduler).
 
@@ -3332,7 +3332,7 @@ gtm doctor --strict             # what is live, unverified, missing
 
 `gtm backup` takes a verified `pg_dump` of the whole database (every organization) into the instance's `backups` folder, reads it back before it counts, and changes nothing. A `.meta.json` next to it names the master key the backup needs as a fingerprint, never the key.
 
-- **Backups hold no secrets.** No `GTMOS_MASTER_KEY`, no role passwords, and stored credentials only as ciphertext. Keep the master key apart from the backup, in your secret store: without it a restore brings back your data but every stored credential is unreadable.
+- **Backups never hold the master key.** No `GTMOS_MASTER_KEY` and no role passwords. Your stored credentials are in them, sealed with the master key. Keep the master key apart from the backup, in your secret store: without it a restore brings back your data but every stored credential is unreadable.
 - **Backups are not encrypted** and hold personal data. Keep the folder private and move copies off the machine.
 - **`gtm restore <file>` never restores over the live database.** It renames the live one to `gtmos_before_restore_<stamp>`, restores into a new one by section, and puts the old one back and restarts the apps if anything fails.
 - An unattended `--yes` restore is refused when the master key differs from the one the backup was sealed with.
@@ -4236,7 +4236,7 @@ When granting, the owner can opt in to wider grants. Each option is off by defau
 
 ### Backups and images
 
-- **Backups hold no secrets.** `gtm backup` writes no master key and no role passwords, and stored credentials only as ciphertext. Keep `GTMOS_MASTER_KEY` apart from the backup. Backups are not encrypted by GTM OS and hold personal data: keep them private and use an encrypted disk for copies. See [Back up and restore](#backup).
+- **Backups never hold the master key.** `gtm backup` writes no master key and no role passwords. Your stored credentials are in the file, sealed with the master key. Keep `GTMOS_MASTER_KEY` apart from the backup. Backups are not encrypted by GTM OS and hold personal data: keep them private and use an encrypted disk for copies. See [Back up and restore](#backup).
 - **Images for two architectures.** From 0.3.2 the four images are published for linux/amd64 and linux/arm64 under one tag. The first run on real arm64 hardware is still to be confirmed.
 
 ## Glossary {#glossary}
@@ -5752,8 +5752,9 @@ gtm restore <file> --yes --force-key-mismatch  # only if you accept losing store
 
 The rules:
 
-- **No secrets in the backup.** It holds no `GTMOS_MASTER_KEY` and no database role passwords, and stored credentials
-  only as ciphertext. The `.meta.json` names the master key the backup needs as a fingerprint, never the key.
+- **The master key is never in the backup.** It holds no `GTMOS_MASTER_KEY` and no database role passwords. Your
+  stored credentials are in it, sealed with the master key. The `.meta.json` names the master key the backup needs as
+  a fingerprint, never the key.
 - **Keep `GTMOS_MASTER_KEY` apart from the backup**, in your secret store, and never lose it. Without it, a restore
   brings back all your data but every stored credential (connections, OAuth tokens, single sign-on) is unreadable.
   `gtm backup` exits 3 when the key in your `.env` does not open the database's data keys; the backup is still kept.
@@ -6992,7 +6993,7 @@ Members see: `Background work is off. Some tasks will wait until it is started.`
 
 Exit code 3. Before it: `WARNING: GTMOS_MASTER_KEY fingerprint <a> differs from the backup's <b>: restored credentials will NOT open with it.`
 
-**Why:** the backup holds no secrets. Stored credentials open only with the master key the backup was made with.
+**Why:** the backup never holds the master key. Your stored credentials are in it, sealed with the master key the backup was made with, and only that key opens them.
 
 **Fix it**
 
@@ -7263,7 +7264,7 @@ Update the CLI first (`npm i -g @gtmos/cli@latest`), take a backup (`gtm backup`
 
 ### Will an upgrade touch my data? {#will-an-upgrade-touch-my-data}
 
-Release migrations only add tables and columns. Nothing you stored is dropped or rewritten. A failed upgrade rolls back by swapping the images back, never by restoring the database. After an upgrade to 0.3.2, the first rescan re-scores every scored account once.
+Release migrations are additive: new tables and columns, with their indexes and checks. The updater refuses any release whose migrations would drop, rename, retype, delete or overwrite data, so nothing you stored is dropped or rewritten. A failed upgrade rolls back by swapping the images back, never by restoring the database. After an upgrade to 0.3.2, the first rescan re-scores every scored account once.
 
 ### Why is my enrichment run "Queued"? {#why-is-my-enrichment-run-queued}
 

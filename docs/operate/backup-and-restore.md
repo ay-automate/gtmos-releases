@@ -14,7 +14,7 @@ From 0.3.2. The CLI 0.3.1 and older have no `gtm backup` or `gtm restore`. On th
 - A `pg_dump` in custom format of the whole `gtmos` database: every organization, every table, the schema, the grants and the row-level security policies.
 - It is read back with `pg_restore --list` before it counts. An unreadable file is renamed with the ending `.unverified`, and the command fails.
 - A file named `<backup>.meta.json` sits beside it. It records when the backup was taken, the version, and a fingerprint of the master key that sealed your stored credentials. It never holds the key.
-- It holds no secrets: no `GTMOS_MASTER_KEY`, no role passwords, no Postgres password. Stored connection credentials are in it only as ciphertext.
+- It never holds your master key (`GTMOS_MASTER_KEY`), the role passwords or the Postgres password. Your stored connection credentials are in it, sealed with the master key. Keep the key apart from the backup: without it a restore brings your data back but not your connections.
 - It is not encrypted and it holds personal data. Keep the `backups` folder private (files are written readable by you only on Linux and macOS) and move copies off the machine.
 - It is taken while the apps run, so it is consistent as of one moment. It is not point-in-time recovery. Schedule `gtm backup` yourself (cron or Task Scheduler) and copy the files off the host.
 - `gtm upgrade` also takes its own `gtmos-pre-upgrade-<stamp>.dump` before every update and keeps the newest five. You can restore it the same way.

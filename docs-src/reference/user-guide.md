@@ -1426,7 +1426,7 @@ You should see credentials encrypted at rest and never shown again after you sav
 
 ### Upgrade GTM OS {#upgrade}
 
-Goal: move your instance to a newer release without losing anything. **An upgrade never touches, removes or loses your data.** Every release migration only adds (new tables, nullable or defaulted columns, indexes). The updater refuses any release that does not, and there is no override.
+Goal: move your instance to a newer release without losing anything. **An upgrade never touches, removes or loses your data.** Every release migration is additive: new tables, nullable or defaulted columns, and their indexes and checks. The updater refuses any release whose migrations would drop, rename, retype, delete or overwrite data, and there is no override.
 
 #### Which version am I on?
 
@@ -1561,7 +1561,7 @@ gtm backup --out /safe/place/before-change.dump
 
 - The backup is read back before it counts. An unreadable file is renamed `.unverified` and the command fails.
 - The `.meta.json` names the master key the backup needs as a fingerprint, never the key. `gtm backup` exits 3 when the key in your `.env` does not open the database's data keys; the backup is still kept.
-- It **holds no secrets**: no `GTMOS_MASTER_KEY`, no database role passwords, and stored credentials only as ciphertext.
+- It **never holds the master key**: no `GTMOS_MASTER_KEY` and no database role passwords. Your stored credentials are in it, sealed with the master key. Keep the key apart from the backup: without it a restore brings your data back but not your connections.
 - It is **not encrypted** and holds personal data. Keep the `backups` folder private and copy backups off the machine, encrypted.
 - It is a logical dump, consistent as of one moment, not point-in-time recovery. Schedule `gtm backup` yourself (cron, Task Scheduler).
 

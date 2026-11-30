@@ -985,7 +985,7 @@ Members see: `Background work is off. Some tasks will wait until it is started.`
 
 Exit code 3. Before it: `WARNING: GTMOS_MASTER_KEY fingerprint <a> differs from the backup's <b>: restored credentials will NOT open with it.`
 
-**Why:** the backup holds no secrets. Stored credentials open only with the master key the backup was made with.
+**Why:** the backup never holds the master key. Your stored credentials are in it, sealed with the master key the backup was made with, and only that key opens them.
 
 **Fix it**
 

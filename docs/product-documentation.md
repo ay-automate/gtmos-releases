@@ -103,7 +103,7 @@ gtm doctor --strict             # what is live, unverified, missing
 
 `gtm backup` takes a verified `pg_dump` of the whole database (every organization) into the instance's `backups` folder, reads it back before it counts, and changes nothing. A `.meta.json` next to it names the master key the backup needs as a fingerprint, never the key.
 
-- **Backups hold no secrets.** No `GTMOS_MASTER_KEY`, no role passwords, and stored credentials only as ciphertext. Keep the master key apart from the backup, in your secret store: without it a restore brings back your data but every stored credential is unreadable.
+- **Backups never hold the master key.** No `GTMOS_MASTER_KEY` and no role passwords. Your stored credentials are in them, sealed with the master key. Keep the master key apart from the backup, in your secret store: without it a restore brings back your data but every stored credential is unreadable.
 - **Backups are not encrypted** and hold personal data. Keep the folder private and move copies off the machine.
 - **`gtm restore <file>` never restores over the live database.** It renames the live one to `gtmos_before_restore_<stamp>`, restores into a new one by section, and puts the old one back and restarts the apps if anything fails.
 - An unattended `--yes` restore is refused when the master key differs from the one the backup was sealed with.
@@ -1007,7 +1007,7 @@ When granting, the owner can opt in to wider grants. Each option is off by defau
 
 ### Backups and images
 
-- **Backups hold no secrets.** `gtm backup` writes no master key and no role passwords, and stored credentials only as ciphertext. Keep `GTMOS_MASTER_KEY` apart from the backup. Backups are not encrypted by GTM OS and hold personal data: keep them private and use an encrypted disk for copies. See [Back up and restore](#backup).
+- **Backups never hold the master key.** `gtm backup` writes no master key and no role passwords. Your stored credentials are in the file, sealed with the master key. Keep `GTMOS_MASTER_KEY` apart from the backup. Backups are not encrypted by GTM OS and hold personal data: keep them private and use an encrypted disk for copies. See [Back up and restore](#backup).
 - **Images for two architectures.** From 0.3.2 the four images are published for linux/amd64 and linux/arm64 under one tag. The first run on real arm64 hardware is still to be confirmed.
 
 ## Glossary {#glossary}

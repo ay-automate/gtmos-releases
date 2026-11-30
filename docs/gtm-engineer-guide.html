@@ -936,8 +936,9 @@ gtm restore backups/gtmos-backup-&lt;stamp&gt;.dump  # asks you to type the data
 gtm restore &lt;file&gt; --yes                       # unattended
 gtm restore &lt;file&gt; --yes --force-key-mismatch  # only if you accept losing stored credentials</code><button class="copy" type="button" data-copy="gtm backup                                     # verified pg_dump of every organization into &lt;dir&gt;/backups/ (+ .meta.json); changes nothing&#10;gtm backup --out /safe/place/before-change.dump&#10;gtm restore backups/gtmos-backup-&lt;stamp&gt;.dump  # asks you to type the database name&#10;gtm restore &lt;file&gt; --yes                       # unattended&#10;gtm restore &lt;file&gt; --yes --force-key-mismatch  # only if you accept losing stored credentials" aria-label="Copy code">Copy</button></pre>
 <p>The rules:</p>
-<ul><li><strong>No secrets in the backup.</strong> It holds no <code>GTMOS_MASTER_KEY</code> and no database role passwords, and stored credentials
-only as ciphertext. The <code>.meta.json</code> names the master key the backup needs as a fingerprint, never the key.</li><li><strong>Keep <code>GTMOS_MASTER_KEY</code> apart from the backup</strong>, in your secret store, and never lose it. Without it, a restore
+<ul><li><strong>The master key is never in the backup.</strong> It holds no <code>GTMOS_MASTER_KEY</code> and no database role passwords. Your
+stored credentials are in it, sealed with the master key. The <code>.meta.json</code> names the master key the backup needs as
+a fingerprint, never the key.</li><li><strong>Keep <code>GTMOS_MASTER_KEY</code> apart from the backup</strong>, in your secret store, and never lose it. Without it, a restore
 brings back all your data but every stored credential (connections, OAuth tokens, single sign-on) is unreadable.
 <code>gtm backup</code> exits 3 when the key in your <code>.env</code> does not open the database's data keys; the backup is still kept.</li><li><strong>A backup is verified before it counts.</strong> It is read back, and an unreadable file is renamed <code>.unverified</code> and the
 command fails.</li><li><strong>The live database is never overwritten.</strong> <code>gtm restore</code> stops the apps, renames the live database to

@@ -1381,8 +1381,9 @@ gtm restore <file> --yes --force-key-mismatch  # only if you accept losing store
 
 The rules:
 
-- **No secrets in the backup.** It holds no `GTMOS_MASTER_KEY` and no database role passwords, and stored credentials
-  only as ciphertext. The `.meta.json` names the master key the backup needs as a fingerprint, never the key.
+- **The master key is never in the backup.** It holds no `GTMOS_MASTER_KEY` and no database role passwords. Your
+  stored credentials are in it, sealed with the master key. The `.meta.json` names the master key the backup needs as
+  a fingerprint, never the key.
 - **Keep `GTMOS_MASTER_KEY` apart from the backup**, in your secret store, and never lose it. Without it, a restore
   brings back all your data but every stored credential (connections, OAuth tokens, single sign-on) is unreadable.
   `gtm backup` exits 3 when the key in your `.env` does not open the database's data keys; the backup is still kept.

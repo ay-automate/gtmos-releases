@@ -5,7 +5,7 @@
 
 To move a GTM OS instance to 0.3.2, update the CLI first, then run `gtm upgrade`. The updater takes and checks a database backup before it changes anything, and a failed upgrade goes back by swapping the images. This page covers moving from 0.3.1 to 0.3.2 (from 0.3.0 the updater goes through 0.3.1 first).
 
-An upgrade never removes or rewrites your data. Every migration in 0.3.2 only adds columns and tables. The updater refuses any release whose migrations are not additive, and there is no override.
+An upgrade never removes or rewrites your data. Every migration in 0.3.2 is additive: new tables and columns, with their indexes and checks. The updater refuses any release whose migrations would drop, rename, retype, delete or overwrite data, and there is no override.
 
 ## Before you start
 

@@ -107,7 +107,7 @@ Update the CLI first (`npm i -g @gtmos/cli@latest`), take a backup (`gtm backup`
 
 ### Will an upgrade touch my data? {#will-an-upgrade-touch-my-data}
 
-Release migrations only add tables and columns. Nothing you stored is dropped or rewritten. A failed upgrade rolls back by swapping the images back, never by restoring the database. After an upgrade to 0.3.2, the first rescan re-scores every scored account once.
+Release migrations are additive: new tables and columns, with their indexes and checks. The updater refuses any release whose migrations would drop, rename, retype, delete or overwrite data, so nothing you stored is dropped or rewritten. A failed upgrade rolls back by swapping the images back, never by restoring the database. After an upgrade to 0.3.2, the first rescan re-scores every scored account once.
 
 ### Why is my enrichment run "Queued"? {#why-is-my-enrichment-run-queued}
 
