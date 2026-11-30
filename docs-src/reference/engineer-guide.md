@@ -1456,13 +1456,16 @@ so do not remove them until you are sure. Use `docker compose` as above, not `gt
 again from the installed CLI. Then run `gtm upgrade --check` to confirm which release your instance runs. Restoring a
 backup with `gtm restore` is the last resort, for data damaged by something other than the upgrade.
 
+Before you roll back from 0.3.2 to 0.3.1 or 0.3.0, read the runs with `enrichment.list_runs` and wait until no run is `queued` or `running`: 0.3.2 stores an unfinished enrichment run without a finish time, and the older release cannot read it, so its enrichment run listing fails. The rollback check does not warn about this on 0.3.2. A run whose worker stopped can stay `queued` or `running` until the next run of that record type starts, which first marks it failed. So if a run's `updatedAt` is more than 20 minutes old, start a new run of that record type with the worker running, wait for it to finish, read the list again, then roll back. From 0.3.3 this is fixed. If you already rolled back and the enrichment run listing fails, open an issue at https://github.com/ay-automate/gtmos-releases/issues with the message you see and the output of `gtm upgrade --check`.
+
 A configuration change is rolled back separately: `gtm rollback <kind> <key> --to-version <n> [--env <env>]` proposes
 it. See [Upgrade and roll back](../operate/upgrade-and-rollback.md), and
 [Images and architectures](../operate/images-and-architectures.md) for an arm64 host.
 
 > [!CHANGED] From 0.3.2
 > Moving to 0.3.2 runs eight migrations, all additive. Enrichment over more than two records needs the worker on the
-> same version. Rolling back is an image swap to 0.3.1 that never restores the database. The first rescan after the
+> same version. Rolling back is an image swap to 0.3.1 that never restores the database; wait until no enrichment run
+> is queued or running first (see above). The first rescan after the
 > update re-scores every scored account once. The full list is in the [0.3.2 release notes](../release-0.3.2.html).
 
 ### Troubleshooting {#ch16}

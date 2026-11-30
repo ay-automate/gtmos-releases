@@ -982,11 +982,13 @@ database. The previous images must still be available (in the local cache, or pu
 so do not remove them until you are sure. Use <code>docker compose</code> as above, not <code>gtm up</code>, which writes the compose file
 again from the installed CLI. Then run <code>gtm upgrade --check</code> to confirm which release your instance runs. Restoring a
 backup with <code>gtm restore</code> is the last resort, for data damaged by something other than the upgrade.</p>
+<p>Before you roll back from 0.3.2 to 0.3.1 or 0.3.0, read the runs with <code>enrichment.list_runs</code> and wait until no run is <code>queued</code> or <code>running</code>: 0.3.2 stores an unfinished enrichment run without a finish time, and the older release cannot read it, so its enrichment run listing fails. The rollback check does not warn about this on 0.3.2. A run whose worker stopped can stay <code>queued</code> or <code>running</code> until the next run of that record type starts, which first marks it failed. So if a run's <code>updatedAt</code> is more than 20 minutes old, start a new run of that record type with the worker running, wait for it to finish, read the list again, then roll back. From 0.3.3 this is fixed. If you already rolled back and the enrichment run listing fails, open an issue at <a href="https://github.com/ay-automate/gtmos-releases/issues" rel="noopener">https://github.com/ay-automate/gtmos-releases/issues</a> with the message you see and the output of <code>gtm upgrade --check</code>.</p>
 <p>A configuration change is rolled back separately: <code>gtm rollback &lt;kind&gt; &lt;key&gt; --to-version &lt;n&gt; [--env &lt;env&gt;]</code> proposes
 it. See <a href="operate/upgrade-and-rollback.html">Upgrade and roll back</a>, and
 <a href="operate/images-and-architectures.html">Images and architectures</a> for an arm64 host.</p>
 <aside class="callout callout-changed" role="note" aria-label="From 0.3.2"><p class="callout-title">From 0.3.2</p><p>Moving to 0.3.2 runs eight migrations, all additive. Enrichment over more than two records needs the worker on the
-same version. Rolling back is an image swap to 0.3.1 that never restores the database. The first rescan after the
+same version. Rolling back is an image swap to 0.3.1 that never restores the database; wait until no enrichment run
+is queued or running first (see above). The first rescan after the
 update re-scores every scored account once. The full list is in the <a href="release-0.3.2.html">0.3.2 release notes</a>.</p></aside>
 <h3 id="ch16">Troubleshooting<a class="anchor" href="#ch16" aria-label="Link to this section"></a></h3>
 <p>Operation errors carry one of these codes plus a remediation. Read the remediation first: it usually names the exact

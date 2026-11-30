@@ -86,11 +86,11 @@ Done when: `gtm upgrade --check` shows the version you had before, and `docker c
 
 ### When an upgrade worked but you want the old release back
 
-1. **Let enrichment runs finish.** In 0.3.2 an enrichment run that is queued or running is stored without a finish time, and 0.3.1 cannot read it: after the rollback its enrichment run listing fails. Read the runs with `enrichment.list_runs` and wait until no run is `queued` or `running`. The check in the next step does not warn about this on 0.3.2. From 0.3.3 this is fixed.
+1. **Let enrichment runs finish.** In 0.3.2 an enrichment run that is queued or running is stored without a finish time, and 0.3.1 or 0.3.0 cannot read it: after the rollback its enrichment run listing fails. Read the runs with `enrichment.list_runs` and wait until no run is `queued` or `running`. The check in the next step does not warn about this on 0.3.2. A run whose worker stopped can stay `queued` or `running` until the next run of that record type starts, which first marks it failed. So if a run's `updatedAt` is more than 20 minutes old, start a new run of that record type with the worker running, wait for it to finish, read the list again, then roll back. From 0.3.3 this is fixed.
 
    Done when: no enrichment run is `queued` or `running`.
 
-   If you already rolled back and the enrichment run listing fails on 0.3.1, open an issue at https://github.com/ay-automate/gtmos-releases/issues with the message you see and the output of `gtm upgrade --check`.
+   If you already rolled back and the enrichment run listing fails, open an issue at https://github.com/ay-automate/gtmos-releases/issues with the message you see and the output of `gtm upgrade --check`.
 
 2. **Check that you may go back.** This is read only.
 

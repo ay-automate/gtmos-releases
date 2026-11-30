@@ -1476,6 +1476,8 @@ The upgrade's backup is a database dump only. It is not a copy of the Docker vol
   ```
 
   It runs a read-only check, stops the api, worker, mcp and console, checks again, then restores the upgrade's own `.env` and `docker-compose.yml` copies and starts. `gtm upgrade --rollback-check <version>` runs the check alone. The previous images must still be in the local cache or on the registry, so do not remove old images until you are sure.
+
+  Before you roll back from 0.3.2 to 0.3.1 or 0.3.0, read the runs with `enrichment.list_runs` and wait until no run is `queued` or `running`: 0.3.2 stores an unfinished enrichment run without a finish time, and the older release cannot read it, so its enrichment run listing fails. The rollback check does not warn about this on 0.3.2. A run whose worker stopped can stay `queued` or `running` until the next run of that record type starts, which first marks it failed. So if a run's `updatedAt` is more than 20 minutes old, start a new run of that record type with the worker running, wait for it to finish, read the list again, then roll back. From 0.3.3 this is fixed. If you already rolled back and the enrichment run listing fails, open an issue at https://github.com/ay-automate/gtmos-releases/issues with the message you see and the output of `gtm upgrade --check`.
 - **Restoring a backup** is the last resort for damaged data, never part of an upgrade: `gtm restore <file>` (see [Backup](#backup)).
 
 #### Moving to 0.3.2 from 0.3.1 {#upgrade-032}
@@ -1492,7 +1494,7 @@ Once `gtm upgrade --check` offers 0.3.2, follow the steps above. Read these firs
 - **Signal dates are checked everywhere**, and a two-language market no longer defaults to its first language.
 - **Existing orgs keep the enrichment binding they applied.** Re-apply the blueprint to pick up the new headcount mapping.
 - **Eight additive migrations**: new columns on the enrichment run, the agent record, the worker heartbeat, the instance state row and the HubSpot completeness snapshot, and three new tables. Nothing you stored changes.
-- **Going back** swaps the images to 0.3.1 and keeps the added columns and tables.
+- **Going back** swaps the images to 0.3.1 and keeps the added columns and tables. Wait until no enrichment run is `queued` or `running` first: 0.3.1 cannot read an unfinished 0.3.2 run (see Roll back above). From 0.3.3 this is fixed.
 
 Full notes: [GTM OS 0.3.2](https://ay-automate.github.io/gtmos-releases/release-0.3.2.html).
 
@@ -1559,7 +1561,7 @@ gtm backup --out /safe/place/before-change.dump
 - It is **not encrypted** and holds personal data. Keep the `backups` folder private and copy backups off the machine, encrypted.
 - It is a logical dump, consistent as of one moment, not point-in-time recovery. Schedule `gtm backup` yourself (cron, Task Scheduler).
 
-Every `gtm upgrade` also takes and rehearses a `gtmos-pre-upgrade-<stamp>.dump`, and keeps `.env.pre-upgrade-<stamp>` and `docker-compose.yml.pre-upgrade-<stamp>` beside it. The newest five are kept. It can be restored the same way.
+Every `gtm upgrade` also takes and rehearses a `gtmos-pre-upgrade-<stamp>.dump`, and keeps `.env.pre-upgrade-<stamp>` and `docker-compose.yml.pre-upgrade-<stamp>` beside it. The newest five are kept. It can be restored the same way, but on 0.3.2 without `--yes`: its `.meta.json` lacks the master key details, so `gtm restore <file> --yes` is refused with exit code 3 and changes nothing. From 0.3.3 this is fixed.
 
 #### Keep the master key apart
 
