@@ -11,7 +11,7 @@ Do these steps in this order. Each one has three parts: **What to do** (in the c
 
 Two rules hold in every step. Your agent never handles a secret: it sends you to the page that takes the key. And by default your agent proposes while a person approves, signs, and loosens a safety switch.
 
-Console paths read like Settings > Safety. Labels are in quotes. Pages are written for 0.3.2, which is not released yet. A "From 0.3.2" box says what 0.3.1 does instead.
+Console paths read like Settings > Safety. Labels are in quotes. Pages are written for 0.3.2<!-- release-status:start -->, which is not released yet<!-- release-status:end -->. A "From 0.3.2" box says what 0.3.1 does instead.
 
 > [!CHANGED] From 0.3.2
 > Setup is one rail of eight items: Welcome, Connect your AI, Your company, Starting point, Connect your data, Your definitions, Rules and people, Build and launch. In 0.3.1 the rail reads AI model, Welcome, Connect your data, Your definitions, Rules and who approves what, The build, First motion and 90 days.

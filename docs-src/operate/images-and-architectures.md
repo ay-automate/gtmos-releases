@@ -9,7 +9,7 @@ updated: 2026-11-30
 ---
 From 0.3.2, the four GTM OS images (`gtmos-api`, `gtmos-worker`, `gtmos-mcp` and `gtmos-console`) are built for linux/amd64 and linux/arm64 and published as one multi-architecture tag each. A host with an Intel or AMD processor, or an Apple Silicon or Linux arm64 host, pulls the matching build from the same tag. 0.3.1 and older images are amd64 only.
 
-One thing is not confirmed yet: arm64 has not been run on real arm64 hardware. It was proven under emulation on the mcp image only. Treat arm64 as built and checked, not yet confirmed in daily use. 0.3.2 is not released yet, so the tags below do not exist until the release date is announced.
+One thing is not confirmed yet: arm64 has not been run on real arm64 hardware. It was proven under emulation on the mcp image only. Treat arm64 as built and checked, not yet confirmed in daily use.<!-- release-status:start --> 0.3.2 is not released yet, so the tags below do not exist until the release date is announced.<!-- release-status:end -->
 
 ## What is published
 
