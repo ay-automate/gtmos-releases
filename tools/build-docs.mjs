@@ -352,7 +352,7 @@ function renderHome() {
     ? `Docs written for GTM OS ${esc(docsVersion)}, which is not released yet. The latest release is ${esc(latestPublished)}; pages say what changes from ${esc(docsVersion)}.`
     : `Docs for GTM OS ${esc(docsVersion)}.`;
   const cards = SITE.sections.map((s) => `<a class="card linkcard" href="${s.key}/index.html"><h3>${esc(s.label)}</h3><p>${esc(s.blurb)}</p></a>`).join("\n        ");
-  const description = "GTM OS is a self-hosted operating system for go-to-market: one record of who you sell to, engines that do the work, and agents that act within what a person approved.";
+  const description = "GTM OS is a self-hosted go-to-market operating system for GTM engineers. AI agents find signals, score accounts and draft outreach, human-approved by default.";
   const ld = [
     { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "GTM OS", applicationCategory: "BusinessApplication", operatingSystem: "macOS, Windows, Linux (Docker)", softwareVersion: latestPublished, description, url: SITE.base, downloadUrl: "https://www.npmjs.com/package/@gtmos/cli", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
     { "@context": "https://schema.org", "@type": "WebSite", name: "GTM OS documentation", url: SITE.base, inLanguage: "en" },
@@ -537,7 +537,7 @@ ${footer({ root })}`;
 emit("releases/index.html", renderReleases());
 
 /* ------------------------------------------------------------------- 404 */
-emit("404.html", `${head({ title: "Page not found", description: "This page does not exist. Search the GTM OS docs, or start from the home page and the section list.", path: "404.html", root: SITE.base, noindex: true })}
+emit("404.html", `${head({ title: "Page not found", description: "This page does not exist. Search the GTM OS docs, or start again from the home page and pick a section: Start, Setup, Operate, Engines or Help.", path: "404.html", root: SITE.base, noindex: true })}
 ${header({ root: SITE.base })}
 
 <main id="main">
@@ -562,7 +562,7 @@ for (const [file, o] of [
   ["videos/index.html", { title: "Video series", fullTitle: "GTM OS video series", body: 'data-page="series"', crumbs: [{ name: "GTM OS", path: "index.html" }, { name: "Videos", path: "videos/index.html" }],
     description: "A video series in six parts that takes you from install to a trusted, running GTM system. Each clip shows the console and the prompt to ask your agent." }],
   ["videos/watch.html", { title: "Watch a clip", fullTitle: "Watch a clip | GTM OS video series", body: 'data-page="watch"', crumbs: [{ name: "GTM OS", path: "index.html" }, { name: "Videos", path: "videos/index.html" }],
-    description: "A clip from the GTM OS video series, with captions, a transcript and the prompts to ask your agent." }],
+    description: "Watch a clip from the GTM OS video series, with captions, a full transcript and the exact prompts to ask your AI agent in Claude Code." }],
 ]) {
   const cur = readFileSync(join(OUT, file), "utf8");
   const main = (cur.match(/<main id="main">[\s\S]*?<\/main>/) || [])[0];
@@ -712,6 +712,15 @@ for (const [path, content] of outputs) scan(`docs/${path} (generated)`, content,
 const handWritten = ["README.md", ...readdirSync(join(REPO, "releases")).filter((f) => f.endsWith(".md")).map((f) => `releases/${f}`), "docs/videos/videos.json", "docs/videos/README.md", "docs/videos/videos.js",
   ...readdirSync(OUT).filter((f) => f.endsWith(".html") && !outputs.has(f)).map((f) => `docs/${f}`)];
 for (const f of handWritten) if (existsSync(join(REPO, f))) scan(f, readFileSync(join(REPO, f), "utf8"));
+
+/* Every generated HTML page carries a search description of 110 to 160 characters. */
+for (const [path, content] of outputs) {
+  if (!path.endsWith(".html")) continue;
+  const m = content.match(/<meta name="description" content="([^"]*)"/);
+  if (!m) { problem(`docs/${path} (generated)`, "no meta description"); continue; }
+  const text = m[1].replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+  if (text.length < 110 || text.length > 160) problem(`docs/${path} (generated)`, `meta description is ${text.length} characters (110 to 160)`);
+}
 
 /* ------------------------------------------------------- write or compare */
 const stale = [];
