@@ -86,8 +86,5 @@ What you should see, in shape:
 - Promoting the signed ones takes one approval. See Environments.
 
 Example responses are simplified and use fake data. The agent can draft, validate, preview and propose. Approving and signing stay with people.
-- Rewrite note: the narration says an engine uses the signed version in the call's environment and ignores an unsigned draft, falling back to its default (inventory section 11). Confirm on a draft-only definition.
-- Rewrite note: the narration says gtm plan writes nothing and gtm check exits non zero on drift (previous script). Confirm both on the published CLI.
-- Rewrite note: the narration says the audit log records every step and a rollback proposal needs a second person (previous script). Confirm the audit log wording.
 
 Next clip: Your ICP and scoring model.

@@ -69,10 +69,13 @@ let problems = 0;
 const bad = (m) => { problems++; console.error("PROBLEM  " + m); };
 const note = (m) => console.log(m);
 
-/* Storyboard transcripts end with production notes for the people who make the clips ("To verify before
- * recording", "Where to click", "Console paths"). They are not for viewers and must never be published.
- * stripInternalNotes removes those sections and keeps the closing "Next clip:" line. */
+/* Storyboard transcripts carry production notes for the people who make the clips: whole sections ("To verify
+ * before recording", "Where to click", "Console paths"), "Rewrite note:" bullets, and lines that point at
+ * documents of the private product repo ("docs/SELF-HOST.md"). They are not for viewers and must never be
+ * published. stripInternalNotes removes them and keeps the closing "Next clip:" line. */
 const INTERNAL_SECTION = /^##\s+(to verify before recording|where to click|console paths)\s*$/i;
+const INTERNAL_LINE = [/^\s*-\s*rewrite note:/i, /\bdocs\/[A-Z][A-Z0-9_-]*\.md\b/];
+const isInternalLine = (line) => INTERNAL_LINE.some((re) => re.test(line));
 function stripInternalNotes(text) {
   const lines = text.replace(/\r/g, "").split("\n");
   const out = [];
@@ -81,13 +84,14 @@ function stripInternalNotes(text) {
   for (const line of lines) {
     if (/^#{1,2}\s/.test(line)) skipping = INTERNAL_SECTION.test(line);
     if (skipping) { if (/^Next clip:/.test(line)) tail.push(line); continue; }
+    if (isInternalLine(line)) continue;
     out.push(line);
   }
   while (out.length && !out[out.length - 1].trim()) out.pop();
   if (tail.length) out.push("", ...tail);
-  return out.join("\n") + "\n";
+  return out.join("\n").replace(/\n{3,}/g, "\n\n") + "\n";
 }
-const hasInternalNotes = (text) => text.split(/\r?\n/).some((l) => INTERNAL_SECTION.test(l));
+const hasInternalNotes = (text) => text.split(/\r?\n/).some((l) => INTERNAL_SECTION.test(l) || isInternalLine(l));
 
 /* ------------------------------------------------------------------ check */
 function check() {

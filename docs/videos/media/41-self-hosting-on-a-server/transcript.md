@@ -64,6 +64,4 @@ Your instance now sits on your own domain over HTTPS. It's closed to everything 
 
 - "Is this instance ready, and what is missing?"
 
-This clip is a command line tutorial; the agent path is a readiness check over MCP. Everything else here runs in a terminal on the server. The console has no server-install path: the CLI and docs/SELF-HOST.md are the real path for this clip.
-
 Next clip: Upgrading.

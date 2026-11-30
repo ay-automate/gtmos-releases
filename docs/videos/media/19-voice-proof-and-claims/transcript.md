@@ -84,7 +84,5 @@ What you should see, in shape:
 - A person approves or rejects each one in Settings > Proof library > Customer language.
 
 Example responses are simplified and use fake data. The agent can add proof, extract claims and propose activation. It cannot approve an activation, set the claims policy or approve a phrase.
-- Rewrite note: the narration says the claims check covers outreach messages and sequence steps, SEO page publishes, and meeting invites and cancellation notes, and that archived or expired proof between approval and send fails the send (inventory section 13, claims gate).
-- Rewrite note: the stakes scene is a hypothetical (an agent drafting a first touch with an unproved result). Do not show a real customer name; Northwind is the fake demo account.
 
 Next clip: Consent, suppression and privacy.
