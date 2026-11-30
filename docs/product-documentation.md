@@ -806,7 +806,7 @@ Outside agents (Claude Code, Codex, any MCP client) reach connected apps only th
 - Two built-in agents, `seo-analyst` and `provider-policy-manager`, read needs and propose provider policy; every figure they give carries its need, provider, account and read time. Perplexity and your own OpenAI-compatible endpoint are model connections; a private-address endpoint is refused by default once the installation holds more than one organization (`GTMOS_CUSTOM_MODEL_PRIVATE`).
 
 > [!CHANGED] From 0.3.2
-> Agent keys read granted apps' read-only tools by default, and `connections.test` and `connections.preflight` also run directly for model provider connections. On 0.3.1 an agent key holding an app's grant could be refused a read because of the app's category (`agent_denied_tool`): an owner or admin, signed in as a person, sets the tool policy for that tool in Integrations (`integrations.tool_policy.set`).
+> Agent keys read granted apps' read-only tools by default, and `connections.test` and `connections.preflight` also run directly for model provider connections. On 0.3.1 an agent key holding an app's grant could be refused a read because of the app's category (`agent_denied_tool`): an owner or admin, signed in as a person, calls `integrations.tool_policy.set` for that tool. The console cannot do this: its tool editor sets only the effect class and on or off.
 
 ### Per-org MCP servers
 

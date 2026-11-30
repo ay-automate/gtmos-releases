@@ -94,7 +94,7 @@ If you run 0.3.1, these still apply to you until you upgrade.
    Organization Dry Mode off does not make engines live. Check Settings > Safety > Engines. See [Dry Mode and approvals](../governance/dry-mode-and-approvals.md).
 
 3. **An agent key could not read tools it was granted.**
-   For example the HubSpot pipeline stages were refused with `agent_denied_tool` and the text `its app is in the category "<category>"`. Workaround on 0.3.1: an owner or admin, signed in as a person, sets the tool policy for that tool in Integrations. From 0.3.2 a key that holds an app's grant can read that app's read-only tools. Egress, search, scrape, model, enrichment and people-data categories stay denied.
+   For example the HubSpot pipeline stages were refused with `agent_denied_tool` and the text `its app is in the category "<category>"`. Workaround on 0.3.1: an owner or admin, signed in as a person, calls `integrations.tool_policy.set` for that tool. The console cannot do this: its tool editor sets only the effect class and on or off. From 0.3.2 a key that holds an app's grant can read that app's read-only tools. Egress, search, scrape, model, enrichment and people-data categories stay denied.
 
 4. **Scanned signals did not show in the feed.**
    A scan creates unverified signals. Under Strict they are held until a person verifies them on Signals > Review. On 0.3.1 an agent or MCP client sees an empty feed, so use the console. From 0.3.2 the feed and review queue list them for every caller.

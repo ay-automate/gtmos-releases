@@ -448,8 +448,10 @@ Goal: real emails can go out, only through an approved lane and a bound mailbox.
 4. **Activate the lane.** **Engines > Outreach**, **Write a draft**: the **Sending lanes** panel in that drawer has **Activate lane** (with an optional DKIM selector; Resend uses `resend`). Or:
 
    ```bash
-   gtm lane activate <laneKey> --env prod
+   gtm lane activate <laneKey> --env <envId>
    ```
+
+   `<envId>` is the environment's id, not its name: read it with `env.list`.
 
    A different person approves and executes it in Approvals (you, when you approve your own changes).
 5. **Mailbox.** Bind it when you send: pick it in **Sending mailbox** in the draft drawer or on a new sequence.
@@ -555,7 +557,7 @@ You should see **gtmos** connected in `/mcp`. The agent's first call is usually 
 Presets are `full-gtm-engineer`, `strategist`, `revops`, `sales`, `read-write` and `read-only`. Codex and other clients default to `record.read`, `record.write`, `engine.configure`. Choose the Full GTM engineer preset if they should manage connections too.
 
 > [!CHANGED] From 0.3.2
-> An agent key that holds an app's grant can read that app's proven read-only tools whatever the app's category label says. Writes, destructive and unclassified tools, tools that reach an address, free text sent to a search tool, and the people-data, enrichment, lead generation, web search, scrape, browser and model categories stay refused. On 0.3.1 such reads are refused with `agent_denied_tool` ("its app is in the category ..."): an owner or admin signs in and sets the tool policy for that tool in Integrations, which is a person's decision.
+> An agent key that holds an app's grant can read that app's proven read-only tools whatever the app's category label says. Writes, destructive and unclassified tools, tools that reach an address, free text sent to a search tool, and the people-data, enrichment, lead generation, web search, scrape, browser and model categories stay refused. On 0.3.1 such reads are refused with `agent_denied_tool` ("its app is in the category ..."): an owner or admin, signed in as a person, calls `integrations.tool_policy.set` for that tool, which is a person's decision. The console cannot do this: its tool editor sets only the effect class and on or off.
 
 Common errors:
 
@@ -1631,7 +1633,7 @@ Errors carry a `remediation` field: read it first. If nothing matches, ask your 
 | "No data source has been connected yet." while a CRM is live | On 0.3.1, open the app in **Integrations > Apps** and run **Sync now**. Fixed in 0.3.2. |
 | The signal scan says "Web research is not connected, so nothing was scanned" although looot is connected in the console | On 0.3.1, also put `LOOOT_TOKEN` in `.env` and recreate the api, worker and mcp containers. From 0.3.2 the console key is enough. |
 | An agent or MCP client sees no signals | Under Strict, unverified signals wait for a person. On 0.3.1 agents see an empty feed: verify in the console. |
-| An agent is refused an app read with `agent_denied_tool` | On 0.3.1 an owner or admin sets the tool policy for that tool in Integrations. From 0.3.2 granted read-only tools work. |
+| An agent is refused an app read with `agent_denied_tool` | On 0.3.1 an owner or admin, signed in as a person, calls `integrations.tool_policy.set` for that tool. The console cannot do this: its tool editor sets only the effect class and on or off. From 0.3.2 granted read-only tools work. |
 | A large enrichment run times out | On 0.3.1 enrich a handful at a time. From 0.3.2 runs over two records are background jobs; check that the worker runs. |
 | `lane_required` | Pick a sending lane; activate it first. |
 | `mailbox_required` | Connect Gmail or Microsoft 365 with Send mail; pick the mailbox. |
