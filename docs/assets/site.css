@@ -125,6 +125,7 @@ section.block{padding:64px 0}
 .release dt{color:var(--faint);font:500 .8rem var(--mono);text-transform:uppercase;letter-spacing:.05em;padding-top:3px}
 .release dd{margin:0;overflow-wrap:anywhere}
 .release dd code{font-size:.88rem}
+.nb{white-space:nowrap}
 .big-ver{font:700 clamp(2.4rem,5vw,3.4rem)/1 var(--sans);letter-spacing:-.03em}
 
 /* ladder */

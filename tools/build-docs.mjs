@@ -322,6 +322,8 @@ function rolloutHint() {
   const v = esc(STATUS.version);
   return `<p class="hint" data-rollout hidden><b>Release ${v} (rolling out).</b> Until the stable channel moves to ${v}, a plain install or upgrade gives ${esc(latestPublished)}. To get ${v} now, update the CLI first (<code>npm i -g @gtmos/cli@latest</code>), then pin it: <code>gtm setup --version ${v}</code> for a new install, or <code>gtm upgrade --to ${v} --yes</code> from ${esc(latestPublished)}.</p>`;
 }
+/** A shell command in <code>, wrapping only at its spaces (never inside a flag such as --yes). */
+const cmd = (s) => `<code>${esc(s).split(" ").map((t) => `<span class="nb">${t}</span>`).join(" ")}</code>`;
 function latestCard() {
   const show = RELEASES.find((r) => r.version === STATUS.version) || RELEASES[0];
   const listed = show.listed;
@@ -340,7 +342,7 @@ function latestCard() {
           <dt>CLI</dt><dd><a href="https://www.npmjs.com/package/@gtmos/cli"><code>@gtmos/cli</code></a> ${esc(show.version)}</dd>
           <dt>Images</dt><dd><code>ghcr.io/ay-automate/gtmos-{api,worker,mcp,console}:${esc(show.version)}</code></dd>
           <dt>Install</dt><dd><code>npm i -g @gtmos/cli</code>, then <code>gtm init</code></dd>
-          <dt>Upgrade</dt><dd><code>gtm upgrade --check</code>, then <code>gtm upgrade --channel stable --yes</code></dd>
+          <dt>Upgrade</dt><dd>${cmd("gtm upgrade --check")}, then ${cmd(`gtm upgrade --to ${show.version} --yes`)}, or ${cmd("gtm upgrade --channel stable --yes")} for the latest stable release</dd>
         </dl>
       </div>`;
 }
@@ -522,7 +524,7 @@ ${header({ root, active: "releases" })}
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">GTM OS</a></li><li aria-current="page">Releases</li></ol></nav>
     <p class="eyebrow">Releases</p>
     <h1>Releases</h1>
-    <p>The latest release is GTM OS ${esc(latestPublished)}. Upgrade with <code>gtm upgrade --check</code>, then <code>gtm upgrade --channel stable --yes</code>. The CLI reads the signed <a href="../releases.json">release list</a> and checks every image against it before it changes anything.</p>
+    <p>The latest release is GTM OS ${esc(latestPublished)}. Upgrade with ${cmd("gtm upgrade --check")}, then ${cmd(`gtm upgrade --to ${latestPublished} --yes`)}, or ${cmd("gtm upgrade --channel stable --yes")} for the latest stable release. The CLI reads the signed <a href="../releases.json">release list</a> and checks every image against it before it changes anything.</p>
   </div>
   <div class="wrap" style="padding-bottom:64px">
     <div class="grid g2">
