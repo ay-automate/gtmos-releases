@@ -72,6 +72,7 @@
         <pre class="codebox" aria-label="Install commands"><span class="p">$ </span>npm i -g @gtmos/cli
 <span class="p">$ </span>mkdir my-gtm &amp;&amp; cd my-gtm
 <span class="p">$ </span>gtm init<button class="copy" type="button" data-copy="npm i -g @gtmos/cli&#10;mkdir my-gtm &amp;&amp; cd my-gtm&#10;gtm init" aria-label="Copy install commands">Copy</button></pre>
+        <p class="hint" data-rollout hidden><b>Release 0.3.2 (rolling out).</b> Until the stable channel moves to 0.3.2, a plain install or upgrade gives 0.3.1. To get 0.3.2 now, update the CLI first (<code>npm i -g @gtmos/cli@latest</code>), then pin it: <code>gtm setup --version 0.3.2</code> for a new install, or <code>gtm upgrade --to 0.3.2 --yes</code> from 0.3.1.</p>
         <p class="note-first" style="color:var(--muted)!important">Docs written for GTM OS 0.3.2, which is not released yet. The latest release is 0.3.1; pages say what changes from 0.3.2. <a href="help/known-limits.html">Known limits</a>.</p>
       </div>
       <div class="queue" role="img" aria-label="Illustration, simplified example: an agent proposes an email and waits for a person to approve it">
@@ -157,14 +158,15 @@
       <div class="block-h"><h2 id="rel-h">Latest release</h2></div>
       <div class="card release">
         <div>
-          <p class="step-label">Latest release</p>
-          <p class="big-ver">GTM OS 0.3.1</p>
-          <p style="color:var(--muted);margin-top:12px">GTM OS 0.3.1: simpler solo setup, safer agents over MCP, and fixes from a live setup</p>
-          <p style="margin-top:20px"><a class="btn btn-ghost btn-sm" href="release-0.3.1.html">Release notes</a> <a class="btn btn-ghost btn-sm" href="release-0.3.0.html">0.3.0</a> <a class="btn btn-ghost btn-sm" href="release-0.2.6.html">0.2.6</a> <a class="btn btn-ghost btn-sm" href="release-0.2.5.html">0.2.5</a> <a class="btn btn-ghost btn-sm" href="releases/index.html">All releases</a></p>
+          <p class="step-label">Release 0.3.2 (rolling out)</p>
+          <p class="big-ver">GTM OS 0.3.2</p>
+          <p style="color:var(--muted);margin-top:12px">Signals and Qualification engines, Record a signal, outreach draft quality checks, backup and restore, the subscription runner, and images for linux/amd64 and linux/arm64.</p>
+          <p class="hint" data-rollout hidden><b>Release 0.3.2 (rolling out).</b> Until the stable channel moves to 0.3.2, a plain install or upgrade gives 0.3.1. To get 0.3.2 now, update the CLI first (<code>npm i -g @gtmos/cli@latest</code>), then pin it: <code>gtm setup --version 0.3.2</code> for a new install, or <code>gtm upgrade --to 0.3.2 --yes</code> from 0.3.1.</p>
+          <p style="margin-top:20px"><a class="btn btn-ghost btn-sm" href="release-0.3.2.html">Release notes</a> <a class="btn btn-ghost btn-sm" href="release-0.3.1.html">0.3.1</a> <a class="btn btn-ghost btn-sm" href="release-0.3.0.html">0.3.0</a> <a class="btn btn-ghost btn-sm" href="release-0.2.6.html">0.2.6</a> <a class="btn btn-ghost btn-sm" href="releases/index.html">All releases</a></p>
         </div>
         <dl>
-          <dt>CLI</dt><dd><a href="https://www.npmjs.com/package/@gtmos/cli"><code>@gtmos/cli</code></a> 0.3.1</dd>
-          <dt>Images</dt><dd><code>ghcr.io/ay-automate/gtmos-{api,worker,mcp,console}:0.3.1</code></dd>
+          <dt>CLI</dt><dd><a href="https://www.npmjs.com/package/@gtmos/cli"><code>@gtmos/cli</code></a> 0.3.2</dd>
+          <dt>Images</dt><dd><code>ghcr.io/ay-automate/gtmos-{api,worker,mcp,console}:0.3.2</code></dd>
           <dt>Install</dt><dd><code>npm i -g @gtmos/cli</code>, then <code>gtm init</code></dd>
           <dt>Upgrade</dt><dd><code>gtm upgrade --check</code>, then <code>gtm upgrade --channel stable --yes</code></dd>
         </dl>

@@ -316,6 +316,12 @@ for (const p of pages) {
 }
 
 /* ------------------------------------------------------------- home page */
+/** While a release rolls out (published: false), how to get it before the stable channel moves. Shown by release-banner.js. */
+function rolloutHint() {
+  if (STATUS.published) return "";
+  const v = esc(STATUS.version);
+  return `<p class="hint" data-rollout hidden><b>Release ${v} (rolling out).</b> Until the stable channel moves to ${v}, a plain install or upgrade gives ${esc(latestPublished)}. To get ${v} now, update the CLI first (<code>npm i -g @gtmos/cli@latest</code>), then pin it: <code>gtm setup --version ${v}</code> for a new install, or <code>gtm upgrade --to ${v} --yes</code> from ${esc(latestPublished)}.</p>`;
+}
 function latestCard() {
   const show = RELEASES.find((r) => r.version === STATUS.version) || RELEASES[0];
   const listed = show.listed;
@@ -327,6 +333,7 @@ function latestCard() {
           <p class="step-label">${rolling ? `Release ${esc(show.version)} (rolling out)` : "Latest release"}</p>
           <p class="big-ver">GTM OS ${esc(show.version)}</p>
           <p style="color:var(--muted);margin-top:12px">${esc(summary)}</p>
+          ${rolling ? rolloutHint() : ""}
           <p style="margin-top:20px">${show.page ? `<a class="btn btn-ghost btn-sm" href="${show.page}">Release notes</a> ` : ""}${older.map((r) => `<a class="btn btn-ghost btn-sm" href="${r.page}">${esc(r.version)}</a>`).join(" ")} <a class="btn btn-ghost btn-sm" href="releases/index.html">All releases</a></p>
         </div>
         <dl>
@@ -368,6 +375,7 @@ ${header({ root: "", active: "" })}
         <pre class="codebox" aria-label="Install commands"><span class="p">$ </span>npm i -g @gtmos/cli
 <span class="p">$ </span>mkdir my-gtm &amp;&amp; cd my-gtm
 <span class="p">$ </span>gtm init<button class="copy" type="button" data-copy="npm i -g @gtmos/cli&#10;mkdir my-gtm &amp;&amp; cd my-gtm&#10;gtm init" aria-label="Copy install commands">Copy</button></pre>
+        ${rolloutHint()}
         <p class="note-first" style="color:var(--muted)!important">${verLine}${limits ? ` <a href="${limits.out}">Known limits</a>.` : ""}</p>
       </div>
       <div class="queue" role="img" aria-label="Illustration, simplified example: an agent proposes an email and waits for a person to approve it">
