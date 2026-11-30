@@ -89,7 +89,5 @@ What you should see, in shape:
 - If proposed: approval ap_77b0, a person other than the proposer approves.
 
 Example responses are simplified and use fake data. The agent proposes; a person approves and signs.
-- Rewrite note: the narration says Learning proposes a new model version, weights move a limited step per run on strong evidence, it only reports by default, and a person other than the proposer approves (inventory 12.1 S2/H1). The objection scene adds that the previous version stays in history and a rollback is one proposal away; confirm that rollback applies to scoring_model definitions (gtm rollback kind key).
-- Rewrite note: the narration says signal decay differs by signal type, hard disqualifiers cap the score and negative behaviour lowers it, and unknown committee coverage never counts as zero (inventory 12.1). No decay numbers are voiced.
 
 Next clip: Journeys, pipelines and revenue truth.
