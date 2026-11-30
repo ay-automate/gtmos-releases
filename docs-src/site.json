@@ -1,0 +1,31 @@
+{
+  "name": "GTM OS",
+  "base": "https://ay-automate.github.io/gtmos-releases/",
+  "repo": "https://github.com/ay-automate/gtmos-releases",
+  "version": "0.3.2",
+  "updated": "2026-11-30",
+  "sections": [
+    { "key": "start", "label": "Start", "blurb": "Install GTM OS and get a first real result in about 30 minutes." },
+    { "key": "setup", "label": "Setup", "blurb": "Set up an organization in order, each step with a check that says it is done." },
+    { "key": "operate", "label": "Operate", "blurb": "Run it day to day: upgrade, roll back, back up, restore and keep it healthy." },
+    { "key": "governance", "label": "Governance", "blurb": "Who approves what, how changes are signed and promoted, and the Dry Mode switches." },
+    { "key": "engines", "label": "Engines", "blurb": "One page per engine: what it does, what it needs and where it lives in the console." },
+    { "key": "reference", "label": "Reference", "blurb": "The CLI, operations, definition kinds and the long single-page guides." },
+    { "key": "help", "label": "Help", "blurb": "Find the message on your screen and the fix for it." }
+  ],
+  "facts": {
+    "version": "0.3.2",
+    "previous": "0.3.1",
+    "operations": "1005",
+    "operations_q": "442",
+    "operations_d": "377",
+    "operations_t": "5",
+    "operations_e": "35",
+    "operations_m": "146",
+    "definition_kinds": "47",
+    "other_config_kinds": "4",
+    "blueprints": "10",
+    "cli": "@gtmos/cli",
+    "images": "ghcr.io/ay-automate/gtmos-{api,worker,mcp,console}"
+  }
+}
