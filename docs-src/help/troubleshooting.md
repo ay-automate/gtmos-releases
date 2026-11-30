@@ -29,7 +29,7 @@ It also says who is allowed to make the fix.
 
 **Fix it**
 
-- **Console:** Environments > Go live. Click "Review & sign all proposed (N)", then "Promote dev -> prod".
+- **Console:** Environments > Go live. Click "Review & sign all proposed (N)", then "Promote dev → prod".
 - **Ask your agent:** "Which definitions are not live yet, and why? Check config.promotion_status." The agent can propose the promotion. A person signs and approves.
 - **MCP or CLI:** read `config.promotion_status` (what waits for a signature, what is not live) and `config.history` with `kind`, `key` and `env` (each version's status: draft, proposed or signed). Then a person runs `gtm definition sign <kind>/<key> --env dev`, and `gtm promote --all dev prod` proposes the promotion.
 
@@ -251,7 +251,7 @@ Who approves depends on one setting, **Who can approve changes** in Settings > S
 
 Only an owner or admin signed in as a person changes it. An agent never approves on its own authority.
 
-In a solo organization ("I can approve my own changes" and one owner who can approve), the owner, signed in as a person, can give one named agent a limited, time-limited, revocable right (`approval.solo_grant.create`). By default it covers internal effects up to risk tier T2, never a send, never the agent's own proposals, never policy, safety, access or money settings. The owner can opt in to more: definition kinds the agent may sign (`signKinds`), promotions (`promote`), and a broad grant up to T3 that also lets the agent approve its own work (flagged in the audit) and take some human-only operations such as `signals.verify`. Sends are never covered.
+In a solo organization ("I can approve my own changes" and one owner who can approve), the owner, signed in as a person, can give one named agent a limited, time-limited, revocable right (`approval.solo_grant.create`). By default it covers internal effects up to risk tier T2, never a send, never the agent's own proposals, never policy, safety, access or money settings. The owner can opt in to more: definition kinds the agent may sign (`signKinds`), promotions (`promote`), and a broad grant up to T3 that also lets the agent approve its own work (flagged in the audit). A a broad grant also lifts a reviewed list of human-only operations (for example `signals.verify`, `signals.settings.set`, `brand.set`); it never covers sends, Dry Mode, engine modes, guardrails, the approval policy, access or money.
 
 ### An action proposed by your own agent must be approved by a different person {#own-agent-different-person}
 
@@ -548,7 +548,7 @@ Also: the "Held" column in Data health, and `<n> record(s) are held because thei
 
 - **Console:** Settings > Journeys > Stage maps. Map each value that "Needs you" to a journey stage, or ignore it. "Guess for me" suggests stages without a model.
 - **Ask your agent:** "List the unmapped stage values and suggest a stage for each." The agent reads `stage_map.unmapped` and `stage_map.suggest`. Its `stage_map.set` becomes a proposal that a person approves.
-- **MCP or CLI:** `stage_map.unmapped`, `stage_map.suggest`, then `stage_map.set` with entries of `{field, value, journey, stage}` or `{field, value, ignore: true}`. A person's call publishes the map signed. The map's key is `<system>.<account|contact|deal>`, for example `hubspot.deal`.
+- **MCP or CLI:** `stage_map.unmapped`, `stage_map.suggest`, then `stage_map.set {mapKey: "<system>.<account|contact|deal>", set: [{field, value, journey, stage}]}` (or an entry `{field, value, ignore: true}`). A person's call publishes the map signed. A map key is, for example, `hubspot.deal`.
 
 **Who can do it:** owner or admin decides. An agent with the build scope proposes.
 
@@ -673,7 +673,7 @@ Also: `Only a human can verify or dispute a signal.`
 
 **Fix it:** a person verifies in Signals > Review. Ask your agent for the list and the evidence, then decide yourself.
 
-**Who can do it:** a person. In a solo organization the owner can give one named agent a broad grant (`approval.solo_grant.create`), which also covers `signals.verify`.
+**Who can do it:** a person. In a solo organization the owner can give one named agent a broad grant (`approval.solo_grant.create`): a broad grant also lifts a reviewed list of human-only operations (for example `signals.verify`, `signals.settings.set`, `brand.set`); it never covers sends, Dry Mode, engine modes, guardrails, the approval policy, access or money.
 
 ### Record a signal: the date is refused {#record-a-signal-date-refused}
 

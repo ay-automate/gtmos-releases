@@ -9,7 +9,7 @@ Short answers, each with the place to act. For a message you see on screen, use 
 
 ### Why does my engine not use my new definition? {#why-does-my-engine-not-use-my-new-definition}
 
-Engines read only a signed version in the environment the call runs in, and the live environment is `prod`. A draft or proposed version is ignored, and a version signed in `dev` is not used until it is promoted. Open Environments > Go live: "Review & sign all proposed", then "Promote dev -> prod". Over MCP, `config.promotion_status` lists what is waiting. A person signs. See [My change is not used](https://ay-automate.github.io/gtmos-releases/help/troubleshooting.html#my-change-is-not-used).
+Engines read only a signed version in the environment the call runs in, and the live environment is `prod`. A draft or proposed version is ignored, and a version signed in `dev` is not used until it is promoted. Open Environments > Go live: "Review & sign all proposed", then "Promote dev → prod". Over MCP, `config.promotion_status` lists what is waiting. A person signs. See [My change is not used](https://ay-automate.github.io/gtmos-releases/help/troubleshooting.html#my-change-is-not-used).
 
 ### I turned Dry Mode off. Why are my engines still dry? {#why-are-engines-still-dry}
 
@@ -35,7 +35,7 @@ No. A send (`outreach.send_message`) is always a proposal. A person approves it,
 
 ### Can my agent approve or sign anything? {#can-my-agent-approve-or-sign}
 
-Not on its own authority. One exception: in a solo organization the sole owner can give one named agent a limited, time-limited right (`approval.solo_grant.create`). By default it approves internal changes up to T2, never its own proposals. Opt-ins add signing of listed definition kinds, promotions, and a broad grant up to T3 that includes its own work, flagged in the audit. It never covers sends or safety, access and money settings, and the owner can revoke it at any time.
+Not on its own authority. One exception: in a solo organization the sole owner can give one named agent a limited, time-limited right (`approval.solo_grant.create`). By default it approves internal changes up to T2, never its own proposals. Opt-ins add signing of listed definition kinds, promotions, and a broad grant up to T3 that includes its own work, flagged in the audit; a broad grant also lifts a reviewed list of human-only operations (for example `signals.verify`, `signals.settings.set`, `brand.set`). It never covers sends, Dry Mode, engine modes, guardrails, the approval policy, access or money, and the owner can revoke it at any time.
 
 ### Which reads can an agent do by default? {#which-reads-can-an-agent-do}
 
@@ -45,11 +45,11 @@ An agent key reads GTM OS data allowed by its scopes. For connected apps, from 0
 
 ### Why do my new signals not count? {#why-do-my-new-signals-not-count}
 
-A new organization starts with the verification gate on Strict: only verified signals count toward scores and reach sellers. A scan creates unverified signals. A person verifies them on Signals > Review. Agents cannot verify. One exception: in a solo organization the owner can give one named agent a broad grant (`approval.solo_grant.create`) that also covers verifying. See [My new signals do not count](https://ay-automate.github.io/gtmos-releases/help/troubleshooting.html#new-signals-do-not-count).
+A new organization starts with the verification gate on Strict: only verified signals count toward scores and reach sellers. A scan creates unverified signals. A person verifies them on Signals > Review. Agents cannot verify. One exception: in a solo organization the owner can give one named agent a broad grant (`approval.solo_grant.create`), which lifts a reviewed list of human-only operations, `signals.verify` among them; it never covers sends, Dry Mode, engine modes, guardrails, the approval policy, access or money. See [My new signals do not count](https://ay-automate.github.io/gtmos-releases/help/troubleshooting.html#new-signals-do-not-count).
 
 ### What does "verified" mean, and where do I do it? {#what-does-verified-mean}
 
-A verified signal is one a person checked and marked as supported. Open Signals > Review, read the evidence beside each signal, then Verify or Dispute (a dispute needs a reason). Verifying rescores the account. There is no `gtm` CLI command to verify, and an MCP agent cannot verify. One exception: in a solo organization the owner can give one named agent a broad grant (`approval.solo_grant.create`) that also covers verifying.
+A verified signal is one a person checked and marked as supported. Open Signals > Review, read the evidence beside each signal, then Verify or Dispute (a dispute needs a reason). Verifying rescores the account. There is no `gtm` CLI command to verify, and an MCP agent cannot verify. One exception: in a solo organization the owner can give one named agent a broad grant (`approval.solo_grant.create`), which lifts a reviewed list of human-only operations, `signals.verify` among them; it never covers sends, Dry Mode, engine modes, guardrails, the approval policy, access or money.
 
 ### How much does a signal scan cost, and how many accounts does it cover? {#how-much-does-a-signal-scan-cost}
 
