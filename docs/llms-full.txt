@@ -781,7 +781,7 @@ Text rules cannot see a fact that is simply wrong (a person or funding round tha
 
 ## Run your go-to-market on GTM OS {#intro}
 
-GTM OS is a governed system for your revenue team: a CRM, engines in the console (Signals, Qualification, Outreach, Performance Ads, SEO & GEO, Enrichment, Merges, Plays and Routing) and a research agent. Your coding agent builds and runs it. A person approves anything that touches a customer or goes live, and every factual claim in what you send is checked against proof you approved.
+GTM OS is a governed system for your revenue team: a CRM, engines in the console (Signals, Qualification, Outreach, Performance Ads, SEO & GEO, Enrichment, Merges, Plays and Routing) and a research agent. Your coding agent builds and runs it. By default, a person approves anything that touches a customer or goes live, and every factual claim in what you send is checked against proof you approved.
 
 This guide is written for GTM OS 0.3.2 (CLI `@gtmos/cli` 0.3.2). Where behaviour changed in 0.3.2, a "From 0.3.2" note says what 0.3.1 does instead. Console paths are written as **Group > Page**, and every page lives under `/org/<orgId>/`.
 
@@ -795,7 +795,7 @@ Where to start:
 
 #### Rules that explain most of what you will see
 
-- **Who approves.** By default, whoever proposes a change can never approve it: a second person (the approver) does. Since 0.3.1 setup is for one person by default: an owner or admin signed in as themselves may approve their own changes ("I can approve my own changes" in **Settings > Safety**). Agents, API keys, flow steps and jobs never approve their own work.
+- **Who approves.** By default, whoever proposes a change can never approve it: a second person (the approver) does. Since 0.3.1 setup is for one person by default: an owner or admin signed in as themselves may approve their own changes ("I can approve my own changes" in **Settings > Safety**). Agents, API keys, flow steps and jobs do not approve their own work by default; the exceptions a person can set up are under [Approvals](#approvals).
 - **Dev first, then prod.** Config your agent writes lands in `dev`. It goes live only after a person signs it and promotes it to `prod`.
 - **looot for outside data, integrations for your own apps.** looot supplies enrichment, emails, lists and intent. Integrations connect your CRM, Slack, Search Console and about 1,700 other apps, with as many accounts as you need.
 - **Dry first, then live.** Start in Dry Mode (for the whole organization and for each engine) and see what would have happened before anything real goes out.
@@ -1131,7 +1131,7 @@ A person does this. Goal: GTM OS can read and act in your CRM and other apps. In
 1. **Integrations > Apps.** Link your integrations account once (the banner, see [Quickstart step 6](#qs-6)). Use the project key that starts with `ak_`. A Connect key (`ck_`) is refused, and there is no sign-in to link the account.
 2. Search the grid, click an app, click **Connect**. A sign-in opens (the link lasts about 10 minutes) or a form asks for a key. Add a second account of the same app the same way (a warning shows at 10).
 3. A personal account is shared with the team only after you confirm the sharing sentence.
-4. **CRM of record:** open the connected CRM app, choose one account or merge all, choose where changes are written back, then **Sync now**. It also syncs every 6 hours.
+4. **CRM of record:** open the connected CRM app, choose one account or merge all, choose where changes are written back, then **Sync now**. It then syncs every 6 hours by default.
 5. Any other app: open it, **Data**, then map it to the ontology. A person can also generate a mapping from a real sample (`integrations.pack.generate`, or `gtm integrations pack generate`).
 6. Writes into an app (create a note, update a record) are proposals: a different person approves. The app's **Access** tab shows this month's usage against the monthly limit. An owner or admin sets the limit (`integrations.usage.set_cap`).
 
@@ -1179,7 +1179,7 @@ A person does this. Goal: mail and calendar sync, sending from your mailbox, and
 3. For Search Console, GA4 and Google Ads, click **Use for org** on the Google account. Those read through the org default account.
 4. Ask your agent to set the Search Console property, or give it: `sc-domain:example.com` or `https://www.example.com/`.
 
-You should see the account marked **Connected** and **Org default**. Mail and calendar sync every 10 minutes and log activity with known contacts. **Sync now** forces a sync.
+You should see the account marked **Connected** and **Org default**. Mail and calendar sync every 10 minutes by default and log activity with known contacts. **Sync now** forces a sync.
 
 Common errors:
 
@@ -1206,7 +1206,7 @@ Slack reaches GTM OS in two ways, and they do not do the same things:
 | List, join and create channels; match members | Yes | No |
 | An agent's [Post to Slack step](#post-to-slack) | Yes | No |
 
-**Microsoft Teams.** Teams appears in **Integrations** as a chat tile for alerts and approvals, and it connects as an app in **Integrations > Apps**. It has no settings page of its own like **Settings > Slack**, so there is no channel or member matching screen for it. **CRM > Conversations** lists Teams as one of the reply channels.
+**Microsoft Teams.** Teams connects as an app in **Integrations > Apps**, signed in by one person, and reads that person's chats and channels. It has no settings page of its own like **Settings > Slack**, so there is no channel or member matching screen for it, and routing notifications go by Slack or email. **CRM > Conversations** lists Teams as one of the reply channels.
 
 ### Email sending: domain, lane, mailbox {#email}
 
@@ -1230,7 +1230,7 @@ Goal: real emails can go out, only through an approved lane and a bound mailbox.
    A different person approves and executes it in Approvals (you, when you approve your own changes).
 5. **Mailbox.** Bind it when you send: pick it in **Sending mailbox** in the draft drawer or on a new sequence.
 
-You should see SPF, DKIM and DMARC checks in the activation result. In prod all three must pass or activation is refused; dev and staging only warn. New mailboxes warm up (20 a day, then 20 more each day, up to 200).
+You should see SPF, DKIM and DMARC checks in the activation result. In prod all three must pass or activation is refused; dev and staging only warn. New mailboxes warm up by default: 20 a day, then 20 more each day, up to 200.
 
 Before the first live email, check: the sender postal address is set (the consent card in Setup, **Rules and people**), the sending domain passes SPF, DKIM and DMARC, the DKIM selector is right, and the lane was activated through an approval.
 
@@ -1324,7 +1324,7 @@ Goal: your agent talks to GTM OS through MCP with its own key, acting for you.
 
 You should see **gtmos** connected in `/mcp`. The agent's first call is usually `gtm_describe`.
 
-| Your agent can (Full GTM engineer) | Your agent cannot |
+| Your agent can (Full GTM engineer) | Your agent cannot, by default |
 |---|---|
 | Everything an owner or admin does in the console: records, custom fields, pipelines, definitions (proposed), research profile and settings, CRM settings, workflow flags, connection tests, MCP servers, syncs, scans, blueprints, proposals. It can turn Dry Mode on and lower spend caps. | Approve, reject or execute; sign definitions or publish ontology changes; store a key typed in chat; create keys, agents, roles or members; click OAuth consent (it gives you the link); turn Dry Mode off; raise a cap; mark MCP tool effects; turn on research auto-apply. |
 
@@ -1365,7 +1365,7 @@ Goal: know what your coding agent arrives with, and how GTM OS runs agents of it
 
 The Insight agents pack is described under [AI model](#ai-model).
 
-They read, draft and propose. Every send, CRM write, merge and publish they propose is approved by a person other than the agent, the claims gate checks the content, and Dry Mode ends at the draft. They cite the records behind what they say. They never run a paid enrichment themselves: they quote the cost and hand it to a person. Turning a pack on or off is a proposal that goes through **Approvals**. Turn on `stdlib/pack.core-skills` before the core agents, because they use its skills. Pack agents that start on a trigger keep the storm guards: no bulk sources and the default fire cap.
+They read, draft and propose. By default, every send, CRM write, merge and publish they propose is approved by a person, the claims gate checks the content, and Dry Mode ends at the draft. They cite the records behind what they say. They never run a paid enrichment themselves: they quote the cost and hand it to a person. Turning a pack on or off is a proposal that goes through **Approvals**. Turn on `stdlib/pack.core-skills` before the core agents, because they use its skills. Pack agents that start on a trigger keep the storm guards: no bulk sources and the default fire cap.
 
 1. After you upgrade the CLI, take the newest skills and subagents in each project folder:
 
@@ -1379,7 +1379,7 @@ They read, draft and propose. Every send, CRM write, merge and publish they prop
 
 You should see the role subagents in `.claude/agents`, and no stale Harness line in `gtm doctor`. An operation that spends money inside itself is never granted to an agent skill.
 
-Your agent reaches GTM OS over MCP with eight meta-tools: `gtm_describe` (always first, it lists every operation), `gtm_query`, `gtm_get`, `gtm_search`, `gtm_act`, `gtm_approvals`, `gtm_lineage` (the audit trail behind one approved or executed action) and `gtm_lineage_trace` (the receipts behind a record's values), plus `search_records` for ranked search. Everything the console does is an operation, so console and MCP stay in step. The agent proposes. A person approves.
+Your agent reaches GTM OS over MCP with eight meta-tools: `gtm_describe` (always first, it lists every operation), `gtm_query`, `gtm_get`, `gtm_search`, `gtm_act`, `gtm_approvals`, `gtm_lineage` (the audit trail behind one approved or executed action) and `gtm_lineage_trace` (the receipts behind a record's values), plus `search_records` for ranked search. Everything the console does is an operation, so console and MCP stay in step. The agent proposes. By default, a person approves.
 
 ### The Agent builder {#agent-builder}
 
@@ -1754,7 +1754,7 @@ Every draft (a drafter's, a sequence step's or one written by hand) is checked w
 - **Language.** For a market with two languages, the company's website language decides. With no website-language signal the draft carries no language and is flagged.
 - **No AI model.** With no AI model connected, a personalised draft is refused (`CAPABILITY_NOT_CONFIGURED`) instead of being built from the play's goal text.
 
-The checks are a best-effort lint that calls no model. They will miss rephrasings, other languages and facts that are simply wrong. Every send still needs a person, and Dry Mode and the send gates still run.
+The checks are a best-effort lint that calls no model. They will miss rephrasings, other languages and facts that are simply wrong. Every send still goes through Dry Mode and the send gates, and by default a person approves it.
 
 > [!CHANGED] From 0.3.2
 > Drafts are checked before they can go out. On 0.3.1 nothing checks the text of a draft: read every draft in full before you approve it, and discard duplicates by hand.
@@ -1801,7 +1801,7 @@ You should see a status timeline on the Publish panel and the target ready. With
 1. Connect Google Ads (a connected Google account with Google Ads) or a `meta_ads` connection.
 2. **Engines > Performance Ads**, **Today**: your campaigns with real CAC against target and the budget or status changes waiting on a decision. Open the **Campaign workbench** section for one campaign's pacing and performance.
 3. In the workbench, **Propose a change**: a new budget (increases capped at 2x) or status. A person approves: this is real money.
-4. Set a target in `definition.unit_economics` (ask your agent) and the engine paces toward it. A nightly allocator proposes budget moves. It never executes them. With no target set, behavior is as before.
+4. Set a target in `definition.unit_economics` (ask your agent) and the engine paces toward it. A nightly allocator proposes budget moves of at most 20% of a campaign's budget per run, one approval per move. It never executes them. With no target set, behavior is as before.
 5. **Results** has **Economics**, **Platforms**, **Campaigns** and **Allocator**.
 
 You should see MER, aMER, ACoS and CAC payback tiles, and a table of what each platform reports against your real numbers. A number that cannot be computed (for example untagged campaigns) shows a dash and the reason.
@@ -1907,7 +1907,7 @@ You should see every source read as healthy, or the flagged object name the reas
 
 ### Approvals {#approvals}
 
-A person does this. Goal: nothing customer-facing or live happens without a person's decision.
+A person does this. Goal: by default, nothing customer-facing or live happens without a person's decision.
 
 1. **Approvals** (top of the sidebar) or **Operate > Needs a human**. Open a proposal: **The change** shows exactly what will run.
 2. **Approve** or **Reject**. Then **Execute** runs it.
@@ -1929,7 +1929,9 @@ Only an owner or admin signed in as a person changes this setting. An agent can 
 | The person whose agent proposed it, with "A second person must approve" | No (the button shows; the server refuses) | No |
 | An owner or admin signed in as a person, with "I can approve my own changes" | Yes, including their own | Yes |
 | Another owner or admin | Yes | Yes |
-| Any agent, API key, flow step or job | Never (see the solo exception under [Security defaults](#security)) | Never |
+| Any agent, API key, flow step or job | Not by default (see the exceptions below) | Not by default |
+
+**Exceptions a person sets up.** An envelope a person approved lets the autonomy executor run the agent actions it covers, within its caps, without a new approval each time; for example, a play sends on its own only inside a lane that a person activated. In a solo workspace the owner can grant one named agent a limited right to approve and run internal actions (see [Security defaults](#security)). **Settings > Agent authority** shows what each agent can do without a person today. The first message or meeting invite to someone nobody has ever written to always needs a person.
 
 You should see the approval timeline: Proposed, Approved, Executed (or Rejected, Withdrawn, Expired). Proposals expire after 7 days. A decided approval shows its final state instead of Approve and Reject buttons. When the content makes factual claims, the approval shows a claims panel (see [Proof library and claims](#proof)).
 
@@ -2172,8 +2174,8 @@ Goal: know what is closed by default and the few settings that change it.
 | `GTMOS_LIVE` | Must be `true` or `false` in production. The API, worker and MCP images refuse to start without it. `true` means an unconfigured model, connector or sender fails with `NOT_CONFIGURED`. `false` serves visibly fixture demo data. New installs write `true`. Set `true` and restart the API and worker to go live. |
 | `GTMOS_PLATFORM_CREDENTIAL_PROVIDERS` | Which instance-level keys in `.env` an organization may fall back to when it has no connection of its own. Setting it **replaces** the default list, it does not add to it. The default shares the model keys, Resend, looot, the integrations key and the Google Ads developer token, and does not share CRM, ads-account, LinkedIn or Search Console credentials. `gtm doctor` names the variable when a key is outside the list. |
 | Who may sign in | **Settings > Security**: the sign-in allow-list and single sign-on, owners and admins, a person only. Public sign-up is closed by default: only invitees and addresses on the allow-list can join. |
-| Who can approve | One setting per workspace in **Settings > Safety**: "A second person must approve" or "I can approve my own changes" for an owner or admin signed in as themselves. Agents, API keys and automations never approve their own work. |
-| One named agent in a solo workspace | The owner, signed in as a person, can let one named agent approve and run approvals for them, inside a hard ceiling: internal effects only, risk tier T2 at most, a spend cap that is 0 by default, never the agent's own proposals, never policy, safety, access or money settings, time-limited and revocable. Agents still never approve on their own. |
+| Who can approve | One setting per workspace in **Settings > Safety**: "A second person must approve" or "I can approve my own changes" for an owner or admin signed in as themselves. Agents, API keys and automations do not approve their own work by default (see [Approvals](#approvals)). |
+| One named agent in a solo workspace | The owner, signed in as a person, can let one named agent approve and run approvals for them, inside a hard ceiling: internal effects only, risk tier T2 at most, a spend cap that is 0 by default, never the agent's own proposals, never policy, safety, access or money settings, time-limited and revocable. The owner can also opt in to wider scopes for that agent: signing proposed low-risk definitions and approving promotions, in dev and staging unless production is allowed explicitly. The agent never approves or signs its own work. |
 | **CRM settings > Members can import CSVs and bulk-edit** | Off by default: members can preview a file but not commit an import or a bulk edit. An owner or admin can turn it on. |
 | `EMAIL_TRANSPORT`, `SMTP_*`, `EMAIL_FROM` | How the instance sends invitations, password reset, verification and setup reminder mail. Unset means no system mail is sent. The link in a reset or verification mail is a secret and is not written to the logs of the release images. See [Email for invitations](#email-transport). |
 | Private and team records | A record set to private or team is visible only to its owner, its creator and the organization's owners and admins, in lists, search, counts, timelines and the dashboard. Opening it by id reads "not found". An agent sees what the person it acts for sees. |
@@ -2501,7 +2503,7 @@ Build a table app of open deals by stage with value and owner, and a queue of ac
 
 Claude scaffolds declarative apps from the object types and proposes them. You approve them and open them under **Apps**.
 
-### What always needs a person
+### What needs a person by default
 
 - **Approve, reject, execute** any proposal, **sign** definitions and **publish** ontology changes.
 - **OAuth consent clicks**: linking the integrations account and every app sign-in, Google, Microsoft, Slack. Your agent gives you the link.
@@ -2509,6 +2511,8 @@ Claude scaffolds declarative apps from the object types and proposes them. You a
 - **Dry Mode off**, an engine live, the AI hold released (**Settings > Safety**).
 - **Deploying an agent**, agent keys, roles, members, gate policies, and MCP tool effects (no agent can widen its own authority).
 - DNS records at your domain host, and turning on research auto-apply.
+
+The exceptions are set up by a person: an envelope a person approved, and in a solo workspace one named agent with a limited grant (see [Approvals](#approvals)).
 
 ## CLI reference {#cli}
 
@@ -2591,12 +2595,12 @@ Anything that approves, signs, executes or turns Dry Mode off stays with a perso
 | Blueprint | A general template that seeds a whole motion (definitions, plays, lanes, metrics) in one change. |
 | Package | Anything installable: engines, screens, connectors, ontology modules, blueprints. |
 | Ontology | The data model: built-in `gtm.*` objects plus your custom fields and `custom.*` objects. |
-| Proposal / approval | A pending action that runs only after a person approves and executes it. |
+| Proposal / approval | A pending action that, by default, runs only after a person approves and executes it. |
 | Four-eyes | Under "A second person must approve", the proposer, and the person whose agent proposed, can never approve, sign or execute it. |
 | Environment | `dev`, `staging`, `prod`. Runtime reads prod. |
 | Sign / promote | A person signs a definition in dev; promoting copies signed versions up to prod. |
 | Lane | A sending channel with caps, checks, budget, domain and sender postal address. Every send needs an activated lane. |
-| Agent key | A `gtm_...` key your agent uses. It acts for you and can never approve. |
+| Agent key | A `gtm_...` key your agent uses. It acts for you and, by default, cannot approve. |
 | Agent builder | **Settings > Agents**: draft, deploy, pause, resume and roll back the agents that run inside GTM OS. |
 | Subscription runner | A way for the built-in agents to use a person's Claude or Codex subscription instead of an API key. |
 | Dry Mode | A switch that turns customer-facing actions into drafts. It exists for the whole organization and for each engine, and the stricter one applies. |
@@ -2635,7 +2639,7 @@ Plan around these before you promise them to your team.
 - **CSV import limits.** One import call takes up to 1,000 rows (the console splits larger files into chunks for you) and 10,000,000 characters of CSV text. Members cannot commit an import or a bulk edit unless an owner or admin turns that on. A contact or deal whose company is not found is imported without a company link: the import never creates a company. A row that looks like an existing record, or like an earlier row of the same file, is held for review instead of written.
 - **Dry Mode stops customer-facing actions only.** While it is on, every customer-facing (E-class) operation becomes a logged draft with no approval. Data writes (D), stage transitions (T) and configuration (M) operations still run, so a record edit, an import or a config change is real.
 - **The strict signal gate can look like an empty ranked list on a first test.** New workspaces start on Strict, so third-party signals (a scan, looot data) wait for a person to verify them before they count or reach a seller. See [Signals](#e-hot).
-- **Draft checks are a best-effort lint.** They miss rephrasings, other languages and facts that are simply wrong. Every send still needs a person.
+- **Draft checks are a best-effort lint.** They miss rephrasings, other languages and facts that are simply wrong. Every send still goes through the send gates, and by default a person approves it.
 - **Signal strength thresholds.** Because repeated evidence of one kind is now capped, accounts that sat near the enrol and alert thresholds on repeated evidence may no longer cross them.
 - **Some text still says "Score".** Operation descriptions, the skills text and the Score app label keep the old name until the next skills release and a signed package refresh.
 - **Only bulk enrichment is a background job.** Estimates, one or two record runs, refreshing stale values and extra steps still run inside one 30 second transaction, and an organization created earlier keeps its headcount binding until the blueprint is applied again.
@@ -2660,7 +2664,7 @@ Plan around these before you promise them to your team.
 | Self-hosted WordPress | Only through the signed webhook and a receiver you run. |
 | LinkedIn through Unipile | High risk, off until an owner or admin accepts it, tested against recorded Unipile responses and not yet verified live. |
 | Gmail and Google Calendar | Polled. The wire formats are not yet verified against a live account. |
-| Microsoft Teams | A connected app for alerts and approvals, with no settings page of its own. |
+| Microsoft Teams | A connected app signed in by one person, reading that person's chats and channels, with no settings page of its own. |
 
 #### Needs a live check with real accounts
 
