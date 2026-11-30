@@ -4,6 +4,18 @@
 
 These docs are written for GTM OS 0.3.2. The latest release is 0.3.1. Pages mark behaviour that changed with "From <version>". Every page is also published as Markdown: replace .html with .md in its URL.
 
+## Start
+
+- [Start](https://ay-automate.github.io/gtmos-releases/start/index.md): Who GTM OS is for, what you need before you install it, what a first run costs, and the two ways in: the quick start, then Setup in order.
+- [Quick start](https://ay-automate.github.io/gtmos-releases/start/quickstart.md): Install GTM OS, connect one AI model and looot, scan 10 accounts and verify your first signal, alone, in about 30 minutes.
+
+## Setup
+
+- [Setup](https://ay-automate.github.io/gtmos-releases/setup/index.md): The order to set up a GTM OS organization at a glance: fourteen steps from the CLI to live engines, each with a check that says it is done.
+- [Set up GTM OS in order](https://ay-automate.github.io/gtmos-releases/setup/setup-in-order.md): The fourteen setup steps in order, from the CLI to live engines: what to do in each, the check that says it is done, and what goes wrong most.
+- [Run GTM OS as one person](https://ay-automate.github.io/gtmos-releases/setup/one-person.md): The one-person track: approve your own changes, keep the safety switches, cap the spend, work in small batches, and when to let one agent approve.
+- [Run GTM OS for several clients](https://ay-automate.github.io/gtmos-releases/setup/agency.md): The agency track: one organization per client, members and roles, a second approver, delegations, promotion per client, and a sending domain per client.
+
 ## Operate
 
 - [Upgrade and roll back](https://ay-automate.github.io/gtmos-releases/operate/upgrade-and-rollback.md): Move an instance to a new GTM OS version: update the CLI first, rehearse, upgrade with --yes, and roll back by swapping images if it fails.
