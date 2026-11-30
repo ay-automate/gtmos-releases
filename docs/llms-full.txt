@@ -561,7 +561,7 @@ There is no CLI command to verify, and an MCP agent cannot verify. Verify in the
 
 ## If something goes wrong
 
-- **The scan says "Web research is not connected, so nothing was scanned".** The scan has no looot key. From 0.3.2, saving the key in Settings > Connections is enough and needs no restart. On 0.3.1, also set `LOOOT_TOKEN` in the instance env file, then recreate the services with `docker compose up -d` so `api`, `worker` and `mcp` read it. A test button that says OK does not prove the scan can run on 0.3.1.
+- **The scan says "Web research is not connected, so nothing was scanned".** The scan has no looot key. From 0.3.2, saving the key on the "Looot (company data and enrichment)" card in Integrations > Other is enough and needs no restart. Settings > Connections is retired; the scan message still names it. On 0.3.1, also set `LOOOT_TOKEN` in the instance env file, then recreate the services with `docker compose up -d` so `api`, `worker` and `mcp` read it. A test button that says OK does not prove the scan can run on 0.3.1.
 - **The scan ran and booked cost but the feed looks empty.** The new signals are unverified. Open Signals > Review. Under Strict they appear there and nowhere else until verified.
 - **Signals are not counting in the score.** Check the gate mode in the dock's Settings. Under Strict only verified signals count.
 - **A refusal "signal.occurredAt is in the future" or "is before 1990-01-01".** Give the date the event happened.
