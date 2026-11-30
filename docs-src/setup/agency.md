@@ -14,7 +14,7 @@ Create each client as its own organization: the organization switcher's "Create 
 
 ## Members, roles and a second approver {#members-and-a-second-approver}
 
-Add people in Settings > Members with "Invite a member" (email and role). The roles are owner, admin, builder and member. Only owners and admins approve. A builder can build and connect, but cannot approve.
+Add people in Settings > Members with "Invite a member" (email and role). The invite offers member, admin and owner. GTM OS also has a builder role. Only owners and admins approve. A builder can build and connect, but cannot approve.
 
 Keep "A second person must approve" in Settings > Safety > "Who can approve changes". It is the default until someone chooses. The person who proposed a change, or whose agent proposed it, then does not approve, sign or run it. Give each client at least two owners or admins. From the CLI:
 

@@ -109,7 +109,7 @@ If you run 0.3.1, these still apply to you until you upgrade.
    On 0.3.1 an item completed through Integrations, or before the checklist existed, could stay unticked. From 0.3.2 the data-source item and most others tick from the current state.
 
 8. **"No data source has been connected yet" while a CRM is live.**
-   On 0.3.1 this appeared when the CRM was connected through Integrations > Apps. Check Integrations > Accounts and run Sync now. From 0.3.2 these count as connected.
+   On 0.3.1 this appeared when the CRM was connected through Integrations > Apps. Check Integrations > Apps and run Sync now. From 0.3.2 these count as connected.
 
 9. **A signal with an unreadable date lost its date.**
    On 0.3.1 `signals.record` dropped an `occurredAt` it could not read, without a word, and the signal aged from its observed time instead of the event date. Workaround on 0.3.1: always send a real ISO date. From 0.3.2 an unreadable date, a date before 1990-01-01 or a date more than 24 hours ahead is refused with `VALIDATION_FAILED`.

@@ -36,7 +36,7 @@ AI hold. A held AI call says "To run AI calls while Dry Mode stays on for everyt
 
 Turning organization Dry Mode off does not set an engine live. The console says so in two places:
 
-- A banner on the Safety page: "Organization Dry Mode is off, but N engines still in its own dry mode and only drafts: <names>. Turning organization Dry Mode off does not set an engine live. Set them live in Settings > Safety > Engines."
+- A banner on the Safety page: "Organization Dry Mode is off, but N engines are still in its own dry mode and only draft: <names>. Turning organization Dry Mode off does not set an engine live. Set them live in Settings > Safety > Engines."
 - The Mission Control mode chip reads "Live, N engines dry" instead of "Live".
 
 When you turn the organization switch off, the console offers "Also set the N dry engines live (each stays under your approval rules)". Launching from Setup (`onboarding.launch`) is also a person's act.
