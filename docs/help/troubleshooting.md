@@ -985,11 +985,14 @@ Members see: `Background work is off. Some tasks will wait until it is started.`
 
 Exit code 3. Before it: `WARNING: GTMOS_MASTER_KEY fingerprint <a> differs from the backup's <b>: restored credentials will NOT open with it.`
 
+On 0.3.2 the warning before it can instead say the backup was sealed with KEK provider "undefined". Then the file is the backup that `gtm upgrade` took before it started (`gtmos-pre-upgrade-<stamp>.dump`).
+
 **Why:** the backup never holds the master key. Your stored credentials are in it, sealed with the master key the backup was made with, and only that key opens them.
 
 **Fix it**
 
 - **MCP or CLI:** put the original `GTMOS_MASTER_KEY` in the instance `.env`, then run `gtm restore <file>` again. Use `--force-key-mismatch` only if you accept that every stored credential must be reconnected.
+- **The file is a `gtmos-pre-upgrade-<stamp>.dump` (0.3.2):** the upgrade wrote its `.meta.json` without the master key details, so `--yes` is refused on every 0.3.2 instance. Run `gtm restore <file>` without `--yes` and type the database name when asked. The refusal did not change your live database, and backups from `gtm backup` are not affected. From 0.3.3 this is fixed. See [Known limits](https://ay-automate.github.io/gtmos-releases/help/known-limits.html).
 
 **Who can do it:** the person who runs the instance.
 

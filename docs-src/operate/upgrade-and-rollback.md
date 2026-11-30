@@ -86,17 +86,23 @@ Done when: `gtm upgrade --check` shows the version you had before, and `docker c
 
 ### When an upgrade worked but you want the old release back
 
-1. **Check that you may go back.** This is read only.
+1. **Let enrichment runs finish.** In 0.3.2 an enrichment run that is queued or running is stored without a finish time, and 0.3.1 cannot read it: after the rollback its enrichment run listing fails. Read the runs with `enrichment.list_runs` and wait until no run is `queued` or `running`. The check in the next step does not warn about this on 0.3.2. From 0.3.3 this is fixed.
+
+   Done when: no enrichment run is `queued` or `running`.
+
+   If you already rolled back and the enrichment run listing fails on 0.3.1, open an issue at https://github.com/ay-automate/gtmos-releases/issues with the message you see and the output of `gtm upgrade --check`.
+
+2. **Check that you may go back.** This is read only.
 
    ```bash
    gtm upgrade --rollback-check 0.3.1
    ```
 
-   For 0.3.1 or 0.3.0 it answers that nothing blocks the rollback, because both know every connection type and approval event that 0.3.2 can hold. If it refuses, it prints the exact fix. Nothing changes.
+   For 0.3.1 or 0.3.0 it answers that nothing blocks the rollback, because both know every connection type and approval event that 0.3.2 can hold. It does not check enrichment runs (step 1). If it refuses, it prints the exact fix. Nothing changes.
 
    Done when: it exits with code 0.
 
-2. **Swap the images back.**
+3. **Swap the images back.**
 
    ```bash
    gtm upgrade --rollback 0.3.1 --yes
@@ -106,7 +112,7 @@ Done when: `gtm upgrade --check` shows the version you had before, and `docker c
 
    Done when: it says "rolled back" and `gtm upgrade --check` shows 0.3.1 (or 0.3.0).
 
-Restoring a backup with `gtm restore <file>` is the last resort for damaged data, not part of a rollback. See [Backup and restore](backup-and-restore.md).
+Restoring a backup with `gtm restore <file>` is the last resort for damaged data, not part of a rollback. See [Backup and restore](backup-and-restore.md). On 0.3.2, restore the backup the upgrade took (`gtmos-pre-upgrade-<stamp>.dump`) without `--yes`: with `--yes` it is refused with exit code 3 and nothing changes. From 0.3.3 this is fixed.
 
 ## If something goes wrong
 

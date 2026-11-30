@@ -625,17 +625,23 @@ Done when: `gtm upgrade --check` shows the version you had before, and `docker c
 
 ### When an upgrade worked but you want the old release back
 
-1. **Check that you may go back.** This is read only.
+1. **Let enrichment runs finish.** In 0.3.2 an enrichment run that is queued or running is stored without a finish time, and 0.3.1 cannot read it: after the rollback its enrichment run listing fails. Read the runs with `enrichment.list_runs` and wait until no run is `queued` or `running`. The check in the next step does not warn about this on 0.3.2. From 0.3.3 this is fixed.
+
+   Done when: no enrichment run is `queued` or `running`.
+
+   If you already rolled back and the enrichment run listing fails on 0.3.1, open an issue at https://github.com/ay-automate/gtmos-releases/issues with the message you see and the output of `gtm upgrade --check`.
+
+2. **Check that you may go back.** This is read only.
 
    ```bash
    gtm upgrade --rollback-check 0.3.1
    ```
 
-   For 0.3.1 or 0.3.0 it answers that nothing blocks the rollback, because both know every connection type and approval event that 0.3.2 can hold. If it refuses, it prints the exact fix. Nothing changes.
+   For 0.3.1 or 0.3.0 it answers that nothing blocks the rollback, because both know every connection type and approval event that 0.3.2 can hold. It does not check enrichment runs (step 1). If it refuses, it prints the exact fix. Nothing changes.
 
    Done when: it exits with code 0.
 
-2. **Swap the images back.**
+3. **Swap the images back.**
 
    ```bash
    gtm upgrade --rollback 0.3.1 --yes
@@ -645,7 +651,7 @@ Done when: `gtm upgrade --check` shows the version you had before, and `docker c
 
    Done when: it says "rolled back" and `gtm upgrade --check` shows 0.3.1 (or 0.3.0).
 
-Restoring a backup with `gtm restore <file>` is the last resort for damaged data, not part of a rollback. See [Backup and restore](https://ay-automate.github.io/gtmos-releases/operate/backup-and-restore.html).
+Restoring a backup with `gtm restore <file>` is the last resort for damaged data, not part of a rollback. See [Backup and restore](https://ay-automate.github.io/gtmos-releases/operate/backup-and-restore.html). On 0.3.2, restore the backup the upgrade took (`gtmos-pre-upgrade-<stamp>.dump`) without `--yes`: with `--yes` it is refused with exit code 3 and nothing changes. From 0.3.3 this is fixed.
 
 ## If something goes wrong
 
@@ -677,7 +683,7 @@ From 0.3.2. The CLI 0.3.1 and older have no `gtm backup` or `gtm restore`. On th
 - It never holds your master key (`GTMOS_MASTER_KEY`), the role passwords or the Postgres password. Your stored connection credentials are in it, sealed with the master key. Keep the key apart from the backup: without it a restore brings your data back but not your connections.
 - It is not encrypted and it holds personal data. Keep the `backups` folder private (files are written readable by you only on Linux and macOS) and move copies off the machine.
 - It is taken while the apps run, so it is consistent as of one moment. It is not point-in-time recovery. Schedule `gtm backup` yourself (cron or Task Scheduler) and copy the files off the host.
-- `gtm upgrade` also takes its own `gtmos-pre-upgrade-<stamp>.dump` before every update and keeps the newest five. You can restore it the same way.
+- `gtm upgrade` also takes its own `gtmos-pre-upgrade-<stamp>.dump` before every update and keeps the newest five. You can restore it the same way, but on 0.3.2 without `--yes`: its `.meta.json` lacks the master key details, so `gtm restore <file> --yes` is refused with exit code 3 and changes nothing. From 0.3.3 this is fixed.
 
 Keep `GTMOS_MASTER_KEY` apart from the backups, in your own password manager. Without it a restore brings back all your data, but every stored credential (connections, OAuth tokens, single sign-on) is unreadable.
 
@@ -722,6 +728,8 @@ Keep `GTMOS_MASTER_KEY` apart from the backups, in your own password manager. Wi
    ```bash
    gtm restore <file> --yes
    ```
+
+   On 0.3.2, restore a `gtmos-pre-upgrade-<stamp>.dump` without `--yes`: with `--yes` it is refused (exit code 3) and nothing changes. You see a warning that the backup was sealed with KEK provider "undefined" before the prompt. From 0.3.3 this is fixed.
 
    Only add `--force-key-mismatch` if you accept losing every stored credential:
 
@@ -6993,11 +7001,14 @@ Members see: `Background work is off. Some tasks will wait until it is started.`
 
 Exit code 3. Before it: `WARNING: GTMOS_MASTER_KEY fingerprint <a> differs from the backup's <b>: restored credentials will NOT open with it.`
 
+On 0.3.2 the warning before it can instead say the backup was sealed with KEK provider "undefined". Then the file is the backup that `gtm upgrade` took before it started (`gtmos-pre-upgrade-<stamp>.dump`).
+
 **Why:** the backup never holds the master key. Your stored credentials are in it, sealed with the master key the backup was made with, and only that key opens them.
 
 **Fix it**
 
 - **MCP or CLI:** put the original `GTMOS_MASTER_KEY` in the instance `.env`, then run `gtm restore <file>` again. Use `--force-key-mismatch` only if you accept that every stored credential must be reconnected.
+- **The file is a `gtmos-pre-upgrade-<stamp>.dump` (0.3.2):** the upgrade wrote its `.meta.json` without the master key details, so `--yes` is refused on every 0.3.2 instance. Run `gtm restore <file>` without `--yes` and type the database name when asked. The refusal did not change your live database, and backups from `gtm backup` are not affected. From 0.3.3 this is fixed. See [Known limits](https://ay-automate.github.io/gtmos-releases/help/known-limits.html).
 
 **Who can do it:** the person who runs the instance.
 
@@ -7353,6 +7364,14 @@ This page lists what 0.3.2 does not do yet, and what to do about it. Last checke
 19. **The console worker buttons need the supervisor.**
     In 0.3.2 the Start and Stop buttons in Settings > Worker work only when the install runs the worker supervisor (`GTMOS_WORKER_SUPERVISOR=1`). On a usual Docker install the page says the console cannot start or stop the worker.
     What to do: run `gtm worker start`, or the worker service of your install (`gtm up` starts it).
+
+20. **Restoring the backup that `gtm upgrade` took is refused with `--yes`.**
+    In 0.3.2 the backup that `gtm upgrade` takes before it starts (`backups/gtmos-pre-upgrade-<stamp>.dump`) is written without the master key details in its `.meta.json`. `gtm restore <file> --yes` reads that as a key mismatch and stops with exit code 3, on every 0.3.2 instance. The refusal changes nothing: your live database is as it was. Backups you take yourself with `gtm backup` are not affected. From 0.3.3 this is fixed.
+    What to do: restore that file without `--yes`. Run `gtm restore backups/gtmos-pre-upgrade-<stamp>.dump` and type the database name when asked. Before the prompt you see a warning that the backup was sealed with KEK provider "undefined": it comes from this limit. Keep the original `GTMOS_MASTER_KEY` in `.env`, as for any restore.
+
+21. **Rolling back to 0.3.1 while an enrichment run is unfinished breaks the run list on 0.3.1.**
+    In 0.3.2 an enrichment run that is queued or running is stored without a finish time. 0.3.1 cannot read such a run, so after `gtm upgrade --rollback 0.3.1` its enrichment run listing fails. `gtm upgrade --rollback-check 0.3.1` does not warn about this on 0.3.2. From 0.3.3 this is fixed.
+    What to do: before you roll back, read the runs with `enrichment.list_runs` and wait until no run is `queued` or `running`. If you already rolled back and the enrichment run listing fails on 0.3.1, open an issue at https://github.com/ay-automate/gtmos-releases/issues with the message you see and the output of `gtm upgrade --check`.
 
 ## Problems of 0.3.1 that 0.3.2 fixes
 

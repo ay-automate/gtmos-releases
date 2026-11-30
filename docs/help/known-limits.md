@@ -76,6 +76,14 @@ This page lists what 0.3.2 does not do yet, and what to do about it. Last checke
     In 0.3.2 the Start and Stop buttons in Settings > Worker work only when the install runs the worker supervisor (`GTMOS_WORKER_SUPERVISOR=1`). On a usual Docker install the page says the console cannot start or stop the worker.
     What to do: run `gtm worker start`, or the worker service of your install (`gtm up` starts it).
 
+20. **Restoring the backup that `gtm upgrade` took is refused with `--yes`.**
+    In 0.3.2 the backup that `gtm upgrade` takes before it starts (`backups/gtmos-pre-upgrade-<stamp>.dump`) is written without the master key details in its `.meta.json`. `gtm restore <file> --yes` reads that as a key mismatch and stops with exit code 3, on every 0.3.2 instance. The refusal changes nothing: your live database is as it was. Backups you take yourself with `gtm backup` are not affected. From 0.3.3 this is fixed.
+    What to do: restore that file without `--yes`. Run `gtm restore backups/gtmos-pre-upgrade-<stamp>.dump` and type the database name when asked. Before the prompt you see a warning that the backup was sealed with KEK provider "undefined": it comes from this limit. Keep the original `GTMOS_MASTER_KEY` in `.env`, as for any restore.
+
+21. **Rolling back to 0.3.1 while an enrichment run is unfinished breaks the run list on 0.3.1.**
+    In 0.3.2 an enrichment run that is queued or running is stored without a finish time. 0.3.1 cannot read such a run, so after `gtm upgrade --rollback 0.3.1` its enrichment run listing fails. `gtm upgrade --rollback-check 0.3.1` does not warn about this on 0.3.2. From 0.3.3 this is fixed.
+    What to do: before you roll back, read the runs with `enrichment.list_runs` and wait until no run is `queued` or `running`. If you already rolled back and the enrichment run listing fails on 0.3.1, open an issue at https://github.com/ay-automate/gtmos-releases/issues with the message you see and the output of `gtm upgrade --check`.
+
 ## Problems of 0.3.1 that 0.3.2 fixes
 
 If you run 0.3.1, these still apply to you until you upgrade.

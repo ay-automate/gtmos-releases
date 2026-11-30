@@ -17,7 +17,7 @@ From 0.3.2. The CLI 0.3.1 and older have no `gtm backup` or `gtm restore`. On th
 - It never holds your master key (`GTMOS_MASTER_KEY`), the role passwords or the Postgres password. Your stored connection credentials are in it, sealed with the master key. Keep the key apart from the backup: without it a restore brings your data back but not your connections.
 - It is not encrypted and it holds personal data. Keep the `backups` folder private (files are written readable by you only on Linux and macOS) and move copies off the machine.
 - It is taken while the apps run, so it is consistent as of one moment. It is not point-in-time recovery. Schedule `gtm backup` yourself (cron or Task Scheduler) and copy the files off the host.
-- `gtm upgrade` also takes its own `gtmos-pre-upgrade-<stamp>.dump` before every update and keeps the newest five. You can restore it the same way.
+- `gtm upgrade` also takes its own `gtmos-pre-upgrade-<stamp>.dump` before every update and keeps the newest five. You can restore it the same way, but on 0.3.2 without `--yes`: its `.meta.json` lacks the master key details, so `gtm restore <file> --yes` is refused with exit code 3 and changes nothing. From 0.3.3 this is fixed.
 
 Keep `GTMOS_MASTER_KEY` apart from the backups, in your own password manager. Without it a restore brings back all your data, but every stored credential (connections, OAuth tokens, single sign-on) is unreadable.
 
@@ -62,6 +62,8 @@ Keep `GTMOS_MASTER_KEY` apart from the backups, in your own password manager. Wi
    ```bash
    gtm restore <file> --yes
    ```
+
+   On 0.3.2, restore a `gtmos-pre-upgrade-<stamp>.dump` without `--yes`: with `--yes` it is refused (exit code 3) and nothing changes. You see a warning that the backup was sealed with KEK provider "undefined" before the prompt. From 0.3.3 this is fixed.
 
    Only add `--force-key-mismatch` if you accept losing every stored credential:
 
