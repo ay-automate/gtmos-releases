@@ -771,7 +771,7 @@ Goal: always know the next useful step, based on what really happened in your wo
 2. Each open milestone says what to do next. A fact GTM OS cannot read reads "unknown", never a guess.
 3. Ask your agent "what is my next first-win step?" for the same answer.
 
-Milestones are computed from events and from the live state of your workspace, never from clicks. The "a second person approved" milestone still counts only from the approval event.
+Milestones are computed from events and from the live state of your workspace, never from clicks. The "a second person approved" milestone also reads the approvals already recorded.
 
 > [!CHANGED] From 0.3.2
 > An app connected through **Integrations > Apps**, and a source with a completed sync, count as connected, so "No data source has been connected yet." no longer shows while a CRM is live. On 0.3.1 that message and an unticked milestone can appear for an app connected through Integrations: open the app and run **Sync now**; the CRM still works.

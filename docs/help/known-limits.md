@@ -11,72 +11,68 @@ This page lists what 0.3.2 does not do yet, and what to do about it. Last checke
    Enrichment runs over more than two records are background jobs from 0.3.2. Other operations that do their work inside one call are not. Examples: `enrichment.refresh_stale`, `enrichment.run_steps`, the `job_change_detect` step of `enrich_contacts`, `identity_dq.scan_duplicates`, `identity_dq.quality_report`, `classification.sweep`, `canon.import`, `sync.completeness.run`, and `onboarding.launch`. A large run can hit the limit and fail. The limit is `GTMOS_OPERATION_TX_TIMEOUT_MS`, 30000 by default.
    What to do: run these on small sets, read the result in the run log, and raise the limit only if you run your own instance and understand the load.
 
-2. **The first-win item "A second person approved a proposed action" is event-only.**
-   Every other first-win item can tick from the current state. This one ticks only when the approval event happens. If the approval happened before the checklist existed, it stays unticked.
-   What to do: do not read it as proof either way. Open Approvals to see what was decided.
-
-3. **MCP reconnect after a restart is verified on Claude Code only.**
+2. **MCP reconnect after a restart is verified on Claude Code only.**
    When the stack is recreated, the MCP server keeps no session, so the same key works again once the stack is healthy. In Claude Code, type `/mcp`, pick gtmos and reconnect. In other clients this has not been checked.
    What to do: wait for the stack to be healthy, then reconnect. If the tools do not return, restart the coding agent. A 401 after a restart means the key was rotated or revoked.
 
-4. **arm64 on real hardware is not confirmed.**
+3. **arm64 on real hardware is not confirmed.**
    The images are built for linux/amd64 and linux/arm64. The emulation proof was done on the mcp image. See [Images and architectures](https://ay-automate.github.io/gtmos-releases/operate/images-and-architectures.html).
    What to do: on an arm64 host, run the checks on that page and report what you see.
 
-5. **Existing organizations keep their old headcount binding.**
+4. **Existing organizations keep their old headcount binding.**
    The new rule that skips an account without a LinkedIn company URL is part of the blueprint. An organization that applied the blueprint earlier keeps the old binding.
    What to do: re-apply the blueprint.
 
-6. **Signal strength can move.**
+5. **Signal strength can move.**
    Repeated evidence of one kind is capped. An account that sat near the enrol (50) or alert (60) threshold on repeated evidence may no longer cross it.
 
-7. **Scores move once after the update.**
+6. **Scores move once after the update.**
    Signals age from the event date and the first rescan re-scores every scored account. Accounts with old events recorded recently may drop.
 
-8. **Draft quality is a best-effort check.**
+7. **Draft quality is a best-effort check.**
    It misses rephrasings, other languages and facts that are simply wrong. Every send still needs a person.
 
-9. **The subscription runner has honest limits.**
+8. **The subscription runner has honest limits.**
    One computer's CLI login, the vendor's rate limits and terms, text only, refused under a residency or zero-retention rule. See [Subscription runner](https://ay-automate.github.io/gtmos-releases/operate/subscription-runner.html).
 
-10. **Some text still says "Score engine".**
+9. **Some text still says "Score engine".**
     The console and the guides say Qualification. A few operation descriptions and the Score app label still say Score. The engine key and the `score.*` names do not change.
 
-11. **Not in 0.3.2.**
+10. **Not in 0.3.2.**
     The owner password out of `.env`, the re-index spend under Dry Mode, other messaging channels, and a console banner that says to update the CLI first. Upgrade the CLI first on your own, as in [Upgrade and rollback](https://ay-automate.github.io/gtmos-releases/operate/upgrade-and-rollback.html).
 
-12. **Not live-verified.**
+11. **Not live-verified.**
     Everything was tested against fake providers and automated tests. Not checked against real accounts or in a browser: visual checks of the new console pages, browser walks of the new pages, live Search Console and a live page crawl, the subscription runner against a real vendor CLI, a live Slack post from an agent, and a 24 hour soak.
 
-13. **A long draft body blocks the send.**
+12. **A long draft body blocks the send.**
     A first message body over 200 words is refused when its send is proposed. A body of 121 to 200 words only gets a warning. See [Outreach draft quality](https://ay-automate.github.io/gtmos-releases/engines/outreach-draft-quality.html).
     What to do: keep a first message to 120 words or fewer.
 
-14. **Bulk verify skips low-relevance signals without saying so.**
+13. **Bulk verify skips low-relevance signals without saying so.**
     Verifying several signals at once in Signals > Review skips web signals flagged low relevance, and the result does not count them as skipped for that reason.
     What to do: verify low-relevance signals one at a time.
 
-15. **The first-sync preview has no console page.**
+14. **The first-sync preview has no console page.**
     `crm.sync_preview`, which shows what the first CRM sync will do, is available over MCP and the REST API only.
     What to do: ask your coding agent to run it before the first sync.
 
-16. **Companies created from mailbox correspondents are prospects.**
+15. **Companies created from mailbox correspondents are prospects.**
     A company created from the people you email is marked prospect, so Qualification scores it until a person marks it other.
     What to do: review new companies from your mailbox and mark the ones you do not sell to as other.
 
-17. **The unknown-key error does not mention the flat body.**
+16. **The unknown-key error does not mention the flat body.**
     In 0.3.2 an operation refuses an input key it does not know, with `VALIDATION_FAILED` and "Nothing ran". When you call the REST API with the fields wrapped in `{"input": ...}`, the error names the key `input` and does not say that the body must be flat.
     What to do: send the operation's fields directly as the JSON body, with no `input` wrapper.
 
-18. **Some messages still name the old Connections page.**
+17. **Some messages still name the old Connections page.**
     In 0.3.2 a few product messages still say "Settings > Connections" or "Integrations > Connections", for example when the signal scan has no data provider. That page is now Integrations: AI models are on the Agents tab, and the data provider key and MCP servers are on the Other tab.
     What to do: read those messages as Integrations.
 
-19. **A model step that times out is not cancelled on the network.**
+18. **A model step that times out is not cancelled on the network.**
     In 0.3.2, when a model step times out, a late answer is refused so it cannot spend, but the HTTP request to the provider is not cancelled.
     What to do: nothing. The late answer cannot spend.
 
-20. **The console worker buttons need the supervisor.**
+19. **The console worker buttons need the supervisor.**
     In 0.3.2 the Start and Stop buttons in Settings > Worker work only when the install runs the worker supervisor (`GTMOS_WORKER_SUPERVISOR=1`). On a usual Docker install the page says the console cannot start or stop the worker.
     What to do: run `gtm worker start`, or the worker service of your install (`gtm up` starts it).
 
