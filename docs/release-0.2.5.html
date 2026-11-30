@@ -1,35 +1,65 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-root="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GTM OS 0.2.5 release notes</title>
+<title>GTM OS 0.2.5 release notes | GTM OS docs</title>
 <meta name="description" content="Release notes for GTM OS 0.2.5: what is new, how to upgrade, the breaking change for self-hosters, and known limitations.">
 <meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://ay-automate.github.io/gtmos-releases/release-0.2.5.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GTM OS">
+<meta property="og:title" content="GTM OS 0.2.5 release notes">
+<meta property="og:description" content="Release notes for GTM OS 0.2.5: what is new, how to upgrade, the breaking change for self-hosters, and known limitations.">
+<meta property="og:url" content="https://ay-automate.github.io/gtmos-releases/release-0.2.5.html">
+<meta property="og:image" content="https://ay-automate.github.io/gtmos-releases/assets/brand/og-image.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="The GTM OS logo: gtm, go to market os">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GTM OS 0.2.5 release notes">
+<meta name="twitter:description" content="Release notes for GTM OS 0.2.5: what is new, how to upgrade, the breaking change for self-hosters, and known limitations.">
+<meta name="twitter:image" content="https://ay-automate.github.io/gtmos-releases/assets/brand/og-image.png">
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js"></script>
 <script src="assets/release-status.js"></script>
 <script src="assets/release-banner.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"GTM OS 0.2.5 release notes","description":"Release notes for GTM OS 0.2.5: what is new, how to upgrade, the breaking change for self-hosters, and known limitations.","about":{"@type":"SoftwareApplication","name":"GTM OS","softwareVersion":"0.2.5","applicationCategory":"BusinessApplication","operatingSystem":"macOS, Windows, Linux (Docker)"},"isPartOf":{"@type":"WebSite","name":"GTM OS","url":"https://ay-automate.github.io/gtmos-releases/"},"url":"https://ay-automate.github.io/gtmos-releases/release-0.2.5.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GTM OS","item":"https://ay-automate.github.io/gtmos-releases/"},{"@type":"ListItem","position":2,"name":"Releases","item":"https://ay-automate.github.io/gtmos-releases/releases/"},{"@type":"ListItem","position":3,"name":"GTM OS 0.2.5","item":"https://ay-automate.github.io/gtmos-releases/release-0.2.5.html"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">G</span>GTM OS</a>
-    <nav class="site-nav" aria-label="Primary">
-      <a href="index.html">Overview</a>
+  <div class="wrap hdr">
+    <a class="brand" href="index.html" aria-label="GTM OS home">
+      <img class="logo logo-on-light" src="assets/brand/lockup-on-light-176.png" srcset="assets/brand/lockup-on-light-176.png 1x, assets/brand/lockup-on-light-320.png 2x" width="78" height="36" alt="GTM OS">
+      <img class="logo logo-on-dark" src="assets/brand/lockup-on-dark-176.png" srcset="assets/brand/lockup-on-dark-176.png 1x, assets/brand/lockup-on-dark-320.png 2x" width="75" height="36" alt="GTM OS">
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a href="start/index.html">Start</a>
+      <a href="setup/index.html">Setup</a>
+      <a href="operate/index.html">Operate</a>
+      <a href="governance/index.html">Governance</a>
+      <a href="engines/index.html">Engines</a>
+      <a href="reference/index.html">Reference</a>
+      <a href="help/index.html">Help</a>
+      <a href="releases/index.html" aria-current="page">Releases</a>
       <a href="videos/index.html">Videos</a>
-      <a href="user-guide.html">User guide</a>
-      <a href="product-documentation.html">Product docs</a>
-      <a href="https://github.com/ay-automate/gtmos-releases/releases">Releases</a>
     </nav>
-    <button class="theme-btn" type="button" aria-label="Switch theme" aria-pressed="false"></button>
+    <div class="hdr-tools">
+      <button class="search-btn" type="button" aria-haspopup="dialog" aria-controls="search-dialog"><span>Search</span> <kbd>/</kbd></button>
+      <button class="theme-btn" type="button" aria-label="Switch theme" aria-pressed="false"></button>
+    </div>
   </div>
 </header>
 
 <main id="main">
   <div class="wrap page-h">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">GTM OS</a></li><li><a href="releases/index.html">Releases</a></li><li aria-current="page">GTM OS 0.2.5</li></ol></nav>
     <p class="eyebrow">Release notes</p>
     <h1>GTM OS 0.2.5</h1>
   </div>
@@ -86,13 +116,25 @@ gtm upgrade --channel stable --yes</code><button class="copy" type="button" data
 
 <footer class="site-footer">
   <div class="wrap">
-    <p>GTM OS by AY Automate. Rendered from <a href="https://github.com/ay-automate/gtmos-releases/blob/main/releases/0.2.5.md">releases/0.2.5.md</a>.</p>
-    <ul>
-      <li><a href="index.html">Overview</a></li>
-      <li><a href="user-guide.html#upgrade">Upgrade guide</a></li>
-      <li><a href="https://github.com/ay-automate/gtmos-releases/issues">Support</a></li>
-    </ul>
+    <div class="foot-brand">
+      <p><b>GTM OS.</b> This site holds releases and documentation only.</p>
+      <p>Rendered from <a href="https://github.com/ay-automate/gtmos-releases/blob/main/releases/0.2.5.md">releases/0.2.5.md</a>.</p>
+      <p>Written for GTM OS 0.3.2. <a href="https://github.com/ay-automate/gtmos-releases">Source of this site on GitHub</a>. <a href="https://github.com/ay-automate/gtmos-releases/issues">Ask for help or report a problem</a>.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="foot-links"><li><a href="start/index.html">Start</a></li><li><a href="setup/index.html">Setup</a></li><li><a href="operate/index.html">Operate</a></li><li><a href="governance/index.html">Governance</a></li><li><a href="engines/index.html">Engines</a></li><li><a href="reference/index.html">Reference</a></li><li><a href="help/index.html">Help</a></li><li><a href="releases/index.html">Releases</a></li><li><a href="videos/index.html">Videos</a></li></ul>
+      <ul class="foot-links foot-small"><li><a href="llms.txt">llms.txt</a></li><li><a href="sitemap.xml">Sitemap</a></li><li><a href="releases.json">Release list</a></li></ul>
+    </nav>
   </div>
 </footer>
+<dialog class="search-dialog" id="search-dialog" aria-label="Search the docs">
+  <form method="dialog" class="search-form" role="search">
+    <label class="sr" for="search-input">Search the docs</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the docs, or paste the message on your screen" aria-describedby="search-help" aria-controls="search-results">
+    <button class="search-close" type="submit" aria-label="Close search">Esc</button>
+  </form>
+  <p id="search-help" class="search-help">Type at least two letters. Results come from every page, the release notes and the video titles.</p>
+  <ul id="search-results" class="search-results" aria-live="polite"></ul>
+</dialog>
 </body>
 </html>

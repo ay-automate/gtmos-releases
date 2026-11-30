@@ -13,6 +13,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { head, header, footer, breadcrumbs, SITE } from "./lib/site.mjs";
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const version = process.argv[2];
@@ -78,8 +79,11 @@ function blocks(lines) {
       }
       const tag = ordered ? "ol" : "ul";
       html.push(`<${tag}>` + items.map((it) => {
-        const first = it[0];
-        const rest = it.slice(1);
+        // A first line wrapped over several source lines is one paragraph: join it before any nested block.
+        let k = 1;
+        let first = it[0];
+        while (k < it.length && it[k].trim() && !/^(```|#{1,3} |- |\d+\. )/.test(it[k])) first += " " + it[k++].trim();
+        const rest = it.slice(k);
         // A plain first line followed by nested content: first line as text, rest as blocks.
         const restHtml = rest.length ? blocks(rest) : "";
         return `<li>${inline(first)}${restHtml}</li>`;
@@ -99,38 +103,24 @@ const lines = md.split("\n");
 const h1 = (lines.find((l) => l.startsWith("# ")) || `# GTM OS ${version}`).slice(2);
 const body = blocks(lines.filter((l, idx) => !(idx === lines.indexOf("# " + h1))));
 
-const page = `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(h1)} release notes</title>
-<meta name="description" content="Release notes for ${esc(h1)}: what is new, how to upgrade, the breaking change for self-hosters, and known limitations.">
-<meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/site.css">
-<script src="assets/site.js"></script>
-<script src="assets/release-status.js"></script>
-<script src="assets/release-banner.js"></script>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">G</span>GTM OS</a>
-    <nav class="site-nav" aria-label="Primary">
-      <a href="index.html">Overview</a>
-      <a href="videos/index.html">Videos</a>
-      <a href="user-guide.html">User guide</a>
-      <a href="product-documentation.html">Product docs</a>
-      <a href="https://github.com/ay-automate/gtmos-releases/releases">Releases</a>
-    </nav>
-    <button class="theme-btn" type="button" aria-label="Switch theme" aria-pressed="false"></button>
-  </div>
-</header>
+const description = `Release notes for ${h1}: what is new, how to upgrade, the breaking change for self-hosters, and known limitations.`;
+const path = `release-${version}.html`;
+const crumbs = [{ name: "GTM OS", path: "index.html" }, { name: "Releases", path: "releases/index.html" }, { name: h1, path }];
+const article = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  headline: `${h1} release notes`,
+  description,
+  about: { "@type": "SoftwareApplication", name: "GTM OS", softwareVersion: version, applicationCategory: "BusinessApplication", operatingSystem: "macOS, Windows, Linux (Docker)" },
+  isPartOf: { "@type": "WebSite", name: "GTM OS", url: SITE.base },
+  url: SITE.base + path,
+};
+const page = `${head({ title: `${h1} release notes`, description, path, jsonld: [article, breadcrumbs(crumbs)] })}
+${header({ active: "releases" })}
 
 <main id="main">
   <div class="wrap page-h">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">GTM OS</a></li><li><a href="releases/index.html">Releases</a></li><li aria-current="page">${esc(h1)}</li></ol></nav>
     <p class="eyebrow">Release notes</p>
     <h1>${esc(h1)}</h1>
   </div>
@@ -141,19 +131,7 @@ ${body}
   </div>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <p>GTM OS by AY Automate. Rendered from <a href="${BLOB}${version}.md">releases/${version}.md</a>.</p>
-    <ul>
-      <li><a href="index.html">Overview</a></li>
-      <li><a href="user-guide.html#upgrade">Upgrade guide</a></li>
-      <li><a href="https://github.com/ay-automate/gtmos-releases/issues">Support</a></li>
-    </ul>
-  </div>
-</footer>
-</body>
-</html>
-`;
+${footer({ note: `Rendered from <a href="${BLOB}${version}.md">releases/${version}.md</a>.` })}`;
 
 if (process.argv.includes("--check")) {
   const cur = existsSync(out) ? readFileSync(out, "utf8") : "";

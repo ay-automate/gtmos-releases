@@ -1,35 +1,65 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-root="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GTM OS 0.3.1 release notes</title>
-<meta name="description" content="Release notes for GTM OS 0.3.1: what is new, what to know before you upgrade, how to upgrade, and known limits.">
+<title>GTM OS 0.3.1 release notes | GTM OS docs</title>
+<meta name="description" content="Release notes for GTM OS 0.3.1: what is new, how to upgrade, the breaking change for self-hosters, and known limitations.">
 <meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://ay-automate.github.io/gtmos-releases/release-0.3.1.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GTM OS">
+<meta property="og:title" content="GTM OS 0.3.1 release notes">
+<meta property="og:description" content="Release notes for GTM OS 0.3.1: what is new, how to upgrade, the breaking change for self-hosters, and known limitations.">
+<meta property="og:url" content="https://ay-automate.github.io/gtmos-releases/release-0.3.1.html">
+<meta property="og:image" content="https://ay-automate.github.io/gtmos-releases/assets/brand/og-image.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="The GTM OS logo: gtm, go to market os">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GTM OS 0.3.1 release notes">
+<meta name="twitter:description" content="Release notes for GTM OS 0.3.1: what is new, how to upgrade, the breaking change for self-hosters, and known limitations.">
+<meta name="twitter:image" content="https://ay-automate.github.io/gtmos-releases/assets/brand/og-image.png">
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js"></script>
 <script src="assets/release-status.js"></script>
 <script src="assets/release-banner.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"GTM OS 0.3.1 release notes","description":"Release notes for GTM OS 0.3.1: what is new, how to upgrade, the breaking change for self-hosters, and known limitations.","about":{"@type":"SoftwareApplication","name":"GTM OS","softwareVersion":"0.3.1","applicationCategory":"BusinessApplication","operatingSystem":"macOS, Windows, Linux (Docker)"},"isPartOf":{"@type":"WebSite","name":"GTM OS","url":"https://ay-automate.github.io/gtmos-releases/"},"url":"https://ay-automate.github.io/gtmos-releases/release-0.3.1.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GTM OS","item":"https://ay-automate.github.io/gtmos-releases/"},{"@type":"ListItem","position":2,"name":"Releases","item":"https://ay-automate.github.io/gtmos-releases/releases/"},{"@type":"ListItem","position":3,"name":"GTM OS 0.3.1","item":"https://ay-automate.github.io/gtmos-releases/release-0.3.1.html"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">G</span>GTM OS</a>
-    <nav class="site-nav" aria-label="Primary">
-      <a href="index.html">Overview</a>
+  <div class="wrap hdr">
+    <a class="brand" href="index.html" aria-label="GTM OS home">
+      <img class="logo logo-on-light" src="assets/brand/lockup-on-light-176.png" srcset="assets/brand/lockup-on-light-176.png 1x, assets/brand/lockup-on-light-320.png 2x" width="78" height="36" alt="GTM OS">
+      <img class="logo logo-on-dark" src="assets/brand/lockup-on-dark-176.png" srcset="assets/brand/lockup-on-dark-176.png 1x, assets/brand/lockup-on-dark-320.png 2x" width="75" height="36" alt="GTM OS">
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a href="start/index.html">Start</a>
+      <a href="setup/index.html">Setup</a>
+      <a href="operate/index.html">Operate</a>
+      <a href="governance/index.html">Governance</a>
+      <a href="engines/index.html">Engines</a>
+      <a href="reference/index.html">Reference</a>
+      <a href="help/index.html">Help</a>
+      <a href="releases/index.html" aria-current="page">Releases</a>
       <a href="videos/index.html">Videos</a>
-      <a href="user-guide.html">User guide</a>
-      <a href="product-documentation.html">Product docs</a>
-      <a href="https://github.com/ay-automate/gtmos-releases/releases">Releases</a>
     </nav>
-    <button class="theme-btn" type="button" aria-label="Switch theme" aria-pressed="false"></button>
+    <div class="hdr-tools">
+      <button class="search-btn" type="button" aria-haspopup="dialog" aria-controls="search-dialog"><span>Search</span> <kbd>/</kbd></button>
+      <button class="theme-btn" type="button" aria-label="Switch theme" aria-pressed="false"></button>
+    </div>
   </div>
 </header>
 
 <main id="main">
   <div class="wrap page-h">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">GTM OS</a></li><li><a href="releases/index.html">Releases</a></li><li aria-current="page">GTM OS 0.3.1</li></ol></nav>
     <p class="eyebrow">Release notes</p>
     <h1>GTM OS 0.3.1</h1>
   </div>
@@ -38,62 +68,43 @@
 <p>CLI: <code>@gtmos/cli</code> 0.3.1. Images: <code>ghcr.io/ay-automate/gtmos-{api,worker,mcp,console}:0.3.1</code> (also tagged <code>stable</code> once the stable channel moves), plus <code>pgvector/pgvector:pg16</code>.</p>
 <p>0.3.1 is a patch release driven by a real, live setup of a brand on 0.3.0. It makes setup honest and short for one person, makes the approval and agent rules clearer and safer, lets agents do much more through MCP while keeping the very risky actions with people, and fixes the gaps the live test found in integrations, packages, the setup wizard, scoring and the console.</p>
 <p>The catalog is now 962 operations (430 Q, 360 D, 5 T, 33 E, 134 M).</p>
-<h2>Before you upgrade</h2>
-<ul>
-<li><b>Agents now run three checks directly.</b> <code>connections.test</code>, <code>connections.preflight</code> and <code>crm.sync</code> run directly with a granted agent key (limited per minute, per day and per organization). Before, an agent key got a proposal. Send <code>mode: "propose"</code> to keep the old behaviour. With Dry Mode on, an agent <code>crm.sync</code> still becomes a proposal.</li>
-<li><b>An agent never stores a key you paste in chat.</b> An agent that calls <code>connections.create</code> or <code>connections.rotate</code> now gets a request for a person to type the key (<code>connections.request_secret</code>). A person enters it in the console.</li>
-<li><b>Live email lanes need a postal address.</b> On a live instance a lane that sends email without a postal address now has its applies and sends refused. Existing lanes are not paused, but their sends are refused until you add the address.</li>
-<li><b>Scores from the stock model are provisional.</b> They are capped below qualified and never drive seeds, enrichment order or outreach. New organizations score only with a signed model (strict mode). On an existing organization, an owner can run the one-time rescore.</li>
-<li><b>The Workbench tab of the Score engine moved.</b> Anyone who had hidden the old tab sees it again.</li>
-<li><b>A step-up factor exists, and it is off by default.</b> An owner can set up an authenticator for sensitive grants. It needs its own key (<code>GTMOS_STEPUP_KEY</code>) and an email transport. Grants for agents stay off. See step-up factor.</li>
-<li><b>Setup is solo by default.</b> <code>gtm setup</code> asks for no second approver; <code>--team</code> opts in. The <code>.env</code> guard is a guard, not a guarantee, and it does NOT stop <code>gtm login --instance</code>.</li>
-<li><b>Transcripts from Gong need the Gong pack.</b> <code>transcripts.sync</code> no longer reads Gong unless the Gong pack is installed, and then it reads only the installer's own data.</li>
-<li><b>BigQuery pack version 2 needs a project id.</b> Installs of version 1 keep validating but show "install the pack again".</li>
-<li><b>Embeddings are not retried.</b> Once a record's text is sent to an embedding provider, the job is not retried by itself; an explicit <code>search.reindex_now</code> re-runs it.</li>
-</ul>
-<h2>What is new</h2>
-<ul>
-<li><b>One person can finish setup.</b> No approver account is needed; the console, the CLI and MCP all say who approves and why.</li>
-<li><b>Agents can do more.</b> Agents can lower spend caps, turn Dry Mode on, read needs through their key, propose removing a failed connection, ask a person for a secret through a one-time link, and leave "Needs a human" items. Raising a cap, turning Dry Mode off, signing, approving and running customer-facing actions stay with people.</li>
-<li><b>Honest connections.</b> Failed attempts can be retried or removed, links to connect an app finish in the console, and read-only access can be granted per app.</li>
-<li><b>Go live signing.</b> Applying a change proposes its definitions for signing in one step.</li>
-<li><b>Packages and approvals.</b> Bulk enable and promote, a clearer approval card with a risk reason, and approve-all for matching items.</li>
-<li><b>Setup wizard.</b> It shows only what is really in place, lets you add your own apps and markets, and refuses to count an agent's draft as done.</li>
-<li><b>Score and outreach.</b> A new Score cockpit with reasons, tiers, an accounts-to-create tab, next best move and feedback reason codes; read-only outreach cockpit operations; LinkedIn engagers and AI visibility on the account.</li>
-<li><b>Console.</b> Engine cards collapse, cards in a row share one height, every page scrolls, and Integrations is easier to find.</li>
-<li><b>Motions.</b> Offers, competitors and definitions as proposals, lane senders with daily caps, and page readiness in SEO.</li>
-</ul>
-<h2>Known limits</h2>
-<ul>
-<li><b>No live check against real app accounts.</b> Everything was tested against fake providers.</li>
-<li><b>Envelope grants for agents stay off.</b> The owner-signed envelope has its tables and card, but nothing enforces it yet; the next steps need this release published first. The authenticator for passkeys is not built.</li>
-<li><b>Environment-limited and per-kind agent key presets</b> cannot be expressed yet.</li>
-<li><b>Planned for 0.3.2:</b> moving the owner password out of <code>.env</code>, holding the re-index spend under Dry Mode, the other messaging channels through the messaging add-on (WhatsApp and email through it first), the remaining Ads and SEO/GEO refinements, and a review of the Gong, Calendly, BigQuery and Snowflake scoping changes.</li>
-<li><b>A few browser walks were not run before this note</b>.</li>
-</ul>
-<h2>Upgrade</h2>
+<h2 id="before-you-upgrade">Before you upgrade</h2>
+<ul><li><strong>Agents now run three checks directly.</strong> <code>connections.test</code>, <code>connections.preflight</code> and <code>crm.sync</code> run directly with a granted agent key (limited per minute, per day and per organization). Before, an agent key got a proposal. Send <code>mode: "propose"</code> to keep the old behaviour. With Dry Mode on, an agent <code>crm.sync</code> still becomes a proposal.</li><li><strong>An agent never stores a key you paste in chat.</strong> An agent that calls <code>connections.create</code> or <code>connections.rotate</code> now gets a request for a person to type the key (<code>connections.request_secret</code>). A person enters it in the console.</li><li><strong>Live email lanes need a postal address.</strong> On a live instance a lane that sends email without a postal address now has its applies and sends refused. Existing lanes are not paused, but their sends are refused until you add the address.</li><li><strong>Scores from the stock model are provisional.</strong> They are capped below qualified and never drive seeds, enrichment order or outreach. New organizations score only with a signed model (strict mode). On an existing organization, an owner can run the one-time rescore.</li><li><strong>The Workbench tab of the Score engine moved.</strong> Anyone who had hidden the old tab sees it again.</li><li><strong>A step-up factor exists, and it is off by default.</strong> An owner can set up an authenticator for sensitive grants. It needs its own key (<code>GTMOS_STEPUP_KEY</code>) and an email transport. Grants for agents stay off. See step-up factor.</li><li><strong>Setup is solo by default.</strong> <code>gtm setup</code> asks for no second approver; <code>--team</code> opts in. The <code>.env</code> guard is a guard, not a guarantee, and it does NOT stop <code>gtm login --instance</code>.</li><li><strong>Transcripts from Gong need the Gong pack.</strong> <code>transcripts.sync</code> no longer reads Gong unless the Gong pack is installed, and then it reads only the installer's own data.</li><li><strong>BigQuery pack version 2 needs a project id.</strong> Installs of version 1 keep validating but show "install the pack again".</li><li><strong>Embeddings are not retried.</strong> Once a record's text is sent to an embedding provider, the job is not retried by itself; an explicit <code>search.reindex_now</code> re-runs it.</li></ul>
+<h2 id="what-is-new">What is new</h2>
+<ul><li><strong>One person can finish setup.</strong> No approver account is needed; the console, the CLI and MCP all say who approves and why.</li><li><strong>Agents can do more.</strong> Agents can lower spend caps, turn Dry Mode on, read needs through their key, propose removing a failed connection, ask a person for a secret through a one-time link, and leave "Needs a human" items. Raising a cap, turning Dry Mode off, signing, approving and running customer-facing actions stay with people.</li><li><strong>Honest connections.</strong> Failed attempts can be retried or removed, links to connect an app finish in the console, and read-only access can be granted per app.</li><li><strong>Go live signing.</strong> Applying a change proposes its definitions for signing in one step.</li><li><strong>Packages and approvals.</strong> Bulk enable and promote, a clearer approval card with a risk reason, and approve-all for matching items.</li><li><strong>Setup wizard.</strong> It shows only what is really in place, lets you add your own apps and markets, and refuses to count an agent's draft as done.</li><li><strong>Score and outreach.</strong> A new Score cockpit with reasons, tiers, an accounts-to-create tab, next best move and feedback reason codes; read-only outreach cockpit operations; LinkedIn engagers and AI visibility on the account.</li><li><strong>Console.</strong> Engine cards collapse, cards in a row share one height, every page scrolls, and Integrations is easier to find.</li><li><strong>Motions.</strong> Offers, competitors and definitions as proposals, lane senders with daily caps, and page readiness in SEO.</li></ul>
+<h2 id="known-limits">Known limits</h2>
+<ul><li><strong>No live check against real app accounts.</strong> Everything was tested against fake providers.</li><li><strong>Envelope grants for agents stay off.</strong> The owner-signed envelope has its tables and card, but nothing enforces it yet; the next steps need this release published first. The authenticator for passkeys is not built.</li><li><strong>Environment-limited and per-kind agent key presets</strong> cannot be expressed yet.</li><li><strong>Planned for 0.3.2:</strong> moving the owner password out of <code>.env</code>, holding the re-index spend under Dry Mode, the other messaging channels through the messaging add-on (WhatsApp and email through it first), the remaining Ads and SEO/GEO refinements, and a review of the Gong, Calendly, BigQuery and Snowflake scoping changes.</li><li><strong>A few browser walks were not run before this note</strong>.</li></ul>
+<h2 id="upgrade">Upgrade</h2>
 <p>An upgrade never touches, removes or loses your data. Every migration only adds, the updater takes a verified backup first, and a failed upgrade rolls back by swapping the images.</p>
-<p>0.3.1 is reached <b>from 0.3.0</b>. It needs <code>@gtmos/cli</code> 0.3.1 or newer.</p>
-<ol>
-<li><b>Upgrade the CLI first.</b><pre><code>npm i -g @gtmos/cli@latest</code></pre></li>
-<li><b>See what is available.</b> This changes nothing.<pre><code>gtm upgrade --check</code></pre></li>
-<li><b>Rehearse, then upgrade.</b> Run from your instance folder, or pass <code>--dir &lt;path&gt;</code>.<pre><code>gtm upgrade --to 0.3.1 --dry-run
-gtm upgrade --to 0.3.1</code></pre></li>
-</ol>
-<p>If anything fails, <code>gtm upgrade --rollback 0.3.0</code> swaps the images back; the database is never restored. Read "Before you upgrade" above first.</p>
+<p>0.3.1 is reached <strong>from 0.3.0</strong>. It needs <code>@gtmos/cli</code> 0.3.1 or newer.</p>
+<ol><li><strong>Upgrade the CLI first.</strong><pre class="codebox"><code>npm i -g @gtmos/cli@latest</code><button class="copy" type="button" data-copy="npm i -g @gtmos/cli@latest" aria-label="Copy code">Copy</button></pre></li><li><strong>See what is available.</strong> This changes nothing.<pre class="codebox"><code>gtm upgrade --check</code><button class="copy" type="button" data-copy="gtm upgrade --check" aria-label="Copy code">Copy</button></pre></li><li><strong>Rehearse, then upgrade.</strong> Run from your instance folder, or pass <code>--dir &lt;path&gt;</code>.<pre class="codebox"><code>gtm upgrade --to 0.3.1 --dry-run
+gtm upgrade --to 0.3.1 --yes</code><button class="copy" type="button" data-copy="gtm upgrade --to 0.3.1 --dry-run&#10;gtm upgrade --to 0.3.1 --yes" aria-label="Copy code">Copy</button></pre></li></ol>
+<p>If anything fails, <code>gtm upgrade --rollback 0.3.0 --yes</code> swaps the images back; the database is never restored. Read "Before you upgrade" above first.</p>
     </article>
   </div>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
-    <p>GTM OS by AY Automate. Rendered from <a href="https://github.com/ay-automate/gtmos-releases/blob/main/releases/0.3.0.md">releases/0.3.0.md</a>.</p>
-    <ul>
-      <li><a href="index.html">Overview</a></li>
-      <li><a href="user-guide.html#upgrade">Upgrade guide</a></li>
-      <li><a href="https://github.com/ay-automate/gtmos-releases/issues">Support</a></li>
-    </ul>
+    <div class="foot-brand">
+      <p><b>GTM OS.</b> This site holds releases and documentation only.</p>
+      <p>Rendered from <a href="https://github.com/ay-automate/gtmos-releases/blob/main/releases/0.3.1.md">releases/0.3.1.md</a>.</p>
+      <p>Written for GTM OS 0.3.2. <a href="https://github.com/ay-automate/gtmos-releases">Source of this site on GitHub</a>. <a href="https://github.com/ay-automate/gtmos-releases/issues">Ask for help or report a problem</a>.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="foot-links"><li><a href="start/index.html">Start</a></li><li><a href="setup/index.html">Setup</a></li><li><a href="operate/index.html">Operate</a></li><li><a href="governance/index.html">Governance</a></li><li><a href="engines/index.html">Engines</a></li><li><a href="reference/index.html">Reference</a></li><li><a href="help/index.html">Help</a></li><li><a href="releases/index.html">Releases</a></li><li><a href="videos/index.html">Videos</a></li></ul>
+      <ul class="foot-links foot-small"><li><a href="llms.txt">llms.txt</a></li><li><a href="sitemap.xml">Sitemap</a></li><li><a href="releases.json">Release list</a></li></ul>
+    </nav>
   </div>
 </footer>
+<dialog class="search-dialog" id="search-dialog" aria-label="Search the docs">
+  <form method="dialog" class="search-form" role="search">
+    <label class="sr" for="search-input">Search the docs</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the docs, or paste the message on your screen" aria-describedby="search-help" aria-controls="search-results">
+    <button class="search-close" type="submit" aria-label="Close search">Esc</button>
+  </form>
+  <p id="search-help" class="search-help">Type at least two letters. Results come from every page, the release notes and the video titles.</p>
+  <ul id="search-results" class="search-results" aria-live="polite"></ul>
+</dialog>
 </body>
 </html>
