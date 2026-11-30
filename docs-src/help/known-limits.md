@@ -11,7 +11,7 @@ This page lists what 0.3.2 does not do yet, and what to do about it. Last checke
 ## Limits that remain in 0.3.2
 
 1. **Long operations beyond enrichment still run inside one 30 second transaction.**
-   Enrichment runs over more than two records are background jobs from 0.3.2. Other operations that do their work inside one call are not. Examples: `enrichment.refresh_stale`, `enrichment.run_steps`, the `job_change_detect` step of `enrich_contacts`, `identity_dq.scan_duplicates`, `identity_dq.quality_report`, `classification.sweep`, `canon.import`, `sync.completeness.run`, and `onboarding.launch`. A large run can hit the limit and fail. The limit is `GTMOS_OPERATION_TX_TIMEOUT_MS`, 30000 by default.
+   Enrichment runs over more than two records are background jobs from 0.3.2. Other operations that do their work inside one call are not. Examples: `enrichment.refresh_stale`, `enrichment.run_steps`, the `job_change_detect` step of `enrich_contacts`, `identity_dq.scan_duplicates`, `identity_dq.quality_report`, `classification.sweep`, `canon.import`, `sync.completeness.run`, and `onboarding.launch` (a person's launch step). A large run can hit the limit and fail. The limit is `GTMOS_OPERATION_TX_TIMEOUT_MS`, 30000 by default.
    What to do: run these on small sets, read the result in the run log, and raise the limit only if you run your own instance and understand the load.
 
 2. **MCP reconnect after a restart is verified on Claude Code only.**

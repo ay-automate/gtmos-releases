@@ -247,7 +247,7 @@ Who approves depends on one setting, **Who can approve changes** in Settings > S
 
 Only an owner or admin signed in as a person changes it. An agent never approves on its own authority.
 
-In a solo organization ("I can approve my own changes" and one owner who can approve), the owner, signed in as a person, can give one named agent a limited, time-limited, revocable right (`approval.solo_grant.create`). By default it covers internal effects up to risk tier T2, never a send, never the agent's own proposals, never policy, safety, access or money settings. The owner can opt in to more: definition kinds the agent may sign (`signKinds`), promotions (`promote`), and a broad grant up to T3 that also lets the agent approve its own work (flagged in the audit). A a broad grant also lifts a reviewed list of human-only operations (for example `signals.verify`, `signals.settings.set`, `brand.set`); it never covers sends, Dry Mode, engine modes, guardrails, the approval policy, access or money.
+In a solo organization ("I can approve my own changes" and one owner who can approve), the owner, signed in as a person, can give one named agent a limited, time-limited, revocable right (`approval.solo_grant.create`). By default it covers internal effects up to risk tier T2, never a send, never the agent's own proposals, never policy, safety, access or money settings. The owner can opt in to more: definition kinds the agent may sign (`signKinds`), promotions (`promote`), and a broad grant up to T3 that also lets the agent approve its own work (flagged in the audit). A broad grant also lifts a reviewed list of human-only operations (for example `signals.verify`, `signals.settings.set`, `brand.set`); it never covers sends, Dry Mode, engine modes, guardrails, the approval policy, access or money.
 
 ### An action proposed by your own agent must be approved by a different person {#own-agent-different-person}
 
@@ -283,13 +283,13 @@ Also: `An action cannot be approved by the identity that proposed it`
 
 **Message:** `Only an owner or admin signed in as a person can change who approves changes. An agent, a service, an API key or an automation cannot.`
 
-**Why:** an agent key, API key or automation called `org.approval_policy.set`. This setting decides who may approve, so only a person changes it.
+**Why:** an agent key, API key or automation called `org.approval_policy.set`, which only a person may call. This setting decides who may approve, so only a person changes it.
 
 **Fix it**
 
 - **Console:** Settings > Safety > Who can approve changes.
 - **Ask your agent:** "Record a request to change who approves." (`org.approval_policy.request_change`). The answer reads "Asked. An owner or admin must confirm it in Settings > Safety; nothing has changed yet."
-- **MCP or CLI:** call `org.approval_policy.set` from your own signed-in session, not with an agent key.
+- **MCP or CLI:** a person calls `org.approval_policy.set` from their own signed-in session, never with an agent key.
 
 **Who can do it:** owner or admin, signed in as a person.
 
@@ -654,7 +654,7 @@ Also: `Last sync <time>: <status>, <n> rows read (<x> archived in GTM OS), <w> w
 **Who can do it:** any person who is a member verifies. Only an owner or admin changes the gate (`signals.settings.set`).
 
 > [!NOTE]
-> A bulk verify skips web signals flagged low relevance (the result does not mention the account). Verify those one at a time, or pass `includeLowRelevance: true` to `signals.verify`.
+> A bulk verify skips web signals flagged low relevance (the result does not mention the account). A person verifies those one at a time, or passes `includeLowRelevance: true` to `signals.verify`.
 
 > [!CHANGED] From 0.3.2
 > Unverified signals are visible in `signals.feed` and `signals.review_queue` for agents and people alike, marked `sellerVisible: false` and `countsInScore: false`. In 0.3.1 an agent saw an empty feed under Strict: use the console Review view there.
