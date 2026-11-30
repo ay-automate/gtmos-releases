@@ -1,4 +1,4 @@
-Through-line: update the CLI, back up, name your target, and know how to go back. An upgrade is built to only add; your own backup is the one you know about.
+Through-line: update the CLI, back up, name your target, and know how to go back. An upgrade is additive by design; your own backup is the one you know about.
 
 # Clip 42: Upgrading
 
