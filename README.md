@@ -48,7 +48,7 @@ Claude installs GTM OS, creates your organization with an owner and a second app
 Manual setup, without Claude:
 
 ```bash
-gtm setup ./instance --org "Acme" --email you@acme.com --approver-email ops@acme.com --version 0.3.1
+gtm setup ./instance --org "Example Co" --email you@example.com --approver-email approver@example.com --version 0.3.1
 ```
 
 The owner and approver passwords are saved in `./instance/.env`. Sign in to the console (http://localhost:3000), create an agent key in **Settings > Developer**, then connect the CLI and check the install:

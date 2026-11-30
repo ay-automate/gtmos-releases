@@ -294,7 +294,7 @@
       "poster": "media/12-the-crm-workspace/poster.jpg",
       "transcript": "media/12-the-crm-workspace/transcript.md",
       "prompts": [
-        "Show the company page for Acme and explain why it is hot."
+        "Show the company page for Example Co and explain why it is hot."
       ],
       "slug": "the-crm-workspace",
       "status": "published",
@@ -462,7 +462,7 @@
       "poster": "media/21-score/poster.jpg",
       "transcript": "media/21-score/transcript.md",
       "prompts": [
-        "Score account Acme and explain it."
+        "Score account Example Co and explain it."
       ],
       "slug": "score",
       "status": "published",
@@ -525,7 +525,7 @@
       "poster": "media/24-routing/poster.jpg",
       "transcript": "media/24-routing/transcript.md",
       "prompts": [
-        "Who owns Acme, and why was it routed that way?"
+        "Who owns Example Co, and why was it routed that way?"
       ],
       "slug": "routing",
       "status": "published",
@@ -546,7 +546,7 @@
       "poster": "media/25-outreach/poster.jpg",
       "transcript": "media/25-outreach/transcript.md",
       "prompts": [
-        "Draft a first email to the buying committee at Acme and send it for approval.",
+        "Draft a first email to the buying committee at Example Co and send it for approval.",
         "What is working in our outreach this month?"
       ],
       "slug": "outreach",
@@ -610,7 +610,7 @@
       "poster": "media/28-research-agent/poster.jpg",
       "transcript": "media/28-research-agent/transcript.md",
       "prompts": [
-        "Brief me on Acme before tomorrow's meeting."
+        "Brief me on Example Co before tomorrow's meeting."
       ],
       "slug": "research-agent",
       "status": "published",
