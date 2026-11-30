@@ -1,69 +1,83 @@
-Through-line: Everyone gets the reach they were given, and nobody can widen their own.
+Through-line: decide who works beside you and what each person can touch, alone or for many clients.
 
 # Clip 38: Teams, roles and seats
 
 ## Transcript
 
-### The hook and the promise
+### The hook
 
-Your first real send went out because a second person approved it. Now decide who that person is, and what everyone else can touch. Get it right once, and nobody can widen their own reach.
+Last clip you went live. Now decide who works beside you, and what each person can touch. You might be one person, or an agency with many clients. This clip covers both paths.
 
-In this clip you'll know how members, role profiles, delegations and agent keys fit together, and what stops anyone from locking you out.
+### The promise
 
-### The stakes
+By the end you'll know the roles, how to add a person, who approves, and what changes for an agency.
 
-Leo hands Orbit a full access key in March and never looks at it again. By June an agency still has access, three people share one login, and the access list has no owner. Reach should be given on purpose, and checked.
+### Why it matters
 
-### First: members and roles
+Sophia works alone, and her own change waits for a second approver who does not exist. Mia runs an agency, and must keep each client apart. A few settings fix both.
 
-First, members, because every other control hangs off a role. Invite people by email and give each one owner, admin or member. In the console: Settings, Members. Or ask your agent: "Who is on the team and what can each role do". Only owners and admins approve, and nobody approves their own work. A builder role exists for delegated agencies, and a service role for system accounts.
+### Roles
 
-### Second: role profiles and seats
+Everyone in an organization has a role. Owners and admins approve changes and configure engines. A member works with records. Members never approve actions or configure engines, but may sign a definition someone else proposed. Builders serve agencies: they build and connect, but never approve. Or ask your agent: "Who is on the team, and does a second person have to approve".
 
-Second, role profiles, which turn a role into a seat. The built in ones are Operator, Ops lead, Exec and Engineer, and Exec is an admin without configuration, journey and send operations. Add your own with a base role, the operations it can never use, and the tiles and actions it sees first. A profile can only narrow a role, never widen it.
+### Adding people
 
-Each profile has a seat dashboard, so people open GTM OS on the work that's theirs. Ask your agent: "What does my seat dashboard show". A member's agents inherit the seat. So an agent working for an Exec can't send what the Exec can't send.
+To add someone, open Settings, Members, and Invite a member. Enter an email, and pick member, admin or owner. One catch. A fresh instance has no email transport, so no invitation email goes out, and the page tells you so.
 
-Assigning a seat is human only. Ask your agent: "Make Priya an Ops lead", and it names the screen and the button instead: Settings, Members, Profile. Power habit: put executives on the Exec profile, so they see the numbers and can't change configuration or send.
+### Adding a person from the terminal
 
-### Third: agencies
+Then add them yourself, in the terminal. G T M member add creates the person at once, with a password you choose, so ask them to change it. The role can be admin or member. The default is admin, so name the role.
 
-Third, agencies, which work through delegations. Your owner or admin grants an agency organization access, and the grant stays pending until an owner or admin approves it. The agency acts as a builder, never an owner, so it can build but can't approve its own work. In the console: Settings, Delegations. Or ask your agent: "Which agencies have access to our organization". Revoking takes two clicks, and the agency loses access on its next request.
+### Who approves
 
-### Fourth: sign in and agent keys
+Who may approve is one setting. Open Settings, Safety, Who can approve changes. Until someone chooses, a second person must approve. If you work alone, choose I can approve my own changes, then Save. Setup asks Just me or A team, while nobody has chosen.
 
-Fourth, sign in and keys. Signup can be closed. Invitations bring people in, and an allow list limits who can join. Google, Microsoft or your own SSO can handle the login. Setting up SSO is human only, so an agent can't point your login at a provider.
+### Setup from the terminal
 
-Agent keys connect Claude Code or Codex. In the console: Settings, Developer. Pick a preset, full GTM engineer, read write or read only, and an expiry, ninety days by default. The key is shown once. Or ask your agent: "Create an agent key for Sam", and it points you to that screen. Operator tip: give an agent the read only preset until a job needs more.
+From the terminal, a plain G T M setup with no approver already records just you. Add an approver email, and it sets up a team instead.
 
-### Last: the guard under all of it
+### What never approves
 
-Last, the guard under all of it. An organization must always keep someone who can repair it. Removing the last owner, or narrowing a role so nobody can finish setup, is refused. And a profile can never deny the role operations themselves, so you can always fix a profile that went too far.
+Some things never approve. On their own, agents never approve. When you approve your own changes, an A P I key, a flow step or a job still needs a different person. Agent keys come from Settings, Developer. They show once, and expire in ninety days by default.
 
-### The objection
+### The solo agent right
 
-The skeptic's line: an agent key is a back door. It isn't. A key's reach is the overlap of its own scopes, the agent's scopes, and the current role of the person who made it. Demote that person, and their keys shrink too. A key never gets the approve permission, and it can't create another key. The person who created it can't approve what it proposes. And it expires.
+One narrow exception exists, for a team of one. The sole owner can give one named agent a time limited right to approve small internal changes. It is off until granted. By default it lasts twenty four hours, stops at tier two, and allows no spend. Wider options exist, and only the owner turns them on. There is no console button for it yet. Adding a second owner or admin makes it stop working at once.
 
-### What it connects to
+### Seats
 
-Every role change, delegation and key lands in the audit log, under Settings, Audit log. A review reads from fact. Approvals, Safety and your dashboards all follow the seat.
+A seat narrows a role. In Settings, Members, role profiles, you get Operator, Ops lead, Exec and Engineer. Exec is an admin who never sends or authors definitions. A profile only narrows, never widens. Each seat opens on its own dashboard, and the person's agents inherit the same limits. A seat from setup never narrows the owner.
 
-One limit to plan for. A key never approves, and neither does the person behind it. So a team of one still needs a second person, or a second identity, as approver.
+### Sign-in rules
+
+Settings, Security holds who may sign in. The sign in allow list takes email domains and addresses. Leave both empty, and sign up is by invitation only. Single sign on sends one email domain to your identity provider. Owners and admins set both, and only a person can, never an agent.
+
+### Environments and promotion
+
+Every organization has dev, staging and prod. You build in dev. A person signs the definitions, then promotes them with one approval. By default, the person who proposed a change does not approve it. Open Environments, Go live. Alone, you sign and promote your own. The Dry Mode clip and the going live clip cover the rest.
+
+### One organization per client
+
+Now the agency path. Create one organization per client, with Create organization. Each has its own data, keys, approval setting and Dry Mode, and a new one starts with Dry Mode on. One client's change never reaches another.
+
+### Delegations
+
+Under the default setting, give each client two owners or admins, so a second person approves. To work inside an organization a client owns, the client opens Settings, Delegations, presses Grant access with your organization id, and approves it. Your role there is builder by default. You build, and the client approves. Each client also needs its own sending domain and lanes.
+
+### The last steward guard
+
+One guard sits under all of it. An organization always keeps someone who can run the setup. Removing or narrowing the last such owner or admin is refused. Make another owner or admin first.
+
+### The audit log
+
+Check your work in Settings, Audit log. Seat changes, delegations and agent grants all land there, so you can see who did what.
 
 ### Recap and close
 
-In one pass: Members get roles, profiles narrow roles into seats, agencies come in by delegation, and keys expire. Everyone gets the reach they were given, and nobody can widen their own.
-
-Your team has the reach it needs and no more, your agents inherit it, and the organization can always be repaired. Next up, Tutorial: your first month, where you read the results and tune from them.
+Run it back. Alone, choose I can approve my own changes. In a team, keep two approvers. As an agency, use one organization per client, and a builder delegation. Next, Tutorial: your first month, where you read the results and tune from them.
 
 ## Ask your agent
 
-- "Who is on the team and what can each role do?"
-- "What does my seat dashboard show?"
-- "Make Priya an Ops lead."
-- "Which agencies have access to our organization?"
-- "Create an agent key for Sam."
-
-Reading the team, seats and delegations works over MCP. Assigning seats, creating keys and setting up single sign on are human only: the agent answers with the screen and the button to use in the console.
+- "Who is on the team, and does a second person have to approve?"
 
 Next clip: Tutorial: your first month.

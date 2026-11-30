@@ -1,292 +1,317 @@
 WEBVTT
 
-00:00:00.267 --> 00:00:03.467
-Your first real send went out
-because a second person approved it.
+00:00:00.267 --> 00:00:01.667
+Last clip you went live.
 
-00:00:03.467 --> 00:00:06.767
-Now decide who that person is,
-and what everyone else can touch.
+00:00:01.667 --> 00:00:04.833
+Now decide who works beside you,
+and what each person can touch.
 
-00:00:06.767 --> 00:00:10.067
-Get it right once, and nobody
-can widen their own reach.
+00:00:04.833 --> 00:00:07.667
+You might be one person, or
+an agency with many clients.
 
-00:00:10.100 --> 00:00:13.067
-In this clip you'll know
-how members, role profiles,
+00:00:07.667 --> 00:00:09.267
+This clip covers both paths.
 
-00:00:13.067 --> 00:00:15.300
-delegations and agent keys fit together,
+00:00:09.333 --> 00:00:12.767
+By the end you'll know the roles,
+how to add a person, who approves,
 
-00:00:15.300 --> 00:00:17.700
-and what stops anyone
-from locking you out.
+00:00:12.767 --> 00:00:14.333
+and what changes for an agency.
 
-00:00:17.733 --> 00:00:21.400
-Leo hands Orbit a full access key in
-March and never looks at it again.
+00:00:14.367 --> 00:00:15.167
+Sophia works alone,
 
-00:00:21.400 --> 00:00:25.200
-By June an agency still has access,
-three people share one login,
+00:00:15.167 --> 00:00:18.867
+and her own change waits for a
+second approver who does not exist.
 
-00:00:25.200 --> 00:00:27.033
-and the access list has no owner.
+00:00:18.867 --> 00:00:21.967
+Mia runs an agency, and
+must keep each client apart.
 
-00:00:27.033 --> 00:00:29.733
-Reach should be given
-on purpose, and checked.
+00:00:21.967 --> 00:00:23.400
+A few settings fix both.
 
-00:00:29.800 --> 00:00:33.267
-First, members, because every
-other control hangs off a role.
+00:00:23.467 --> 00:00:25.467
+Everyone in an organization has a role.
 
-00:00:33.267 --> 00:00:36.700
-Invite people by email and give
-each one owner, admin or member.
+00:00:25.467 --> 00:00:28.167
+Owners and admins approve
+changes and configure engines.
 
-00:00:36.700 --> 00:00:39.133
-In the console: Settings, Members.
+00:00:28.167 --> 00:00:29.733
+A member works with records.
 
-00:00:39.133 --> 00:00:42.533
-Or ask your agent: "Who is on the
-team and what can each role do".
+00:00:29.733 --> 00:00:31.867
+Members never approve
+actions or configure engines,
 
-00:00:42.533 --> 00:00:46.033
-Only owners and admins approve,
-and nobody approves their own work.
+00:00:31.867 --> 00:00:34.233
+but may sign a definition
+someone else proposed.
 
-00:00:46.033 --> 00:00:48.667
-A builder role exists
-for delegated agencies,
+00:00:34.233 --> 00:00:37.733
+Builders serve agencies: they build
+and connect, but never approve.
 
-00:00:48.667 --> 00:00:50.900
-and a service role for system accounts.
+00:00:37.733 --> 00:00:39.600
+Or ask your agent: "Who is on the team,
 
-00:00:50.933 --> 00:00:54.333
-Second, role profiles, which
-turn a role into a seat.
+00:00:39.600 --> 00:00:41.733
+and does a second person have to approve".
 
-00:00:54.333 --> 00:00:57.533
-The built in ones are Operator,
-Ops lead, Exec and Engineer,
+00:00:41.800 --> 00:00:45.300
+To add someone, open Settings,
+Members, and Invite a member.
 
-00:00:57.533 --> 00:01:01.867
-and Exec is an admin without configuration, journey and send operations.
+00:00:45.300 --> 00:00:48.133
+Enter an email, and pick member,
+admin or owner. One catch.
 
-00:01:01.867 --> 00:01:06.033
-Add your own with a base role,
-the operations it can never use,
+00:00:48.133 --> 00:00:52.567
+A fresh instance has no email transport,
+so no invitation email goes out,
 
-00:01:06.033 --> 00:01:08.533
-and the tiles and actions it sees first.
+00:00:52.567 --> 00:00:53.933
+and the page tells you so.
 
-00:01:08.533 --> 00:01:11.033
-A profile can only narrow
-a role, never widen it.
+00:00:54.000 --> 00:00:55.800
+Then add them yourself, in the terminal.
 
-00:01:11.067 --> 00:01:13.100
-Each profile has a seat dashboard,
+00:00:55.800 --> 00:01:00.000
+G T M member add creates the person
+at once, with a password you choose,
 
-00:01:13.100 --> 00:01:15.967
-so people open GTM OS on
-the work that's theirs.
+00:01:00.000 --> 00:01:03.067
+so ask them to change it. The
+role can be admin or member.
 
-00:01:15.967 --> 00:01:18.933
-Ask your agent: "What does
-my seat dashboard show".
+00:01:03.067 --> 00:01:05.233
+The default is admin, so name the role.
 
-00:01:18.933 --> 00:01:20.867
-A member's agents inherit the seat.
+00:01:05.267 --> 00:01:06.900
+Who may approve is one setting.
 
-00:01:20.867 --> 00:01:24.733
-So an agent working for an Exec
-can't send what the Exec can't send.
+00:01:06.900 --> 00:01:09.567
+Open Settings, Safety,
+Who can approve changes.
 
-00:01:24.800 --> 00:01:29.333
-Assigning a seat is human only. Ask
-your agent: "Make Priya an Ops lead",
+00:01:09.567 --> 00:01:12.267
+Until someone chooses, a
+second person must approve.
 
-00:01:29.333 --> 00:01:33.833
-and it names the screen and the button
-instead: Settings, Members, Profile.
+00:01:12.267 --> 00:01:15.533
+If you work alone, choose I can
+approve my own changes, then Save.
 
-00:01:33.833 --> 00:01:36.300
-Power habit: put executives
-on the Exec profile,
+00:01:15.533 --> 00:01:18.767
+Setup asks Just me or A team,
+while nobody has chosen.
 
-00:01:36.300 --> 00:01:40.167
-so they see the numbers and can't
-change configuration or send.
+00:01:18.833 --> 00:01:19.733
+From the terminal,
 
-00:01:40.200 --> 00:01:43.300
-Third, agencies, which
-work through delegations.
+00:01:19.733 --> 00:01:23.333
+a plain G T M setup with no
+approver already records just you.
 
-00:01:43.300 --> 00:01:46.633
-Your owner or admin grants an
-agency organization access,
+00:01:23.333 --> 00:01:26.000
+Add an approver email, and
+it sets up a team instead.
 
-00:01:46.633 --> 00:01:49.733
-and the grant stays pending until
-an owner or admin approves it.
+00:01:26.033 --> 00:01:29.600
+Some things never approve. On
+their own, agents never approve.
 
-00:01:49.733 --> 00:01:52.700
-The agency acts as a
-builder, never an owner,
+00:01:29.600 --> 00:01:31.867
+When you approve your own
+changes, an A P I key,
 
-00:01:52.700 --> 00:01:55.200
-so it can build but can't
-approve its own work.
+00:01:31.867 --> 00:01:34.300
+a flow step or a job still
+needs a different person.
 
-00:01:55.200 --> 00:01:58.133
-In the console: Settings, Delegations.
+00:01:34.300 --> 00:01:36.733
+Agent keys come from Settings, Developer.
 
-00:01:58.133 --> 00:02:01.500
-Or ask your agent: "Which agencies
-have access to our organization".
+00:01:36.733 --> 00:01:39.467
+They show once, and expire
+in ninety days by default.
 
-00:02:01.500 --> 00:02:06.067
-Revoking takes two clicks, and the
-agency loses access on its next request.
+00:01:39.533 --> 00:01:41.833
+One narrow exception
+exists, for a team of one.
 
-00:02:06.100 --> 00:02:08.533
-Fourth, sign in and keys.
-Signup can be closed.
+00:01:41.833 --> 00:01:43.800
+The sole owner can give one named agent
 
-00:02:08.533 --> 00:02:13.233
-Invitations bring people in, and
-an allow list limits who can join.
+00:01:43.800 --> 00:01:46.567
+a time limited right to
+approve small internal changes.
 
-00:02:13.233 --> 00:02:16.567
-Google, Microsoft or your
-own SSO can handle the login.
+00:01:46.567 --> 00:01:47.700
+It is off until granted.
 
-00:02:16.567 --> 00:02:18.533
-Setting up SSO is human only,
+00:01:47.700 --> 00:01:50.800
+By default it lasts twenty
+four hours, stops at tier two,
 
-00:02:18.533 --> 00:02:21.200
-so an agent can't point
-your login at a provider.
+00:01:50.800 --> 00:01:54.200
+and allows no spend. Wider options
+exist, and only the owner turns them on.
 
-00:02:21.267 --> 00:02:23.767
-Agent keys connect Claude Code or Codex.
+00:01:54.200 --> 00:01:56.433
+There is no console button for it yet.
 
-00:02:23.767 --> 00:02:25.967
-In the console: Settings, Developer.
+00:01:56.433 --> 00:01:59.667
+Adding a second owner or admin
+makes it stop working at once.
 
-00:02:25.967 --> 00:02:31.033
-Pick a preset, full GTM engineer, read
-write or read only, and an expiry,
+00:01:59.733 --> 00:02:00.867
+A seat narrows a role.
 
-00:02:31.033 --> 00:02:33.133
-ninety days by default.
-The key is shown once.
+00:02:00.867 --> 00:02:04.833
+In Settings, Members, role profiles,
+you get Operator, Ops lead,
 
-00:02:33.133 --> 00:02:36.167
-Or ask your agent: "Create
-an agent key for Sam",
+00:02:04.833 --> 00:02:08.933
+Exec and Engineer. Exec is an admin
+who never sends or authors definitions.
 
-00:02:36.167 --> 00:02:38.300
-and it points you to that screen.
+00:02:08.933 --> 00:02:13.300
+A profile only narrows, never widens.
+Each seat opens on its own dashboard,
 
-00:02:38.300 --> 00:02:43.033
-Operator tip: give an agent the read
-only preset until a job needs more.
+00:02:13.300 --> 00:02:16.233
+and the person's agents
+inherit the same limits.
 
-00:02:43.067 --> 00:02:44.767
-Last, the guard under all of it.
+00:02:16.233 --> 00:02:18.767
+A seat from setup never narrows the owner.
 
-00:02:44.767 --> 00:02:48.000
-An organization must always
-keep someone who can repair it.
+00:02:18.833 --> 00:02:21.233
+Settings, Security holds who may sign in.
 
-00:02:48.000 --> 00:02:51.867
-Removing the last owner, or narrowing
-a role so nobody can finish setup,
+00:02:21.233 --> 00:02:23.600
+The sign in allow list takes
+email domains and addresses.
 
-00:02:51.867 --> 00:02:56.000
-is refused. And a profile can never
-deny the role operations themselves,
+00:02:23.600 --> 00:02:26.400
+Leave both empty, and sign
+up is by invitation only.
 
-00:02:56.000 --> 00:02:58.733
-so you can always fix a
-profile that went too far.
+00:02:26.400 --> 00:02:29.767
+Single sign on sends one email
+domain to your identity provider.
 
-00:02:58.800 --> 00:03:02.033
-The skeptic's line: an agent
-key is a back door. It isn't.
+00:02:29.767 --> 00:02:33.233
+Owners and admins set both, and
+only a person can, never an agent.
 
-00:03:02.033 --> 00:03:05.733
-A key's reach is the overlap of
-its own scopes, the agent's scopes,
+00:02:33.267 --> 00:02:35.933
+Every organization has dev,
+staging and prod. You build in dev.
 
-00:03:05.733 --> 00:03:08.267
-and the current role of
-the person who made it.
+00:02:35.933 --> 00:02:40.033
+A person signs the definitions, then
+promotes them with one approval.
 
-00:03:08.267 --> 00:03:10.433
-Demote that person, and
-their keys shrink too.
+00:02:40.033 --> 00:02:43.100
+By default, the person who proposed
+a change does not approve it.
 
-00:03:10.433 --> 00:03:14.467
-A key never gets the approve permission,
-and it can't create another key.
+00:02:43.100 --> 00:02:46.367
+Open Environments, Go live. Alone,
+you sign and promote your own.
 
-00:03:14.467 --> 00:03:18.633
-The person who created it can't approve
-what it proposes. And it expires.
+00:02:46.367 --> 00:02:49.233
+The Dry Mode clip and the
+going live clip cover the rest.
 
-00:03:18.667 --> 00:03:22.033
-Every role change, delegation
-and key lands in the audit log,
+00:02:49.267 --> 00:02:50.533
+Now the agency path.
 
-00:03:22.033 --> 00:03:25.367
-under Settings, Audit log.
-A review reads from fact.
+00:02:50.533 --> 00:02:53.700
+Create one organization per
+client, with Create organization.
 
-00:03:25.367 --> 00:03:28.867
-Approvals, Safety and your
-dashboards all follow the seat.
+00:02:53.700 --> 00:02:56.867
+Each has its own data, keys,
+approval setting and Dry Mode,
 
-00:03:28.900 --> 00:03:30.200
-One limit to plan for.
+00:02:56.867 --> 00:02:58.467
+and a new one starts with Dry Mode on.
 
-00:03:30.200 --> 00:03:33.800
-A key never approves, and neither
-does the person behind it.
+00:02:58.467 --> 00:03:00.933
+One client's change never reaches another.
 
-00:03:33.800 --> 00:03:37.733
-So a team of one still needs a
-second person, or a second identity,
+00:03:01.000 --> 00:03:04.000
+Under the default setting, give
+each client two owners or admins,
 
-00:03:37.733 --> 00:03:38.400
-as approver.
+00:03:04.000 --> 00:03:05.400
+so a second person approves.
 
-00:03:38.467 --> 00:03:42.433
-In one pass: Members get roles,
-profiles narrow roles into seats,
+00:03:05.400 --> 00:03:08.633
+To work inside an organization a
+client owns, the client opens Settings,
 
-00:03:42.433 --> 00:03:44.967
-agencies come in by
-delegation, and keys expire.
+00:03:08.633 --> 00:03:11.667
+Delegations, presses Grant
+access with your organization id,
 
-00:03:44.967 --> 00:03:49.333
-Everyone gets the reach they were
-given, and nobody can widen their own.
+00:03:11.667 --> 00:03:14.200
+and approves it. Your role
+there is builder by default.
 
-00:03:49.367 --> 00:03:53.167
-Your team has the reach it needs
-and no more, your agents inherit it,
+00:03:14.200 --> 00:03:15.967
+You build, and the client approves.
 
-00:03:53.167 --> 00:03:55.500
-and the organization
-can always be repaired.
+00:03:15.967 --> 00:03:18.700
+Each client also needs its
+own sending domain and lanes.
 
-00:03:55.500 --> 00:03:58.067
-Next up, Tutorial: your first month,
+00:03:18.767 --> 00:03:20.400
+One guard sits under all of it.
 
-00:03:58.067 --> 00:04:00.433
+00:03:20.400 --> 00:03:23.433
+An organization always keeps
+someone who can run the setup.
+
+00:03:23.433 --> 00:03:27.033
+Removing or narrowing the last
+such owner or admin is refused.
+
+00:03:27.033 --> 00:03:28.967
+Make another owner or admin first.
+
+00:03:29.000 --> 00:03:31.000
+Check your work in Settings, Audit log.
+
+00:03:31.000 --> 00:03:34.300
+Seat changes, delegations and
+agent grants all land there,
+
+00:03:34.300 --> 00:03:35.733
+so you can see who did what.
+
+00:03:35.767 --> 00:03:38.933
+Run it back. Alone, choose I
+can approve my own changes.
+
+00:03:38.933 --> 00:03:40.067
+In a team, keep two approvers.
+
+00:03:40.067 --> 00:03:44.267
+As an agency, use one organization
+per client, and a builder delegation.
+
+00:03:44.267 --> 00:03:45.667
+Next, Tutorial: your first month,
+
+00:03:45.667 --> 00:03:48.133
 where you read the results
 and tune from them.

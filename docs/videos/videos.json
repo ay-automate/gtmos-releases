@@ -794,8 +794,8 @@
       "number": 38,
       "part": 5,
       "title": "Teams, roles and seats",
-      "outcome": "Everyone sees what they need.",
-      "durationSeconds": 241,
+      "outcome": "Add people, choose who approves, and run it alone or for many clients.",
+      "durationSeconds": 229,
       "type": "Mixed",
       "tier": "Depth",
       "mp4": "https://github.com/ay-automate/gtmos-releases/releases/download/videos-v1/38-teams-roles-and-seats.mp4",
@@ -803,12 +803,12 @@
       "poster": "media/38-teams-roles-and-seats/poster.jpg",
       "transcript": "media/38-teams-roles-and-seats/transcript.md",
       "prompts": [
-        "Who can approve what in this organization, and which agent keys expire soon?"
+        "Who is on the team, and does a second person have to approve?"
       ],
       "slug": "teams-roles-and-seats",
       "status": "published",
-      "bytes": 19677694,
-      "sha256": "0923bd660c9299cfd956106edbd4d033c193d46ddc6cac3ae273278b49c1720f"
+      "bytes": 19304364,
+      "sha256": "341bcb418db6abf3f2ebfe6d51fead36472dfe2545a47744b78db94a81108fd6"
     },
     {
       "id": "c39",
