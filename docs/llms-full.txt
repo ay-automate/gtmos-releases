@@ -198,7 +198,7 @@ Do these steps in this order. Each one has three parts: **What to do** (in the c
 
 Two rules hold in every step. Your agent never handles a secret: it sends you to the page that takes the key. And by default your agent proposes while a person approves, signs, and loosens a safety switch.
 
-Console paths read like Settings > Safety. Labels are in quotes. Pages are written for 0.3.2, which is not released yet. A "From 0.3.2" box says what 0.3.1 does instead.
+Console paths read like Settings > Safety. Labels are in quotes. Pages are written for 0.3.2. A "From 0.3.2" box says what 0.3.1 does instead.
 
 > [!CHANGED] From 0.3.2
 > Setup is one rail of eight items: Welcome, Connect your AI, Your company, Starting point, Connect your data, Your definitions, Rules and people, Build and launch. In 0.3.1 the rail reads AI model, Welcome, Connect your data, Your definitions, Rules and who approves what, The build, First motion and 90 days.
@@ -545,7 +545,8 @@ If you promise a client exclusivity, set it in Settings > Exclusivity: the organ
 > Move an instance to a new GTM OS version: update the CLI first, rehearse, upgrade with --yes, and roll back by swapping images if it fails.
 > Written for GTM OS 0.3.2. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/operate/upgrade-and-rollback.html
 
-To move a GTM OS instance to 0.3.2, update the CLI first, then run `gtm upgrade`. The updater takes and checks a database backup before it changes anything, and a failed upgrade goes back by swapping the images. This page covers moving from 0.3.1 to 0.3.2 (from 0.3.0 the updater goes through 0.3.1 first). 0.3.2 is not released yet: the commands below name it so you can rehearse, but do not run the real upgrade until the release date is announced.
+To move a GTM OS instance to 0.3.2, update the CLI first, then run `gtm upgrade`. The updater takes and checks a database backup before it changes anything, and a failed upgrade goes back by swapping the images. This page covers moving from 0.3.1 to 0.3.2 (from 0.3.0 the updater goes through 0.3.1 first).
+
 An upgrade never removes or rewrites your data. Every migration in 0.3.2 only adds columns and tables. The updater refuses any release whose migrations are not additive, and there is no override.
 
 ## Before you start
@@ -773,7 +774,7 @@ Keep `GTMOS_MASTER_KEY` apart from the backups, in your own password manager. Wi
 
 From 0.3.2, the built-in agents of GTM OS (insights, the setup assistant, chat and the agent loop) can run on a Claude or Codex subscription you already pay for, with no API key. A small program, `gtm runner`, runs on your own computer, takes each model request from GTM OS, passes it to the vendor CLI as text and sends the answer back. Without this, those agents need an API key for a model provider.
 
-0.3.2 is not released yet. The steps below describe what 0.3.2 does. On 0.3.1 and older there is no `gtm runner`: use an API key.
+The steps below describe what 0.3.2 does. On 0.3.1 and older there is no `gtm runner`: use an API key.
 
 ## What stays where
 
@@ -869,7 +870,8 @@ Run it as your own user, never as root or SYSTEM, because the CLI's sign-in belo
 
 From 0.3.2, the four GTM OS images (`gtmos-api`, `gtmos-worker`, `gtmos-mcp` and `gtmos-console`) are built for linux/amd64 and linux/arm64 and published as one multi-architecture tag each. A host with an Intel or AMD processor, or an Apple Silicon or Linux arm64 host, pulls the matching build from the same tag. 0.3.1 and older images are amd64 only.
 
-One thing is not confirmed yet: arm64 has not been run on real arm64 hardware. It was proven under emulation on the mcp image only. Treat arm64 as built and checked, not yet confirmed in daily use. 0.3.2 is not released yet, so the tags below do not exist until the release date is announced.
+One thing is not confirmed yet: arm64 has not been run on real arm64 hardware. It was proven under emulation on the mcp image only. Treat arm64 as built and checked, not yet confirmed in daily use.
+
 ## What is published
 
 Images are at `ghcr.io/ay-automate/gtmos-api`, `gtmos-worker`, `gtmos-mcp` and `gtmos-console`, one tag per release (`0.3.2`, and `stable` once the stable channel moves). Each tag is a manifest list that carries both platforms. The database image is `pgvector/pgvector:pg16`.
@@ -927,7 +929,7 @@ Before a release is cut, a check (`release:verify --multiarch`) must pass for ev
 
 GTM OS holds anything that leaves your organization behind switches that only people can loosen, and it needs a person to approve each change. There are three Dry Mode switches (the organization switch, one per engine, and the AI hold), and one approval setting that says whether a second person must approve. This page lists each switch, where it lives, who can flip it and what you see when it holds something.
 
-From 0.3.2 every held message names the engine, the exact switch and where to change it. 0.3.2 is not released yet. On 0.3.1 some messages named the wrong switch: if a message says Dry Mode is on but the organization switch is off, look at the engine switch.
+From 0.3.2 every held message names the engine, the exact switch and where to change it. On 0.3.1 some messages named the wrong switch: if a message says Dry Mode is on but the organization switch is off, look at the engine switch.
 
 The short rule: an agent can only make things stricter, or propose. A person turns Dry Mode off, sets an engine live, releases the AI hold, approves and signs.
 
@@ -1011,7 +1013,7 @@ An agent proposes and a person approves. Under both settings agents do not appro
 
 Signals is the engine that collects buying and risk signals about your accounts (funding, hiring, a new executive, news) and lets a person decide which ones are real. A signal that nobody has verified is held back: under the Strict gate it does not count in scores and no seller or outreach draft sees it. From 0.3.2, Signals is its own engine in the console, first in the Engines list, with its own page and dock.
 
-0.3.2 is not released yet. Items marked "From 0.3.2" do not exist on 0.3.1. Where the fix is unreleased, this page keeps the 0.3.1 workaround.
+Items marked "From 0.3.2" do not exist on 0.3.1. Where the fix is unreleased, this page keeps the 0.3.1 workaround.
 
 ## The page
 
@@ -1117,7 +1119,7 @@ There is no CLI command to verify, and an MCP agent cannot verify. Verify in the
 
 Qualification is the engine that scores your accounts. It combines how well an account fits your ideal customer profile (ICP) with the signals about it, gives a score from 0 to 100, places the account in a band (Hot, Warm or Cold) and shows the reasons. In 0.3.2 the console shows this engine as Qualification. It used to be shown as Score.
 
-0.3.2 is not released yet. Items marked "From 0.3.2" do not exist on 0.3.1.
+Items marked "From 0.3.2" do not exist on 0.3.1.
 
 ## The name
 
@@ -1230,7 +1232,7 @@ From 0.3.2, signals age from the day the event happened, not the day it was reco
 
 From 0.3.2, every outreach draft is checked against a send-ready rubric when it is written and again when its send is proposed. Text that is misleading, fake or embarrassing blocks the send with a named reason until a person edits it. Everything else is advice that is shown and never blocks. The check never sends anything and never calls an AI model.
 
-0.3.2 is not released yet. The check is a best-effort text lint, not a legal review and not a guarantee that a draft is true. Every send still needs a person, Dry Mode still holds sends, and the lane gate and brand safety still run at send time.
+The check is a best-effort text lint, not a legal review and not a guarantee that a draft is true. Every send still needs a person, Dry Mode still holds sends, and the lane gate and brand safety still run at send time.
 
 ## Where the check runs
 
@@ -7277,7 +7279,7 @@ No worker is running, or the job kind is switched off. Open Settings > Worker: i
 > What GTM OS 0.3.2 does not do yet and what to do about it, plus the 0.3.1 problems that 0.3.2 fixes and their workarounds until you upgrade.
 > Written for GTM OS 0.3.2. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/help/known-limits.html
 
-This page lists what 0.3.2 does not do yet, and what to do about it. Last checked: 30 November 2026, against the current build. 0.3.2 is not released yet, so some items are limits of the build. The second half lists problems of 0.3.1 that 0.3.2 fixes, with the workaround for 0.3.1 until you upgrade. Items are removed when they are fixed.
+This page lists what 0.3.2 does not do yet, and what to do about it. Last checked: 30 November 2026, against the current build. The second half lists problems of 0.3.1 that 0.3.2 fixes, with the workaround for 0.3.1 until you upgrade. Items are removed when they are fixed.
 
 ## Limits that remain in 0.3.2
 

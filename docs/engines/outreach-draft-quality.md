@@ -5,7 +5,7 @@
 
 From 0.3.2, every outreach draft is checked against a send-ready rubric when it is written and again when its send is proposed. Text that is misleading, fake or embarrassing blocks the send with a named reason until a person edits it. Everything else is advice that is shown and never blocks. The check never sends anything and never calls an AI model.
 
-0.3.2 is not released yet. The check is a best-effort text lint, not a legal review and not a guarantee that a draft is true. Every send still needs a person, Dry Mode still holds sends, and the lane gate and brand safety still run at send time.
+The check is a best-effort text lint, not a legal review and not a guarantee that a draft is true. Every send still needs a person, Dry Mode still holds sends, and the lane gate and brand safety still run at send time.
 
 ## Where the check runs
 

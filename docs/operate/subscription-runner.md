@@ -5,7 +5,7 @@
 
 From 0.3.2, the built-in agents of GTM OS (insights, the setup assistant, chat and the agent loop) can run on a Claude or Codex subscription you already pay for, with no API key. A small program, `gtm runner`, runs on your own computer, takes each model request from GTM OS, passes it to the vendor CLI as text and sends the answer back. Without this, those agents need an API key for a model provider.
 
-0.3.2 is not released yet. The steps below describe what 0.3.2 does. On 0.3.1 and older there is no `gtm runner`: use an API key.
+The steps below describe what 0.3.2 does. On 0.3.1 and older there is no `gtm runner`: use an API key.
 
 ## What stays where
 

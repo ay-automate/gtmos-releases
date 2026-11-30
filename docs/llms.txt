@@ -2,7 +2,7 @@
 
 > GTM OS is a self-hosted operating system for go-to-market. It keeps one typed record of who you sell to, runs engines that find, score, route and reach them, and by default holds every customer-facing action until a person approves it. You install it with the `gtm` CLI (`npm i -g @gtmos/cli`) and run it on Docker; agents work with it over MCP.
 
-These docs are written for GTM OS 0.3.2. The latest release is 0.3.1. Pages mark behaviour that changed with "From <version>". Every page is also published as Markdown: replace .html with .md in its URL.
+These docs are written for GTM OS 0.3.2. The latest release is 0.3.2. Pages mark behaviour that changed with "From <version>". Every page is also published as Markdown: replace .html with .md in its URL.
 
 ## Start
 
@@ -48,7 +48,7 @@ These docs are written for GTM OS 0.3.2. The latest release is 0.3.1. Pages mark
 
 ## Releases
 
-- [GTM OS 0.3.2 release notes](https://ay-automate.github.io/gtmos-releases/release-0.3.2.html): rolling out. Signals and Qualification engines, Record a signal, outreach draft quality checks, backup and restore, the subscription runner, and images for linux/amd64 and linux/arm64.
+- [GTM OS 0.3.2 release notes](https://ay-automate.github.io/gtmos-releases/release-0.3.2.html): released. Signals and Qualification engines, Record a signal, outreach draft quality checks, backup and restore, the subscription runner, and images for linux/amd64 and linux/arm64.
 - [GTM OS 0.3.1 release notes](https://ay-automate.github.io/gtmos-releases/release-0.3.1.html): released. GTM OS 0.3.1: simpler solo setup, safer agents over MCP, and fixes from a live setup
 - [GTM OS 0.3.0 release notes](https://ay-automate.github.io/gtmos-releases/release-0.3.0.html): released. GTM OS 0.3.0: connect any app from inside GTM OS, many accounts per app, packs and recipes (beta), honest sync status
 - [GTM OS 0.2.6 release notes](https://ay-automate.github.io/gtmos-releases/release-0.2.6.html): released. GTM OS 0.2.6 adds AI-native recommendations and classification (connect a model key in setup), the insight-agents pack, revenue-intelligence engine additions, secret redaction in audit, approval and webhook records, an org MCP server policy, and approval payload redaction for non-approvers. Upgrade with gtm upgrade --to 0.2.6: migrations are additive and rollback is an image swap.

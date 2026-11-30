@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "generatedAt": "2026-11-30T09:07:56.705Z",
-  "expiresAt": "2027-02-28T09:07:56.705Z",
+  "generatedAt": "2026-11-30T09:08:07.438Z",
+  "expiresAt": "2027-02-28T09:08:07.438Z",
   "channels": {
     "beta": "0.3.2",
-    "stable": "0.3.1"
+    "stable": "0.3.2"
   },
   "releases": [
     {
       "version": "0.3.2",
-      "date": "2026-11-30T09:07:56.705Z",
-      "channel": "beta",
+      "date": "2026-11-30T09:08:07.438Z",
+      "channel": "stable",
       "security": false,
       "summary": "Signals and Qualification engines, Record a signal, outreach draft quality checks, backup and restore, the subscription runner, and images for linux/amd64 and linux/arm64.",
       "notesUrl": "https://ay-automate.github.io/gtmos-releases/release-0.3.2.html",

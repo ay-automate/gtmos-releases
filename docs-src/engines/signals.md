@@ -8,7 +8,7 @@ updated: 2026-11-30
 ---
 Signals is the engine that collects buying and risk signals about your accounts (funding, hiring, a new executive, news) and lets a person decide which ones are real. A signal that nobody has verified is held back: under the Strict gate it does not count in scores and no seller or outreach draft sees it. From 0.3.2, Signals is its own engine in the console, first in the Engines list, with its own page and dock.
 
-<!-- release-status:start -->0.3.2 is not released yet. <!-- release-status:end -->Items marked "From 0.3.2" do not exist on 0.3.1. Where the fix is unreleased, this page keeps the 0.3.1 workaround.
+Items marked "From 0.3.2" do not exist on 0.3.1. Where the fix is unreleased, this page keeps the 0.3.1 workaround.
 
 ## The page
 
