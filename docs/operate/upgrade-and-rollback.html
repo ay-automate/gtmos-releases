@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Upgrade and roll back | GTM OS docs</title>
+<meta name="description" content="Move an instance to a new GTM OS version: update the CLI first, rehearse, upgrade with --yes, and roll back by swapping images if it fails.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://ay-automate.github.io/gtmos-releases/operate/upgrade-and-rollback.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GTM OS">
+<meta property="og:title" content="Upgrade and roll back">
+<meta property="og:description" content="Move an instance to a new GTM OS version: update the CLI first, rehearse, upgrade with --yes, and roll back by swapping images if it fails.">
+<meta property="og:url" content="https://ay-automate.github.io/gtmos-releases/operate/upgrade-and-rollback.html">
+<meta property="og:image" content="https://ay-automate.github.io/gtmos-releases/assets/brand/og-image.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="The GTM OS logo: gtm, go to market os">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Upgrade and roll back">
+<meta name="twitter:description" content="Move an instance to a new GTM OS version: update the CLI first, rehearse, upgrade with --yes, and roll back by swapping images if it fails.">
+<meta name="twitter:image" content="https://ay-automate.github.io/gtmos-releases/assets/brand/og-image.png">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js"></script>
+<script src="../assets/release-status.js"></script>
+<script src="../assets/release-banner.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"HowTo","name":"Upgrade and roll back","description":"Move an instance to a new GTM OS version: update the CLI first, rehearse, upgrade with --yes, and roll back by swapping images if it fails.","url":"https://ay-automate.github.io/gtmos-releases/operate/upgrade-and-rollback.html","step":[{"@type":"HowToStep","position":1,"name":"Before you start","url":"https://ay-automate.github.io/gtmos-releases/operate/upgrade-and-rollback.html#before-you-start"},{"@type":"HowToStep","position":2,"name":"Upgrade","url":"https://ay-automate.github.io/gtmos-releases/operate/upgrade-and-rollback.html#upgrade"},{"@type":"HowToStep","position":3,"name":"If your instance is pinned","url":"https://ay-automate.github.io/gtmos-releases/operate/upgrade-and-rollback.html#if-your-instance-is-pinned"},{"@type":"HowToStep","position":4,"name":"Roll back","url":"https://ay-automate.github.io/gtmos-releases/operate/upgrade-and-rollback.html#roll-back"},{"@type":"HowToStep","position":5,"name":"If something goes wrong","url":"https://ay-automate.github.io/gtmos-releases/operate/upgrade-and-rollback.html#if-something-goes-wrong"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GTM OS","item":"https://ay-automate.github.io/gtmos-releases/"},{"@type":"ListItem","position":2,"name":"Operate","item":"https://ay-automate.github.io/gtmos-releases/operate/"},{"@type":"ListItem","position":3,"name":"Upgrade and roll back","item":"https://ay-automate.github.io/gtmos-releases/operate/upgrade-and-rollback.html"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap hdr">
+    <a class="brand" href="../index.html" aria-label="GTM OS home">
+      <img class="logo logo-on-light" src="../assets/brand/lockup-on-light-176.png" srcset="../assets/brand/lockup-on-light-176.png 1x, ../assets/brand/lockup-on-light-320.png 2x" width="78" height="36" alt="GTM OS">
+      <img class="logo logo-on-dark" src="../assets/brand/lockup-on-dark-176.png" srcset="../assets/brand/lockup-on-dark-176.png 1x, ../assets/brand/lockup-on-dark-320.png 2x" width="75" height="36" alt="GTM OS">
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a href="../start/index.html">Start</a>
+      <a href="../setup/index.html">Setup</a>
+      <a href="../operate/index.html" aria-current="page">Operate</a>
+      <a href="../governance/index.html">Governance</a>
+      <a href="../engines/index.html">Engines</a>
+      <a href="../reference/index.html">Reference</a>
+      <a href="../help/index.html">Help</a>
+      <a href="../releases/index.html">Releases</a>
+      <a href="../videos/index.html">Videos</a>
+    </nav>
+    <div class="hdr-tools">
+      <button class="search-btn" type="button" aria-label="Search the docs" aria-haspopup="dialog" aria-controls="search-dialog"><span>Search</span> <kbd>/</kbd></button>
+      <button class="theme-btn" type="button" aria-label="Switch theme" aria-pressed="false"></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="doc">
+  <div class="wrap doc-grid">
+    <aside class="doc-side">
+      <details class="side-details" open>
+        <summary>Operate: Upgrade and roll back</summary>
+        <nav aria-label="Operate pages">
+          <p class="side-h">Operate</p>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="upgrade-and-rollback.html" aria-current="page">Upgrade and roll back</a></li>
+            <li><a href="backup-and-restore.html">Back up and restore</a></li>
+            <li><a href="subscription-runner.html">Subscription runner</a></li>
+            <li><a href="images-and-architectures.html">Images and architectures</a></li>
+          </ul>
+          <ul class="side-other">
+            <li><a href="../start/index.html">Start</a></li>
+            <li><a href="../setup/index.html">Setup</a></li>
+            <li><a href="../governance/index.html">Governance</a></li>
+            <li><a href="../engines/index.html">Engines</a></li>
+            <li><a href="../reference/index.html">Reference</a></li>
+            <li><a href="../help/index.html">Help</a></li>
+            <li><a href="../releases/index.html">Releases</a></li>
+            <li><a href="../videos/index.html">Videos</a></li>
+          </ul>
+        </nav>
+      </details>
+    </aside>
+    <article class="doc-body prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">GTM OS</a></li><li><a href="index.html">Operate</a></li><li aria-current="page">Upgrade and roll back</li></ol></nav>
+      <h1>Upgrade and roll back</h1>
+      <p class="doc-meta"><span>Written for GTM OS 0.3.2</span><span>Updated 30 November 2026</span></p>
+<p>To move a GTM OS instance to 0.3.2, update the CLI first, then run <code>gtm upgrade</code>. The updater takes and checks a database backup before it changes anything, and a failed upgrade goes back by swapping the images. This page covers moving from 0.3.0 or 0.3.1 to 0.3.2. 0.3.2 is not released yet: the commands below name it so you can rehearse, but do not run the real upgrade until the release date is announced.</p>
+<p>An upgrade never removes or rewrites your data. Every migration in 0.3.2 only adds columns and tables. The updater refuses any release whose migrations are not additive, and there is no override.</p>
+<h2 id="before-you-start">Before you start<a class="anchor" href="#before-you-start" aria-label="Link to this section"></a></h2>
+<ul><li>Run every command from your instance folder (the one <code>gtm setup</code> or <code>gtm up</code> created), or add <code>--dir &lt;path&gt;</code>.</li><li>The automatic backup is a database dump only. It does not copy your Docker volume and it does not copy your env file. If you want a volume copy, take it yourself.</li><li>Keep the env file (<code>.env</code>) out of git. It holds <code>GTMOS_MASTER_KEY</code> and other secrets. A backup does not contain the master key, so store the key in your own password manager, apart from the backups.</li><li>Read &quot;Before you upgrade&quot; on the <a href="../release-0.3.2.html">0.3.2 release page</a>. Two changes can break scripts: operations now refuse input keys they do not know, and enrichment runs over more than two records are background jobs that need a worker on 0.3.2.</li></ul>
+<h2 id="upgrade">Upgrade<a class="anchor" href="#upgrade" aria-label="Link to this section"></a></h2>
+<ol><li><p><strong>Update the CLI first.</strong></p>
+<pre class="codebox" data-lang="bash"><code class="language-bash">npm i -g @gtmos/cli@latest</code><button class="copy" type="button" data-copy="npm i -g @gtmos/cli@latest" aria-label="Copy code">Copy</button></pre>
+<p>The CLI writes the compose file your instance runs with, so it must be at least as new as the release you move to. If it is too old, <code>gtm upgrade</code> stops before it changes anything and prints the exact line, for example <code>first run: npm i -g @gtmos/cli@&lt;version&gt;</code>.</p>
+<p>Done when: <code>gtm --version</code> prints a version that is at least as new as the release you want.</p></li><li><p><strong>Check what is available.</strong> This changes nothing.</p>
+<pre class="codebox" data-lang="bash"><code class="language-bash">gtm upgrade --check</code><button class="copy" type="button" data-copy="gtm upgrade --check" aria-label="Copy code">Copy</button></pre>
+<p>Done when: it shows the version your instance runs and the releases the signed list offers.</p></li><li><p><strong>Take your own backup.</strong> Optional, but cheap. See <a href="backup-and-restore.html">Backup and restore</a>.</p>
+<pre class="codebox" data-lang="bash"><code class="language-bash">gtm backup</code><button class="copy" type="button" data-copy="gtm backup" aria-label="Copy code">Copy</button></pre>
+<p>Done when: it prints the path of a <code>.dump</code> file in the <code>backups</code> folder of your instance and exits with code 0.</p></li><li><p><strong>Rehearse.</strong> This prints every command the upgrade would run and changes nothing.</p>
+<pre class="codebox" data-lang="bash"><code class="language-bash">gtm upgrade --to 0.3.2 --dry-run</code><button class="copy" type="button" data-copy="gtm upgrade --to 0.3.2 --dry-run" aria-label="Copy code">Copy</button></pre>
+<p>Done when: it prints a plan with no refusal.</p></li><li><p><strong>Upgrade.</strong> <code>--yes</code> is required, because the upgrade migrates your live database.</p>
+<pre class="codebox" data-lang="bash"><code class="language-bash">gtm upgrade --to 0.3.2 --yes</code><button class="copy" type="button" data-copy="gtm upgrade --to 0.3.2 --yes" aria-label="Copy code">Copy</button></pre>
+<p>Done when: the last line says the upgrade is OK and <code>gtm upgrade --check</code> shows 0.3.2.</p></li><li><p><strong>Run the worker on 0.3.2.</strong> The worker runs from the same images, so a normal upgrade already does this. Check that <code>docker compose ps</code> shows the worker running.</p>
+<p>Done when: the worker is up and a bulk enrichment run returns a run id.</p></li></ol>
+<p>What the updater does, in order: it reads the signed release list and checks its signature, plans the path, checks free disk (twice the database size plus 2 GB), pulls the images and checks each digest against the signed digest, refuses any migration that is not additive, stops the app services, takes a <code>pg_dump</code> backup and reads it back, restores that backup into a scratch database and compares it with your live data, writes the new version into <code>.env</code>, migrates, starts, and checks health. It keeps the newest five backups.</p>
+<p>If a release in between is a required stop, the updater adds that hop for you and takes a backup at each hop.</p>
+<h2 id="if-your-instance-is-pinned">If your instance is pinned<a class="anchor" href="#if-your-instance-is-pinned" aria-label="Link to this section"></a></h2>
+<p>If <code>.env</code> names an exact release, a plain <code>gtm upgrade</code> only re-pulls and re-checks that release. It ends with <code>RE-VERIFIED &lt;version&gt;, NOT UPGRADED</code>. Name the target with <code>--to 0.3.2</code>, or use <code>--channel stable</code> once the stable channel points at 0.3.2.</p>
+<h2 id="roll-back">Roll back<a class="anchor" href="#roll-back" aria-label="Link to this section"></a></h2>
+<p>A rollback is an image swap. It never restores the database. The database keeps the new columns and tables, and the older release simply does not use them.</p>
+<h3 id="when-an-upgrade-fails">When an upgrade fails<a class="anchor" href="#when-an-upgrade-fails" aria-label="Link to this section"></a></h3>
+<p>You do nothing. The updater restores the previous <code>.env</code> and compose file, puts the previous images back and starts them. Your backup is kept in the <code>backups</code> folder.</p>
+<p>Done when: <code>gtm upgrade --check</code> shows the version you had before, and <code>docker compose ps</code> shows the services healthy.</p>
+<h3 id="when-an-upgrade-worked-but-you-want-the-old-release-back">When an upgrade worked but you want the old release back<a class="anchor" href="#when-an-upgrade-worked-but-you-want-the-old-release-back" aria-label="Link to this section"></a></h3>
+<ol><li><p><strong>Check that you may go back.</strong> This is read only.</p>
+<pre class="codebox" data-lang="bash"><code class="language-bash">gtm upgrade --rollback-check 0.3.1</code><button class="copy" type="button" data-copy="gtm upgrade --rollback-check 0.3.1" aria-label="Copy code">Copy</button></pre>
+<p>For 0.3.1 or 0.3.0 it answers that nothing blocks the rollback, because both know every connection type and approval event that 0.3.2 can hold. If it refuses, it prints the exact fix. Nothing changes.</p>
+<p>Done when: it exits with code 0.</p></li><li><p><strong>Swap the images back.</strong></p>
+<pre class="codebox" data-lang="bash"><code class="language-bash">gtm upgrade --rollback 0.3.1 --yes</code><button class="copy" type="button" data-copy="gtm upgrade --rollback 0.3.1 --yes" aria-label="Copy code">Copy</button></pre>
+<p>It runs the check again, stops the app services, restores the <code>.env</code> and compose copies that the upgrade kept, starts the old images and waits for the API to answer. It lists, by name only, any <code>.env</code> key whose value changed since the upgrade. If a secret key is among them it refuses unless you add <code>--force</code>.</p>
+<p>Done when: it says &quot;rolled back&quot; and <code>gtm upgrade --check</code> shows 0.3.1 (or 0.3.0).</p></li></ol>
+<p>Restoring a backup with <code>gtm restore &lt;file&gt;</code> is the last resort for damaged data, not part of a rollback. See <a href="backup-and-restore.html">Backup and restore</a>.</p>
+<h2 id="if-something-goes-wrong">If something goes wrong<a class="anchor" href="#if-something-goes-wrong" aria-label="Link to this section"></a></h2>
+<ul><li><strong>&quot;needs gtm CLI ... or newer&quot;.</strong> Run the <code>npm i -g</code> line it prints, then run the upgrade again.</li><li><strong>The upgrade refused before changing anything.</strong> Read the message. It names the failed check: signature, path rule, CLI too old, disk space, or a migration that is not additive.</li><li><strong>&quot;re-run with --yes&quot;.</strong> You ran the real upgrade without <code>--yes</code>. Run <code>--dry-run</code> first, then add <code>--yes</code>.</li><li><strong>The rollback check refuses.</strong> Follow the fix it prints. Do not skip the check.</li><li><strong>The old images are gone.</strong> A rollback pulls the previous images again and checks their signed digests. If you removed them and the registry no longer serves them, it cannot work. Do not remove old images until you are sure.</li><li><strong>You need data back from before the upgrade.</strong> Use <code>gtm restore</code> with a backup file. It renames the live database and keeps it. It never overwrites it.</li></ul>
+      <footer class="doc-foot">
+        <nav class="pager" aria-label="Previous and next page"><span class="off"></span><a href="backup-and-restore.html"><small>Next</small>Back up and restore</a></nav>
+        <p class="edit"><a href="https://github.com/ay-automate/gtmos-releases/blob/main/docs-src/operate/upgrade-and-rollback.md">Edit this page on GitHub</a>. <a href="upgrade-and-rollback.md">Read this page as Markdown</a>.</p>
+      </footer>
+    </article>
+    <aside class="doc-toc" aria-label="On this page">
+      <p class="toc-h">On this page</p>
+      <ul>
+        <li class="l2"><a href="#before-you-start">Before you start</a></li>
+        <li class="l2"><a href="#upgrade">Upgrade</a></li>
+        <li class="l2"><a href="#if-your-instance-is-pinned">If your instance is pinned</a></li>
+        <li class="l2"><a href="#roll-back">Roll back</a></li>
+        <li class="l3"><a href="#when-an-upgrade-fails">When an upgrade fails</a></li>
+        <li class="l3"><a href="#when-an-upgrade-worked-but-you-want-the-old-release-back">When an upgrade worked but you want the old release back</a></li>
+        <li class="l2"><a href="#if-something-goes-wrong">If something goes wrong</a></li>
+      </ul>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-brand">
+      <p><b>GTM OS.</b> This site holds releases and documentation only.</p>
+      
+      <p>Written for GTM OS 0.3.2. <a href="https://github.com/ay-automate/gtmos-releases">Source of this site on GitHub</a>. <a href="https://github.com/ay-automate/gtmos-releases/issues">Ask for help or report a problem</a>.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="foot-links"><li><a href="../start/index.html">Start</a></li><li><a href="../setup/index.html">Setup</a></li><li><a href="../operate/index.html">Operate</a></li><li><a href="../governance/index.html">Governance</a></li><li><a href="../engines/index.html">Engines</a></li><li><a href="../reference/index.html">Reference</a></li><li><a href="../help/index.html">Help</a></li><li><a href="../releases/index.html">Releases</a></li><li><a href="../videos/index.html">Videos</a></li></ul>
+      <ul class="foot-links foot-small"><li><a href="../llms.txt">llms.txt</a></li><li><a href="../sitemap.xml">Sitemap</a></li><li><a href="../releases.json">Release list</a></li></ul>
+    </nav>
+  </div>
+</footer>
+<dialog class="search-dialog" id="search-dialog" aria-label="Search the docs">
+  <form method="dialog" class="search-form" role="search">
+    <label class="sr" for="search-input">Search the docs</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the docs, or paste the message on your screen" aria-describedby="search-help" aria-controls="search-results">
+    <button class="search-close" type="submit" aria-label="Close search">Esc</button>
+  </form>
+  <p id="search-help" class="search-help">Type at least two letters. Results come from every page, the release notes and the video titles.</p>
+  <ul id="search-results" class="search-results" aria-live="polite"></ul>
+</dialog>
+</body>
+</html>

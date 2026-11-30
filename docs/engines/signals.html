@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signals | GTM OS docs</title>
+<meta name="description" content="The Signals engine: record and scan buying signals, verify or dispute them in Review, and see why unverified signals do not count in scores.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://ay-automate.github.io/gtmos-releases/engines/signals.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GTM OS">
+<meta property="og:title" content="Signals">
+<meta property="og:description" content="The Signals engine: record and scan buying signals, verify or dispute them in Review, and see why unverified signals do not count in scores.">
+<meta property="og:url" content="https://ay-automate.github.io/gtmos-releases/engines/signals.html">
+<meta property="og:image" content="https://ay-automate.github.io/gtmos-releases/assets/brand/og-image.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="The GTM OS logo: gtm, go to market os">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Signals">
+<meta name="twitter:description" content="The Signals engine: record and scan buying signals, verify or dispute them in Review, and see why unverified signals do not count in scores.">
+<meta name="twitter:image" content="https://ay-automate.github.io/gtmos-releases/assets/brand/og-image.png">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js"></script>
+<script src="../assets/release-status.js"></script>
+<script src="../assets/release-banner.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"headline":"Signals","description":"The Signals engine: record and scan buying signals, verify or dispute them in Review, and see why unverified signals do not count in scores.","url":"https://ay-automate.github.io/gtmos-releases/engines/signals.html","inLanguage":"en","dateModified":"2026-11-30","isPartOf":{"@type":"WebSite","name":"GTM OS documentation","url":"https://ay-automate.github.io/gtmos-releases/"},"about":{"@type":"SoftwareApplication","name":"GTM OS","softwareVersion":"0.3.2"},"@type":"TechArticle"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GTM OS","item":"https://ay-automate.github.io/gtmos-releases/"},{"@type":"ListItem","position":2,"name":"Engines","item":"https://ay-automate.github.io/gtmos-releases/engines/"},{"@type":"ListItem","position":3,"name":"Signals","item":"https://ay-automate.github.io/gtmos-releases/engines/signals.html"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap hdr">
+    <a class="brand" href="../index.html" aria-label="GTM OS home">
+      <img class="logo logo-on-light" src="../assets/brand/lockup-on-light-176.png" srcset="../assets/brand/lockup-on-light-176.png 1x, ../assets/brand/lockup-on-light-320.png 2x" width="78" height="36" alt="GTM OS">
+      <img class="logo logo-on-dark" src="../assets/brand/lockup-on-dark-176.png" srcset="../assets/brand/lockup-on-dark-176.png 1x, ../assets/brand/lockup-on-dark-320.png 2x" width="75" height="36" alt="GTM OS">
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a href="../start/index.html">Start</a>
+      <a href="../setup/index.html">Setup</a>
+      <a href="../operate/index.html">Operate</a>
+      <a href="../governance/index.html">Governance</a>
+      <a href="../engines/index.html" aria-current="page">Engines</a>
+      <a href="../reference/index.html">Reference</a>
+      <a href="../help/index.html">Help</a>
+      <a href="../releases/index.html">Releases</a>
+      <a href="../videos/index.html">Videos</a>
+    </nav>
+    <div class="hdr-tools">
+      <button class="search-btn" type="button" aria-label="Search the docs" aria-haspopup="dialog" aria-controls="search-dialog"><span>Search</span> <kbd>/</kbd></button>
+      <button class="theme-btn" type="button" aria-label="Switch theme" aria-pressed="false"></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="doc">
+  <div class="wrap doc-grid">
+    <aside class="doc-side">
+      <details class="side-details" open>
+        <summary>Engines: Signals</summary>
+        <nav aria-label="Engines pages">
+          <p class="side-h">Engines</p>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="signals.html" aria-current="page">Signals</a></li>
+            <li><a href="qualification.html">Qualification</a></li>
+            <li><a href="outreach-draft-quality.html">Outreach draft quality</a></li>
+          </ul>
+          <ul class="side-other">
+            <li><a href="../start/index.html">Start</a></li>
+            <li><a href="../setup/index.html">Setup</a></li>
+            <li><a href="../operate/index.html">Operate</a></li>
+            <li><a href="../governance/index.html">Governance</a></li>
+            <li><a href="../reference/index.html">Reference</a></li>
+            <li><a href="../help/index.html">Help</a></li>
+            <li><a href="../releases/index.html">Releases</a></li>
+            <li><a href="../videos/index.html">Videos</a></li>
+          </ul>
+        </nav>
+      </details>
+    </aside>
+    <article class="doc-body prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">GTM OS</a></li><li><a href="index.html">Engines</a></li><li aria-current="page">Signals</li></ol></nav>
+      <h1>Signals</h1>
+      <p class="doc-meta"><span>Written for GTM OS 0.3.2</span><span>Updated 30 November 2026</span></p>
+<p>Signals is the engine that collects buying and risk signals about your accounts (funding, hiring, a new executive, news) and lets a person decide which ones are real. A signal that nobody has verified is held back: under the Strict gate it does not count in scores and no seller or outreach draft sees it. From 0.3.2, Signals is its own engine in the console, first in the Engines list, with its own page and dock.</p>
+<p>0.3.2 is not released yet. Items marked &quot;From 0.3.2&quot; do not exist on 0.3.1. Where the fix is unreleased, this page keeps the 0.3.1 workaround.</p>
+<h2 id="the-page">The page<a class="anchor" href="#the-page" aria-label="Link to this section"></a></h2>
+<p>Signals has two tabs.</p>
+<ul><li><strong>Review</strong> is the queue of unverified signals, with the evidence beside each one. You verify or dispute with the reason typed in place, with keyboard shortcuts.</li><li><strong>Evidence</strong> groups every signal by account or person and shows its Signal strength.</li></ul>
+<p>Both tabs show four numbers: Waiting for review, Oldest waiting, New this week, and Verified share (the share verified among signals of the last 30 days), plus one next step.</p>
+<p>Signal strength is how much recent evidence there is for an account or person. It drives alerts and enrolment. It is not the qualification score. When it cannot be read it shows Unknown, never 0. Repeated weak evidence of one kind does not add up: within one signal kind, the contributions are capped at that kind's own weight.</p>
+<p>The verification gate and the LinkedIn engagers source are in the dock's Settings.</p>
+<h2 id="what-verified-means">What &quot;verified&quot; means<a class="anchor" href="#what-verified-means" aria-label="Link to this section"></a></h2>
+<p>A signal is verified when a person has reviewed it and set its status to supported. Only <code>signals.verify</code> does this, and only a person can call it. Agents and service principals are refused. A person can also dispute a signal, and a dispute needs a note.</p>
+<p>The verification gate decides what an unverified signal does. It has three modes:</p>
+<ul><li><strong>Off.</strong> Every signal counts toward scores and reaches sellers as soon as it is recorded. This is how signals worked before the gate. An organization from before the gate that never set it runs Off.</li><li><strong>Hide from sellers.</strong> Unverified signals still count toward scores, but never reach a seller (lead queue, outreach drafts, routing and alerts, plays, agents) until someone verifies them.</li><li><strong>Strict.</strong> Only verified signals count toward scores and reach sellers. Unverified signals wait in the review queue. A new organization starts Strict.</li></ul>
+<p>Only an owner or admin who is a person can change the mode (<code>signals.settings.set</code>). Changing to or from Strict rescores every account.</p>
+<p>Verifying a signal that the gate held releases it once: its routing, enrolment, alerts and plays run then, and the account is rescored. A bulk verify of up to 500 signals skips web signals marked low relevance unless you ask to include them. Verifying one signal on its own is always allowed.</p>
+<h2 id="record-a-signal">Record a signal<a class="anchor" href="#record-a-signal" aria-label="Link to this section"></a></h2>
+<p>From 0.3.2. Use this when you know something about a company that the scan did not find.</p>
+<ol><li><p><strong>Open Signals and press &quot;Record a signal&quot;.</strong></p>
+<p>Done when: a dialog titled &quot;Record a signal&quot; opens.</p></li><li><p><strong>Fill the form.</strong></p>
+<ul><li>Company: search and pick one.</li><li>What kind of signal: choose a kind from the list.</li><li>What happened: one plain sentence, for example &quot;Raised a $20M Series B led by Example Capital&quot;.</li><li>Date it happened: a real date that is not in the future.</li><li>Source link (optional): a <code>https://</code> address.</li></ul>
+<p>Each problem is shown next to its field. A refusal from the server keeps what you typed. Under the form, one line says whether this signal counts toward Hot or Warm before someone verifies it. Under Strict it does not.</p>
+<p>Done when: you press the save button and the dialog says &quot;Recorded. It is unverified.&quot;</p></li><li><p><strong>Verify it.</strong> Press &quot;Open it in Review to verify it&quot;, read the evidence, then verify or dispute.</p>
+<p>Done when: the signal leaves the waiting list and shows as verified.</p></li></ol>
+<p>Recording the same signal twice adds nothing: the dialog says it was already recorded and points to the Evidence tab. It uses the same <code>signals.record</code> operation as the CLI and MCP.</p>
+<p>A status on <code>signals.record</code> is a review. A person who records a signal with a status gets the same audited trail as <code>signals.verify</code>: review history, verifier and time stamped by the server, and the verification-changed event. <code>disputed</code> needs a <code>reviewNote</code>. <code>retracted</code> is refused, and the error points to <code>signals.retract_signals</code>. Agents and service principals can only record signals as unverified.</p>
+<h2 id="the-signal-date-rule">The signal date rule<a class="anchor" href="#the-signal-date-rule" aria-label="Link to this section"></a></h2>
+<p>From 0.3.2, every way a signal can enter GTM OS (the Record dialog, the API, webforms, the daily scan, source syncs and inbound mail) uses one rule for <code>occurredAt</code> and <code>observedAt</code>. A date is refused when it:</p>
+<ul><li>is not a real date,</li><li>is before 1990-01-01, or</li><li>is more than 24 hours in the future.</li></ul>
+<p>A booked call's start time is exempt from the future check. A webform timestamp that fails is dropped and the signal counts from the time it was received. A bad date cell in a source sync is one invalid row, not a failed sync. Signals already stored are not changed. Before 0.3.2, <code>signals.record</code> dropped an unreadable <code>occurredAt</code> without a word.</p>
+<h2 id="scan-for-signals">Scan for signals<a class="anchor" href="#scan-for-signals" aria-label="Link to this section"></a></h2>
+<p>A daily job scans your accounts through web research and other sources, and records what it finds as unverified signals. Defaults:</p>
+<ul><li><strong>10 accounts per run</strong> (<code>maxAccounts</code>, 1 to 500).</li><li><strong>$1 per-run spend cap</strong> (<code>perRunCapUsd</code>, 0 to 1000).</li><li><strong>7 days freshness</strong> (<code>freshnessDays</code>, 0 to 365; 0 turns the window off). An account scanned inside the window is skipped and not paid for again.</li><li>Only accounts marked prospect are targets by default.</li></ul>
+<p>From 0.3.2 the scan takes accounts that were never scanned first, then the least recently scanned, so successive runs walk your whole list. It reports &quot;x of N accounts scanned&quot;. On 0.3.1 the same 10 accounts repeat when you scan again on the same day.</p>
+<p>The settings live in the feature flag <code>signals.scan</code>. Set them with <code>flags.set</code> as an owner or admin, for example <code>maxAccounts</code> and <code>perRunCapUsd</code>. To scan now, an owner or admin calls <code>signals.scan_now</code> (<code>maxAccounts</code> 1 to 500 for that run; the spend cap still applies; naming <code>accountIds</code> scans exactly those accounts). Read the result with <code>signals.scan_status</code>. While Dry Mode is on, <code>signals.scan_now</code> queues nothing and answers with status <code>dry_mode</code>.</p>
+<p>When the cap is reached the run stops, records it, and the owner gets a notice: &quot;Raise signals.scan.perRunCapUsd or the org looot budget to scan the remaining accounts.&quot;</p>
+<h2 id="who-can-see-unverified-signals">Who can see unverified signals<a class="anchor" href="#who-can-see-unverified-signals" aria-label="Link to this section"></a></h2>
+<p>From 0.3.2, <code>signals.feed</code> and <code>signals.review_queue</code> list unverified signals for every caller, agents included, marked as not counting in scores and not visible to sellers. On 0.3.1 an agent or MCP client sees an empty feed under Strict: use the console Review tab.</p>
+<p>There is no CLI command to verify, and an MCP agent cannot verify. Verify in the console.</p>
+<h2 id="if-something-goes-wrong">If something goes wrong<a class="anchor" href="#if-something-goes-wrong" aria-label="Link to this section"></a></h2>
+<ul><li><strong>The scan says &quot;Web research is not connected, so nothing was scanned&quot;.</strong> The scan has no looot key. From 0.3.2, saving the key in Settings &gt; Connections is enough and needs no restart. On 0.3.1, also set <code>LOOOT_TOKEN</code> in the instance env file, then recreate the services with <code>docker compose up -d</code> so <code>api</code>, <code>worker</code> and <code>mcp</code> read it. A test button that says OK does not prove the scan can run on 0.3.1.</li><li><strong>The scan ran and booked cost but the feed looks empty.</strong> The new signals are unverified. Open Signals &gt; Review. Under Strict they appear there and nowhere else until verified.</li><li><strong>Signals are not counting in the score.</strong> Check the gate mode in the dock's Settings. Under Strict only verified signals count.</li><li><strong>A refusal &quot;signal.occurredAt is in the future&quot; or &quot;is before 1990-01-01&quot;.</strong> Give the date the event happened.</li><li><strong>The same 10 accounts again (0.3.1).</strong> Raise <code>maxAccounts</code> in <code>signals.scan</code>, or name accounts with <code>accountIds</code> in <code>signals.scan_now</code>. 0.3.2 fixes this by rotating.</li><li><strong>A bulk verify skipped some signals.</strong> They are flagged low relevance. Verify them one by one, or include them on purpose.</li><li><strong>A script gets <code>VALIDATION_FAILED</code> &quot;unknown key&quot;.</strong> From 0.3.2 operations refuse input keys they do not know. Send the operation's fields directly as the body, with no <code>input</code> wrapper, and read the inputs with <code>gtm_describe</code>.</li></ul>
+      <footer class="doc-foot">
+        <nav class="pager" aria-label="Previous and next page"><span class="off"></span><a href="qualification.html"><small>Next</small>Qualification</a></nav>
+        <p class="edit"><a href="https://github.com/ay-automate/gtmos-releases/blob/main/docs-src/engines/signals.md">Edit this page on GitHub</a>. <a href="signals.md">Read this page as Markdown</a>.</p>
+      </footer>
+    </article>
+    <aside class="doc-toc" aria-label="On this page">
+      <p class="toc-h">On this page</p>
+      <ul>
+        <li class="l2"><a href="#the-page">The page</a></li>
+        <li class="l2"><a href="#what-verified-means">What &quot;verified&quot; means</a></li>
+        <li class="l2"><a href="#record-a-signal">Record a signal</a></li>
+        <li class="l2"><a href="#the-signal-date-rule">The signal date rule</a></li>
+        <li class="l2"><a href="#scan-for-signals">Scan for signals</a></li>
+        <li class="l2"><a href="#who-can-see-unverified-signals">Who can see unverified signals</a></li>
+        <li class="l2"><a href="#if-something-goes-wrong">If something goes wrong</a></li>
+      </ul>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-brand">
+      <p><b>GTM OS.</b> This site holds releases and documentation only.</p>
+      
+      <p>Written for GTM OS 0.3.2. <a href="https://github.com/ay-automate/gtmos-releases">Source of this site on GitHub</a>. <a href="https://github.com/ay-automate/gtmos-releases/issues">Ask for help or report a problem</a>.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="foot-links"><li><a href="../start/index.html">Start</a></li><li><a href="../setup/index.html">Setup</a></li><li><a href="../operate/index.html">Operate</a></li><li><a href="../governance/index.html">Governance</a></li><li><a href="../engines/index.html">Engines</a></li><li><a href="../reference/index.html">Reference</a></li><li><a href="../help/index.html">Help</a></li><li><a href="../releases/index.html">Releases</a></li><li><a href="../videos/index.html">Videos</a></li></ul>
+      <ul class="foot-links foot-small"><li><a href="../llms.txt">llms.txt</a></li><li><a href="../sitemap.xml">Sitemap</a></li><li><a href="../releases.json">Release list</a></li></ul>
+    </nav>
+  </div>
+</footer>
+<dialog class="search-dialog" id="search-dialog" aria-label="Search the docs">
+  <form method="dialog" class="search-form" role="search">
+    <label class="sr" for="search-input">Search the docs</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the docs, or paste the message on your screen" aria-describedby="search-help" aria-controls="search-results">
+    <button class="search-close" type="submit" aria-label="Close search">Esc</button>
+  </form>
+  <p id="search-help" class="search-help">Type at least two letters. Results come from every page, the release notes and the video titles.</p>
+  <ul id="search-results" class="search-results" aria-live="polite"></ul>
+</dialog>
+</body>
+</html>

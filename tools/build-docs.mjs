@@ -345,7 +345,7 @@ function renderHome() {
     ? `Docs written for GTM OS ${esc(docsVersion)}, which is not released yet. The latest release is ${esc(latestPublished)}; pages say what changes from ${esc(docsVersion)}.`
     : `Docs for GTM OS ${esc(docsVersion)}.`;
   const cards = SITE.sections.map((s) => `<a class="card linkcard" href="${s.key}/index.html"><h3>${esc(s.label)}</h3><p>${esc(s.blurb)}</p></a>`).join("\n        ");
-  const description = "GTM OS is a self-hosted operating system for go-to-market: one record of who you sell to, engines that do the work, and agents whose customer-facing actions wait for a person.";
+  const description = "GTM OS is a self-hosted operating system for go-to-market: one record of who you sell to, engines that do the work, and agents that act within what a person approved.";
   const ld = [
     { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "GTM OS", applicationCategory: "BusinessApplication", operatingSystem: "macOS, Windows, Linux (Docker)", softwareVersion: latestPublished, description, url: SITE.base, downloadUrl: "https://www.npmjs.com/package/@gtmos/cli", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
     { "@context": "https://schema.org", "@type": "WebSite", name: "GTM OS documentation", url: SITE.base, inLanguage: "en" },
@@ -359,7 +359,7 @@ ${header({ root: "", active: "" })}
       <div>
         <p class="eyebrow">Self-hosted. Agent-first. Approved by people.</p>
         <h1 id="hero-h">Your go-to-market, run by <em>agents you can trust.</em></h1>
-        <p class="lede">GTM OS is a self-hosted operating system for go-to-market. It keeps one typed record of who you sell to, runs the engines that find, score, route and reach them, and holds every customer-facing action until a person approves it.</p>
+        <p class="lede">GTM OS is a self-hosted operating system for go-to-market. It keeps one typed record of who you sell to, runs the engines that find, score, route and reach them, and by default holds every customer-facing action until a person approves it.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="start/index.html">Start here</a>
           <a class="btn btn-ghost" href="help/index.html">Find a fix</a>
@@ -423,7 +423,7 @@ ${header({ root: "", active: "" })}
         <h2 style="margin-bottom:20px">How it keeps you safe</h2>
         <ul class="safety">
           <li><b>Agents propose</b><span>An agent drafts the email, the change or the spend, with its reasons.</span></li>
-          <li><b>A person approves</b><span>Customer-facing actions wait for a person. On a team, a second person approves.</span></li>
+          <li><b>A person approves</b><span>By default, customer-facing actions wait for a person. On a team, a second person approves.</span></li>
           <li><b>Dry Mode first</b><span>A new organization starts in Dry Mode. Engines draft until a person sets them live.</span></li>
         </ul>
         <p class="hint" style="color:var(--muted);margin-top:14px">Paid runs show their cost and stop at a cap. <a href="governance/index.html">How approvals and Dry Mode work</a>.</p>
@@ -457,7 +457,7 @@ ${header({ root: "", active: "" })}
       </div>
       <div class="grid g4">
         <article class="card gain"><span class="n">01</span><h3>One source of truth for who you sell to</h3><p>Accounts, contacts, deals and signals live in one typed model. Your ICP, scoring and voice are defined once, and every engine obeys.</p></article>
-        <article class="card gain"><span class="n">02</span><h3>Agents that never act alone</h3><p>Agents propose and people decide. Every customer-facing action waits for a person's approval, and agents never approve their own work.</p></article>
+        <article class="card gain"><span class="n">02</span><h3>Agents that never act alone</h3><p>Agents propose and people decide. By default, every customer-facing action waits for a person's approval, and an agent never approves its own work.</p></article>
         <article class="card gain"><span class="n">03</span><h3>Safe by default with Dry Mode</h3><p>Start in Dry Mode, see exactly what would have happened, then go live one engine at a time with caps.</p></article>
         <article class="card gain"><span class="n">04</span><h3>Updates that never touch your data</h3><p>Every upgrade takes a verified backup first and only adds. If a step fails, the images roll back to where you were.</p></article>
       </div>
@@ -627,7 +627,7 @@ ${urls.map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${u.lastmod}</lastmod
   const lines = [
     "# GTM OS",
     "",
-    "> GTM OS is a self-hosted operating system for go-to-market. It keeps one typed record of who you sell to, runs engines that find, score, route and reach them, and holds every customer-facing action until a person approves it. You install it with the `gtm` CLI (`npm i -g @gtmos/cli`) and run it on Docker; agents work with it over MCP.",
+    "> GTM OS is a self-hosted operating system for go-to-market. It keeps one typed record of who you sell to, runs engines that find, score, route and reach them, and by default holds every customer-facing action until a person approves it. You install it with the `gtm` CLI (`npm i -g @gtmos/cli`) and run it on Docker; agents work with it over MCP.",
     "",
     `These docs are written for GTM OS ${SITE.version}. The latest release is ${latestPublished}. Pages mark behaviour that changed with "From <version>". Every page is also published as Markdown: replace .html with .md in its URL.`,
     "",

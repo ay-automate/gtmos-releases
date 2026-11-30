@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Images and architectures | GTM OS docs</title>
+<meta name="description" content="The GTM OS images for linux/amd64 and linux/arm64: what is published, how to check a tag's platforms, and upgrading on an arm64 host.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://ay-automate.github.io/gtmos-releases/operate/images-and-architectures.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GTM OS">
+<meta property="og:title" content="Images and architectures">
+<meta property="og:description" content="The GTM OS images for linux/amd64 and linux/arm64: what is published, how to check a tag's platforms, and upgrading on an arm64 host.">
+<meta property="og:url" content="https://ay-automate.github.io/gtmos-releases/operate/images-and-architectures.html">
+<meta property="og:image" content="https://ay-automate.github.io/gtmos-releases/assets/brand/og-image.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="The GTM OS logo: gtm, go to market os">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Images and architectures">
+<meta name="twitter:description" content="The GTM OS images for linux/amd64 and linux/arm64: what is published, how to check a tag's platforms, and upgrading on an arm64 host.">
+<meta name="twitter:image" content="https://ay-automate.github.io/gtmos-releases/assets/brand/og-image.png">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js"></script>
+<script src="../assets/release-status.js"></script>
+<script src="../assets/release-banner.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"headline":"Images and architectures","description":"The GTM OS images for linux/amd64 and linux/arm64: what is published, how to check a tag's platforms, and upgrading on an arm64 host.","url":"https://ay-automate.github.io/gtmos-releases/operate/images-and-architectures.html","inLanguage":"en","dateModified":"2026-11-30","isPartOf":{"@type":"WebSite","name":"GTM OS documentation","url":"https://ay-automate.github.io/gtmos-releases/"},"about":{"@type":"SoftwareApplication","name":"GTM OS","softwareVersion":"0.3.2"},"@type":"TechArticle"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GTM OS","item":"https://ay-automate.github.io/gtmos-releases/"},{"@type":"ListItem","position":2,"name":"Operate","item":"https://ay-automate.github.io/gtmos-releases/operate/"},{"@type":"ListItem","position":3,"name":"Images and architectures","item":"https://ay-automate.github.io/gtmos-releases/operate/images-and-architectures.html"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap hdr">
+    <a class="brand" href="../index.html" aria-label="GTM OS home">
+      <img class="logo logo-on-light" src="../assets/brand/lockup-on-light-176.png" srcset="../assets/brand/lockup-on-light-176.png 1x, ../assets/brand/lockup-on-light-320.png 2x" width="78" height="36" alt="GTM OS">
+      <img class="logo logo-on-dark" src="../assets/brand/lockup-on-dark-176.png" srcset="../assets/brand/lockup-on-dark-176.png 1x, ../assets/brand/lockup-on-dark-320.png 2x" width="75" height="36" alt="GTM OS">
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a href="../start/index.html">Start</a>
+      <a href="../setup/index.html">Setup</a>
+      <a href="../operate/index.html" aria-current="page">Operate</a>
+      <a href="../governance/index.html">Governance</a>
+      <a href="../engines/index.html">Engines</a>
+      <a href="../reference/index.html">Reference</a>
+      <a href="../help/index.html">Help</a>
+      <a href="../releases/index.html">Releases</a>
+      <a href="../videos/index.html">Videos</a>
+    </nav>
+    <div class="hdr-tools">
+      <button class="search-btn" type="button" aria-label="Search the docs" aria-haspopup="dialog" aria-controls="search-dialog"><span>Search</span> <kbd>/</kbd></button>
+      <button class="theme-btn" type="button" aria-label="Switch theme" aria-pressed="false"></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="doc">
+  <div class="wrap doc-grid">
+    <aside class="doc-side">
+      <details class="side-details" open>
+        <summary>Operate: Images and architectures</summary>
+        <nav aria-label="Operate pages">
+          <p class="side-h">Operate</p>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="upgrade-and-rollback.html">Upgrade and roll back</a></li>
+            <li><a href="backup-and-restore.html">Back up and restore</a></li>
+            <li><a href="subscription-runner.html">Subscription runner</a></li>
+            <li><a href="images-and-architectures.html" aria-current="page">Images and architectures</a></li>
+          </ul>
+          <ul class="side-other">
+            <li><a href="../start/index.html">Start</a></li>
+            <li><a href="../setup/index.html">Setup</a></li>
+            <li><a href="../governance/index.html">Governance</a></li>
+            <li><a href="../engines/index.html">Engines</a></li>
+            <li><a href="../reference/index.html">Reference</a></li>
+            <li><a href="../help/index.html">Help</a></li>
+            <li><a href="../releases/index.html">Releases</a></li>
+            <li><a href="../videos/index.html">Videos</a></li>
+          </ul>
+        </nav>
+      </details>
+    </aside>
+    <article class="doc-body prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">GTM OS</a></li><li><a href="index.html">Operate</a></li><li aria-current="page">Images and architectures</li></ol></nav>
+      <h1>Images and architectures</h1>
+      <p class="doc-meta"><span class="chip-since">From 0.3.2</span><span>Written for GTM OS 0.3.2</span><span>Updated 30 November 2026</span></p>
+<p>From 0.3.2, the four GTM OS images (<code>gtmos-api</code>, <code>gtmos-worker</code>, <code>gtmos-mcp</code> and <code>gtmos-console</code>) are built for linux/amd64 and linux/arm64 and published as one multi-architecture tag each. A host with an Intel or AMD processor, or an Apple Silicon or Linux arm64 host, pulls the matching build from the same tag. 0.3.1 and older images are amd64 only.</p>
+<p>One thing is not confirmed yet: arm64 has not been run on real arm64 hardware. It was proven under emulation on the mcp image only. Treat arm64 as built and checked, not yet confirmed in daily use. 0.3.2 is not released yet, so the tags below do not exist until the release date is announced.</p>
+<h2 id="what-is-published">What is published<a class="anchor" href="#what-is-published" aria-label="Link to this section"></a></h2>
+<p>Images are at <code>ghcr.io/ay-automate/gtmos-api</code>, <code>gtmos-worker</code>, <code>gtmos-mcp</code> and <code>gtmos-console</code>, one tag per release (<code>0.3.2</code>, and <code>stable</code> once the stable channel moves). Each tag is a manifest list that carries both platforms. The database image is <code>pgvector/pgvector:pg16</code>.</p>
+<p>How each image becomes two:</p>
+<ul><li><strong>api, worker and mcp.</strong> The whole build runs once per platform, so the native parts (the Prisma query engine and schema engine) are installed for that platform. Each image carries one engine for its own architecture.</li><li><strong>console.</strong> The Next.js bundle is plain JavaScript and is built once. The same bundle goes into both images. During each platform's build, every native <code>.node</code> file that is not built for that platform is removed. The arm64 console shares the amd64 build's JavaScript bundle.</li></ul>
+<p>Before a release is cut, a check (<code>release:verify --multiarch</code>) must pass for every image on both platforms. It fails if an image is not a manifest list with both platforms, if a native addon in the image is for the wrong architecture, or if the image holds source code, source maps, local paths or keys.</p>
+<h2 id="check-which-platforms-a-tag-has">Check which platforms a tag has<a class="anchor" href="#check-which-platforms-a-tag-has" aria-label="Link to this section"></a></h2>
+<ol><li><p><strong>Inspect the tag.</strong> Run this once the release is published.</p>
+<pre class="codebox" data-lang="bash"><code class="language-bash">docker buildx imagetools inspect ghcr.io/ay-automate/gtmos-api:0.3.2</code><button class="copy" type="button" data-copy="docker buildx imagetools inspect ghcr.io/ay-automate/gtmos-api:0.3.2" aria-label="Copy code">Copy</button></pre>
+<p>Done when: the output lists both <code>linux/amd64</code> and <code>linux/arm64</code>. Repeat for <code>worker</code>, <code>mcp</code> and <code>console</code>.</p></li><li><p><strong>Check what architecture a container runs.</strong></p>
+<pre class="codebox" data-lang="bash"><code class="language-bash">docker run --rm ghcr.io/ay-automate/gtmos-api:0.3.2 node -e &quot;console.log(process.arch)&quot;</code><button class="copy" type="button" data-copy="docker run --rm ghcr.io/ay-automate/gtmos-api:0.3.2 node -e &quot;console.log(process.arch)&quot;" aria-label="Copy code">Copy</button></pre>
+<p>Done when: it prints <code>x64</code> on an Intel or AMD host and <code>arm64</code> on an arm64 host. If it prints <code>x64</code> on an arm64 host, Docker is running the amd64 image under emulation. Add <code>--platform linux/arm64</code> to force the native one.</p></li></ol>
+<h2 id="upgrading-on-an-arm64-host">Upgrading on an arm64 host<a class="anchor" href="#upgrading-on-an-arm64-host" aria-label="Link to this section"></a></h2>
+<ul><li>An upgrade from 0.3.1 pulls the new arm64 images for 0.3.2. Your 0.3.1 images were amd64 only, so on an arm64 host they ran under emulation.</li><li>A proof of an arm64 upgrade needs 0.3.2 as the starting release, because both the old and the new release must ship arm64. The first arm64 upgrade hop that can be proven is 0.3.2 to the next release.</li><li>Use the normal steps in <a href="upgrade-and-rollback.html">Upgrade and rollback</a>. Nothing about the commands changes.</li></ul>
+<h2 id="known-limits">Known limits<a class="anchor" href="#known-limits" aria-label="Link to this section"></a></h2>
+<ul><li>arm64 on real hardware is not confirmed. Please report a problem with the output of the <code>process.arch</code> command above.</li><li>The emulation proof was done on the mcp image. No arm64 image has been run on real hardware.</li><li>If a future console feature needs a native Linux library, it will be installed per platform. None is needed today.</li></ul>
+<h2 id="if-something-goes-wrong">If something goes wrong<a class="anchor" href="#if-something-goes-wrong" aria-label="Link to this section"></a></h2>
+<ul><li><strong>&quot;no matching manifest for linux/arm64&quot;.</strong> The tag you pulled is from 0.3.1 or older, which is amd64 only. Use a 0.3.2 tag.</li><li><strong>A container exits at once with &quot;exec format error&quot;.</strong> Docker started an image built for the other architecture. Pull again with <code>--platform</code> set to your host's platform.</li><li><strong>The console fails on arm64.</strong> Collect <code>docker compose logs console</code> and report it. This is the first run on real hardware that nobody has confirmed.</li><li><strong><code>imagetools inspect</code> shows only one platform.</strong> The tag is not the published release tag. Do not run it. Wait for the announcement.</li></ul>
+      <footer class="doc-foot">
+        <nav class="pager" aria-label="Previous and next page"><a href="subscription-runner.html"><small>Previous</small>Subscription runner</a><span class="off"></span></nav>
+        <p class="edit"><a href="https://github.com/ay-automate/gtmos-releases/blob/main/docs-src/operate/images-and-architectures.md">Edit this page on GitHub</a>. <a href="images-and-architectures.md">Read this page as Markdown</a>.</p>
+      </footer>
+    </article>
+    <aside class="doc-toc" aria-label="On this page">
+      <p class="toc-h">On this page</p>
+      <ul>
+        <li class="l2"><a href="#what-is-published">What is published</a></li>
+        <li class="l2"><a href="#check-which-platforms-a-tag-has">Check which platforms a tag has</a></li>
+        <li class="l2"><a href="#upgrading-on-an-arm64-host">Upgrading on an arm64 host</a></li>
+        <li class="l2"><a href="#known-limits">Known limits</a></li>
+        <li class="l2"><a href="#if-something-goes-wrong">If something goes wrong</a></li>
+      </ul>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-brand">
+      <p><b>GTM OS.</b> This site holds releases and documentation only.</p>
+      
+      <p>Written for GTM OS 0.3.2. <a href="https://github.com/ay-automate/gtmos-releases">Source of this site on GitHub</a>. <a href="https://github.com/ay-automate/gtmos-releases/issues">Ask for help or report a problem</a>.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="foot-links"><li><a href="../start/index.html">Start</a></li><li><a href="../setup/index.html">Setup</a></li><li><a href="../operate/index.html">Operate</a></li><li><a href="../governance/index.html">Governance</a></li><li><a href="../engines/index.html">Engines</a></li><li><a href="../reference/index.html">Reference</a></li><li><a href="../help/index.html">Help</a></li><li><a href="../releases/index.html">Releases</a></li><li><a href="../videos/index.html">Videos</a></li></ul>
+      <ul class="foot-links foot-small"><li><a href="../llms.txt">llms.txt</a></li><li><a href="../sitemap.xml">Sitemap</a></li><li><a href="../releases.json">Release list</a></li></ul>
+    </nav>
+  </div>
+</footer>
+<dialog class="search-dialog" id="search-dialog" aria-label="Search the docs">
+  <form method="dialog" class="search-form" role="search">
+    <label class="sr" for="search-input">Search the docs</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the docs, or paste the message on your screen" aria-describedby="search-help" aria-controls="search-results">
+    <button class="search-close" type="submit" aria-label="Close search">Esc</button>
+  </form>
+  <p id="search-help" class="search-help">Type at least two letters. Results come from every page, the release notes and the video titles.</p>
+  <ul id="search-results" class="search-results" aria-live="polite"></ul>
+</dialog>
+</body>
+</html>

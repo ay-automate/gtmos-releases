@@ -78,7 +78,7 @@ export function header({ root = "", active = "", bodyAttrs = "" }) {
       ${links}
     </nav>
     <div class="hdr-tools">
-      <button class="search-btn" type="button" aria-haspopup="dialog" aria-controls="search-dialog"><span>Search</span> <kbd>/</kbd></button>
+      <button class="search-btn" type="button" aria-label="Search the docs" aria-haspopup="dialog" aria-controls="search-dialog"><span>Search</span> <kbd>/</kbd></button>
       <button class="theme-btn" type="button" aria-label="Switch theme" aria-pressed="false"></button>
     </div>
   </div>

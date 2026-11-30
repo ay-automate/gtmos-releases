@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Releases | GTM OS docs</title>
+<meta name="description" content="Every GTM OS release with its notes and status: what is new, how to upgrade, and the honest limits of each version.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://ay-automate.github.io/gtmos-releases/releases/">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GTM OS">
+<meta property="og:title" content="Releases">
+<meta property="og:description" content="Every GTM OS release with its notes and status: what is new, how to upgrade, and the honest limits of each version.">
+<meta property="og:url" content="https://ay-automate.github.io/gtmos-releases/releases/">
+<meta property="og:image" content="https://ay-automate.github.io/gtmos-releases/assets/brand/og-image.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="The GTM OS logo: gtm, go to market os">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Releases">
+<meta name="twitter:description" content="Every GTM OS release with its notes and status: what is new, how to upgrade, and the honest limits of each version.">
+<meta name="twitter:image" content="https://ay-automate.github.io/gtmos-releases/assets/brand/og-image.png">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js"></script>
+<script src="../assets/release-status.js"></script>
+<script src="../assets/release-banner.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"GTM OS releases","description":"Every GTM OS release with its notes and status: what is new, how to upgrade, and the honest limits of each version.","url":"https://ay-automate.github.io/gtmos-releases/releases/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GTM OS","item":"https://ay-automate.github.io/gtmos-releases/"},{"@type":"ListItem","position":2,"name":"Releases","item":"https://ay-automate.github.io/gtmos-releases/releases/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap hdr">
+    <a class="brand" href="../index.html" aria-label="GTM OS home">
+      <img class="logo logo-on-light" src="../assets/brand/lockup-on-light-176.png" srcset="../assets/brand/lockup-on-light-176.png 1x, ../assets/brand/lockup-on-light-320.png 2x" width="78" height="36" alt="GTM OS">
+      <img class="logo logo-on-dark" src="../assets/brand/lockup-on-dark-176.png" srcset="../assets/brand/lockup-on-dark-176.png 1x, ../assets/brand/lockup-on-dark-320.png 2x" width="75" height="36" alt="GTM OS">
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a href="../start/index.html">Start</a>
+      <a href="../setup/index.html">Setup</a>
+      <a href="../operate/index.html">Operate</a>
+      <a href="../governance/index.html">Governance</a>
+      <a href="../engines/index.html">Engines</a>
+      <a href="../reference/index.html">Reference</a>
+      <a href="../help/index.html">Help</a>
+      <a href="../releases/index.html" aria-current="page">Releases</a>
+      <a href="../videos/index.html">Videos</a>
+    </nav>
+    <div class="hdr-tools">
+      <button class="search-btn" type="button" aria-label="Search the docs" aria-haspopup="dialog" aria-controls="search-dialog"><span>Search</span> <kbd>/</kbd></button>
+      <button class="theme-btn" type="button" aria-label="Switch theme" aria-pressed="false"></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap page-h">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">GTM OS</a></li><li aria-current="page">Releases</li></ol></nav>
+    <p class="eyebrow">Releases</p>
+    <h1>Releases</h1>
+    <p>The latest release is GTM OS 0.3.1. Upgrade with <code>gtm upgrade --check</code>, then <code>gtm upgrade --channel stable --yes</code>. The CLI reads the signed <a href="../releases.json">release list</a> and checks every image against it before it changes anything.</p>
+  </div>
+  <div class="wrap" style="padding-bottom:64px">
+    <div class="grid g2">
+        <a class="card linkcard" href="../release-0.3.2.html"><h3>GTM OS 0.3.2</h3><p>0.3.2 started as a patch built from live use of 0.3.1 on a real instance. It fixes the gaps that blocked live runs: keys saved in the console, Dry Mode messages that named the wrong switch, enrichment that lost results, signals that stayed invisible, and agents that could not read what they were granted. The follow-up work that was planned for a later release is folded into this one. There is no s</p><p class="q-row"><span class="pill pill-gate">Not released yet</span></p></a>
+        <a class="card linkcard" href="../release-0.3.1.html"><h3>GTM OS 0.3.1</h3><p>GTM OS 0.3.1: simpler solo setup, safer agents over MCP, and fixes from a live setup</p><p class="q-row"><span class="pill pill-ok">Released</span><span class="pill">22 November 2026</span></p></a>
+        <a class="card linkcard" href="../release-0.3.0.html"><h3>GTM OS 0.3.0</h3><p>GTM OS 0.3.0: connect any app from inside GTM OS, many accounts per app, packs and recipes (beta), honest sync status</p><p class="q-row"><span class="pill pill-ok">Released</span><span class="pill">16 November 2026</span></p></a>
+        <a class="card linkcard" href="../release-0.2.6.html"><h3>GTM OS 0.2.6</h3><p>GTM OS 0.2.6 adds AI-native recommendations and classification (connect a model key in setup), the insight-agents pack, revenue-intelligence engine additions, secret redaction in audit, approval and webhook records, an org MCP server policy, and approval payload redaction for non-approvers. Upgrade with gtm upgrade --to 0.2.6: migrations are additive and rollback is an image swap.</p><p class="q-row"><span class="pill pill-ok">Released</span><span class="pill">3 November 2026</span></p></a>
+        <a class="card linkcard" href="../release-0.2.5.html"><h3>GTM OS 0.2.5</h3><p>GTM OS 0.2.5 adds a guided setup wizard, proof-checked outbound claims and learning from outcomes, and self-hosted ports now bind to 127.0.0.1 by default, so anyone reaching a server by IP address or hostname needs a reverse proxy or GTMOS_BIND_ADDRESS=0.0.0.0.</p><p class="q-row"><span class="pill pill-ok">Released</span><span class="pill">27 October 2026</span></p></a>
+        <a class="card linkcard" href="https://github.com/ay-automate/gtmos-releases/releases/tag/v0.2.2"><h3>GTM OS v0.2.2</h3><p>GTM OS 0.2.2 (previous public release).</p><p class="q-row"><span class="pill pill-ok">Released</span><span class="pill">12 October 2026</span></p></a>
+    </div>
+    <p style="margin-top:28px;color:var(--muted)">Older releases and the release files are on <a href="https://github.com/ay-automate/gtmos-releases/releases">GitHub</a>. How to move between versions: <a href="../operate/index.html">Operate</a>.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-brand">
+      <p><b>GTM OS.</b> This site holds releases and documentation only.</p>
+      
+      <p>Written for GTM OS 0.3.2. <a href="https://github.com/ay-automate/gtmos-releases">Source of this site on GitHub</a>. <a href="https://github.com/ay-automate/gtmos-releases/issues">Ask for help or report a problem</a>.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="foot-links"><li><a href="../start/index.html">Start</a></li><li><a href="../setup/index.html">Setup</a></li><li><a href="../operate/index.html">Operate</a></li><li><a href="../governance/index.html">Governance</a></li><li><a href="../engines/index.html">Engines</a></li><li><a href="../reference/index.html">Reference</a></li><li><a href="../help/index.html">Help</a></li><li><a href="../releases/index.html">Releases</a></li><li><a href="../videos/index.html">Videos</a></li></ul>
+      <ul class="foot-links foot-small"><li><a href="../llms.txt">llms.txt</a></li><li><a href="../sitemap.xml">Sitemap</a></li><li><a href="../releases.json">Release list</a></li></ul>
+    </nav>
+  </div>
+</footer>
+<dialog class="search-dialog" id="search-dialog" aria-label="Search the docs">
+  <form method="dialog" class="search-form" role="search">
+    <label class="sr" for="search-input">Search the docs</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the docs, or paste the message on your screen" aria-describedby="search-help" aria-controls="search-results">
+    <button class="search-close" type="submit" aria-label="Close search">Esc</button>
+  </form>
+  <p id="search-help" class="search-help">Type at least two letters. Results come from every page, the release notes and the video titles.</p>
+  <ul id="search-results" class="search-results" aria-live="polite"></ul>
+</dialog>
+</body>
+</html>

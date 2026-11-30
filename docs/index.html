@@ -1,31 +1,59 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-root="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GTM OS: the operating system for go-to-market</title>
-<meta name="description" content="GTM OS is a self-hosted operating system for go-to-market. One record of who you sell to, engines that do the work, and agents that never act alone on anything that leaves the building.">
+<meta name="description" content="GTM OS is a self-hosted operating system for go-to-market: one record of who you sell to, engines that do the work, and agents that act within what a person approved.">
 <meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://ay-automate.github.io/gtmos-releases/">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GTM OS">
+<meta property="og:title" content="GTM OS: the operating system for go-to-market">
+<meta property="og:description" content="GTM OS is a self-hosted operating system for go-to-market: one record of who you sell to, engines that do the work, and agents that act within what a person approved.">
+<meta property="og:url" content="https://ay-automate.github.io/gtmos-releases/">
+<meta property="og:image" content="https://ay-automate.github.io/gtmos-releases/assets/brand/og-image.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="The GTM OS logo: gtm, go to market os">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GTM OS: the operating system for go-to-market">
+<meta name="twitter:description" content="GTM OS is a self-hosted operating system for go-to-market: one record of who you sell to, engines that do the work, and agents that act within what a person approved.">
+<meta name="twitter:image" content="https://ay-automate.github.io/gtmos-releases/assets/brand/og-image.png">
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js"></script>
 <script src="assets/release-status.js"></script>
 <script src="assets/release-banner.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"GTM OS","applicationCategory":"BusinessApplication","operatingSystem":"macOS, Windows, Linux (Docker)","softwareVersion":"0.3.1","description":"GTM OS is a self-hosted operating system for go-to-market: one record of who you sell to, engines that do the work, and agents that act within what a person approved.","url":"https://ay-automate.github.io/gtmos-releases/","downloadUrl":"https://www.npmjs.com/package/@gtmos/cli","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"WebSite","name":"GTM OS documentation","url":"https://ay-automate.github.io/gtmos-releases/","inLanguage":"en"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">G</span>GTM OS</a>
-    <nav class="site-nav" aria-label="Primary">
-      <a href="index.html" aria-current="page">Overview</a>
+  <div class="wrap hdr">
+    <a class="brand" href="index.html" aria-label="GTM OS home">
+      <img class="logo logo-on-light" src="assets/brand/lockup-on-light-176.png" srcset="assets/brand/lockup-on-light-176.png 1x, assets/brand/lockup-on-light-320.png 2x" width="78" height="36" alt="GTM OS">
+      <img class="logo logo-on-dark" src="assets/brand/lockup-on-dark-176.png" srcset="assets/brand/lockup-on-dark-176.png 1x, assets/brand/lockup-on-dark-320.png 2x" width="75" height="36" alt="GTM OS">
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a href="start/index.html">Start</a>
+      <a href="setup/index.html">Setup</a>
+      <a href="operate/index.html">Operate</a>
+      <a href="governance/index.html">Governance</a>
+      <a href="engines/index.html">Engines</a>
+      <a href="reference/index.html">Reference</a>
+      <a href="help/index.html">Help</a>
+      <a href="releases/index.html">Releases</a>
       <a href="videos/index.html">Videos</a>
-      <a href="user-guide.html">User guide</a>
-      <a href="gtm-engineer-guide.html">Engineer guide</a>
-      <a href="product-documentation.html">Product docs</a>
-      <a href="https://github.com/ay-automate/gtmos-releases/releases">Releases</a>
     </nav>
-    <button class="theme-btn" type="button" aria-label="Switch theme" aria-pressed="false"></button>
+    <div class="hdr-tools">
+      <button class="search-btn" type="button" aria-label="Search the docs" aria-haspopup="dialog" aria-controls="search-dialog"><span>Search</span> <kbd>/</kbd></button>
+      <button class="theme-btn" type="button" aria-label="Switch theme" aria-pressed="false"></button>
+    </div>
   </div>
 </header>
 
@@ -35,31 +63,111 @@
       <div>
         <p class="eyebrow">Self-hosted. Agent-first. Approved by people.</p>
         <h1 id="hero-h">Your go-to-market, run by <em>agents you can trust.</em></h1>
-        <p class="lede">GTM OS is a self-hosted operating system for go-to-market that keeps one typed record of who you sell to, runs the engines that find, score, route and reach them, and lets your agents act only after a second person approves.</p>
+        <p class="lede">GTM OS is a self-hosted operating system for go-to-market. It keeps one typed record of who you sell to, runs the engines that find, score, route and reach them, and by default holds every customer-facing action until a person approves it.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="videos/index.html">Start the video series</a>
-          <a class="btn btn-ghost" href="user-guide.html">Read the quickstart</a>
+          <a class="btn btn-primary" href="start/index.html">Start here</a>
+          <a class="btn btn-ghost" href="help/index.html">Find a fix</a>
+          <a class="btn btn-ghost" href="videos/index.html">Watch the videos</a>
         </div>
         <pre class="codebox" aria-label="Install commands"><span class="p">$ </span>npm i -g @gtmos/cli
-<span class="p">$ </span>gtm init<button class="copy" type="button" data-copy="npm i -g @gtmos/cli&#10;gtm init" aria-label="Copy install commands">Copy</button></pre>
+<span class="p">$ </span>mkdir my-gtm &amp;&amp; cd my-gtm
+<span class="p">$ </span>gtm init<button class="copy" type="button" data-copy="npm i -g @gtmos/cli&#10;mkdir my-gtm &amp;&amp; cd my-gtm&#10;gtm init" aria-label="Copy install commands">Copy</button></pre>
+        <p class="note-first" style="color:var(--muted)!important">Docs written for GTM OS 0.3.2, which is not released yet. The latest release is 0.3.1; pages say what changes from 0.3.2. <a href="help/known-limits.html">Known limits</a>.</p>
       </div>
-      <div class="queue" role="img" aria-label="Illustration, simplified example: an agent proposes an email and waits for a second person to approve it">
+      <div class="queue" role="img" aria-label="Illustration, simplified example: an agent proposes an email and waits for a person to approve it">
         <div class="queue-h">Needs a human <small>Example, simplified</small></div>
         <div class="q-item">
           <b>Send first email to the buying committee</b>
-          <span>Proposed by an agent for Acme. Claims checked against your proof library.</span>
+          <span>Proposed by an agent for an example account. Claims checked against your proof library.</span>
           <div class="q-row"><span class="pill pill-gate">Waiting for approval</span><span class="pill">Dry Mode on</span></div>
         </div>
         <div class="q-item">
           <b>Move budget to the better channel</b>
           <span>The allocator proposes. It cannot execute.</span>
-          <div class="q-row"><span class="pill pill-ok">Approved by a second person</span></div>
+          <div class="q-row"><span class="pill pill-ok">Approved by a person</span></div>
         </div>
         <div class="q-item">
           <b>Merge two duplicate accounts</b>
           <span>Undo stays available after the merge.</span>
           <div class="q-row"><span class="pill pill-ember">Reviewed</span></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" aria-labelledby="steps-h">
+    <div class="wrap">
+      <div class="block-h">
+        <h2 id="steps-h">Three steps to a first result</h2>
+        <p>Setup runs inside Claude Code, which asks only for what a person has to provide.</p>
+      </div>
+      <ol class="steps3">
+        <li><h3>Install</h3><p>Install the CLI and create a folder for your instance.</p><pre class="codebox"><span class="p">$ </span>npm i -g @gtmos/cli
+<span class="p">$ </span>gtm init<button class="copy" type="button" data-copy="npm i -g @gtmos/cli&#10;gtm init" aria-label="Copy install commands">Copy</button></pre></li>
+        <li><h3>Set up with your agent</h3><p>Open Claude Code in that folder and run the setup command. It brings the stack up and walks you through each step.</p><pre class="codebox"><span class="p">&gt; </span>/setup-gtmos<button class="copy" type="button" data-copy="/setup-gtmos" aria-label="Copy the setup command">Copy</button></pre></li>
+        <li><h3>Get a first result</h3><p>Follow the quick start. It ends with something real in your instance, and every page says how to check it worked.</p><p style="margin-top:12px"><a class="btn btn-ghost btn-sm" href="start/index.html">Open the quick start</a></p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="need-h">
+    <div class="wrap grid g2" style="align-items:start;gap:40px">
+      <div>
+        <h2 id="need-h" style="margin-bottom:20px">What you need</h2>
+        <ul class="needs">
+          <li><b>Docker</b> on the machine that runs GTM OS. A pilot host needs about 2 CPUs and 4 GB of memory.</li>
+          <li><b>Node 22 or later</b> for the <code>gtm</code> CLI.</li>
+          <li><b>Claude Code</b>, which runs the setup with you.</li>
+          <li><b>An AI model</b>: a provider key, or a Claude or Codex subscription from 0.3.2.</li>
+          <li><b>A data provider key</b> for signals and enrichment.</li>
+          <li><b>Your CRM</b>, if you have one. It is optional.</li>
+        </ul>
+      </div>
+      <div>
+        <h2 style="margin-bottom:20px">How it keeps you safe</h2>
+        <ul class="safety">
+          <li><b>Agents propose</b><span>An agent drafts the email, the change or the spend, with its reasons.</span></li>
+          <li><b>A person approves</b><span>By default, customer-facing actions wait for a person. On a team, a second person approves.</span></li>
+          <li><b>Dry Mode first</b><span>A new organization starts in Dry Mode. Engines draft until a person sets them live.</span></li>
+        </ul>
+        <p class="hint" style="color:var(--muted);margin-top:14px">Paid runs show their cost and stop at a cap. <a href="governance/index.html">How approvals and Dry Mode work</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" aria-labelledby="map-h">
+    <div class="wrap">
+      <div class="block-h"><h2 id="map-h">Find what you need</h2></div>
+      <div class="grid g3">
+        <a class="card linkcard" href="start/index.html"><h3>Start</h3><p>Install GTM OS and get a first real result in about 30 minutes.</p></a>
+        <a class="card linkcard" href="setup/index.html"><h3>Setup</h3><p>Set up an organization in order, each step with a check that says it is done.</p></a>
+        <a class="card linkcard" href="operate/index.html"><h3>Operate</h3><p>Run it day to day: upgrade, roll back, back up, restore and keep it healthy.</p></a>
+        <a class="card linkcard" href="governance/index.html"><h3>Governance</h3><p>Who approves what, how changes are signed and promoted, and the Dry Mode switches.</p></a>
+        <a class="card linkcard" href="engines/index.html"><h3>Engines</h3><p>One page per engine: what it does, what it needs and where it lives in the console.</p></a>
+        <a class="card linkcard" href="reference/index.html"><h3>Reference</h3><p>The CLI, operations, definition kinds and the long single-page guides.</p></a>
+        <a class="card linkcard" href="help/index.html"><h3>Help</h3><p>Find the message on your screen and the fix for it.</p></a>
+        <a class="card linkcard" href="releases/index.html"><h3>Releases</h3><p>Every release with its notes, what changed and how to upgrade.</p></a>
+        <a class="card linkcard" href="videos/index.html"><h3>Videos</h3><p>A video series that follows the real order of building a GTM system.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="rel-h">
+    <div class="wrap">
+      <div class="block-h"><h2 id="rel-h">Latest release</h2></div>
+      <div class="card release">
+        <div>
+          <p class="step-label">Latest release</p>
+          <p class="big-ver">GTM OS 0.3.1</p>
+          <p style="color:var(--muted);margin-top:12px">GTM OS 0.3.1: simpler solo setup, safer agents over MCP, and fixes from a live setup</p>
+          <p style="margin-top:20px"><a class="btn btn-ghost btn-sm" href="release-0.3.1.html">Release notes</a> <a class="btn btn-ghost btn-sm" href="release-0.3.0.html">0.3.0</a> <a class="btn btn-ghost btn-sm" href="release-0.2.6.html">0.2.6</a> <a class="btn btn-ghost btn-sm" href="release-0.2.5.html">0.2.5</a> <a class="btn btn-ghost btn-sm" href="releases/index.html">All releases</a></p>
+        </div>
+        <dl>
+          <dt>CLI</dt><dd><a href="https://www.npmjs.com/package/@gtmos/cli"><code>@gtmos/cli</code></a> 0.3.1</dd>
+          <dt>Images</dt><dd><code>ghcr.io/ay-automate/gtmos-{api,worker,mcp,console}:0.3.1</code></dd>
+          <dt>Install</dt><dd><code>npm i -g @gtmos/cli</code>, then <code>gtm init</code></dd>
+          <dt>Upgrade</dt><dd><code>gtm upgrade --check</code>, then <code>gtm upgrade --channel stable --yes</code></dd>
+        </dl>
       </div>
     </div>
   </section>
@@ -72,64 +180,9 @@
       </div>
       <div class="grid g4">
         <article class="card gain"><span class="n">01</span><h3>One source of truth for who you sell to</h3><p>Accounts, contacts, deals and signals live in one typed model. Your ICP, scoring and voice are defined once, and every engine obeys.</p></article>
-        <article class="card gain"><span class="n">02</span><h3>Agents that never act alone</h3><p>Anything that leaves the building waits for a second person. The proposer can never approve their own action.</p></article>
-        <article class="card gain"><span class="n">03</span><h3>Safe by default with Dry Mode</h3><p>Start in Dry Mode, see exactly what would have happened, then go live one engine at a time with caps and quiet hours.</p></article>
-        <article class="card gain"><span class="n">04</span><h3>Updates that never touch your data</h3><p>Every upgrade takes a verified backup first and adds only. If a step fails, you roll back to where you were.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="install" aria-labelledby="install-h">
-    <div class="wrap">
-      <div class="block-h">
-        <h2 id="install-h">Install and upgrade</h2>
-        <p>You need Docker Desktop, Node 22 or later, and Claude Code, which runs the setup with you.</p>
-      </div>
-      <div class="grid g2">
-        <div class="card">
-          <p class="step-label">Install</p>
-          <pre class="codebox"><span class="p">$ </span>npm i -g @gtmos/cli
-<span class="p">$ </span>mkdir my-gtm &amp;&amp; cd my-gtm
-<span class="p">$ </span>gtm init<button class="copy" type="button" data-copy="npm i -g @gtmos/cli&#10;mkdir my-gtm &amp;&amp; cd my-gtm&#10;gtm init" aria-label="Copy install commands">Copy</button></pre>
-          <p class="hint" data-rollout hidden><b>Release 0.3.1 (rolling out).</b> Until the stable channel moves to 0.3.1, this installs the previous release. To get 0.3.1 now: <code>gtm setup --version 0.3.1</code>.</p>
-          <p class="hint">Open Claude Code in that folder and run <code>/setup-gtmos</code>. Claude asks only for what a person has to provide.</p>
-        </div>
-        <div class="card">
-          <p class="step-label">Upgrade</p>
-          <pre class="codebox"><span class="p">$ </span>npm i -g @gtmos/cli@latest
-<span class="p">$ </span>gtm upgrade --check
-<span class="p">$ </span>gtm upgrade --channel stable --yes<button class="copy" type="button" data-copy="npm i -g @gtmos/cli@latest&#10;gtm upgrade --check&#10;gtm upgrade --channel stable --yes" aria-label="Copy upgrade commands">Copy</button></pre>
-          <p class="hint" data-rollout hidden><b>Release 0.3.1 (rolling out).</b> Until the stable channel moves to 0.3.1, this upgrades to the previous release. To get 0.3.1 now (from 0.3.0): <code>gtm upgrade --to 0.3.1 --yes</code>.</p>
-          <p class="hint">Upgrade the CLI first. Upgrades snapshot your data first, and <code>--dry-run</code> rehearses one. A pinned install only moves when you choose <code>--channel</code> or <code>--to</code>.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block alt" aria-labelledby="rel-h">
-    <div class="wrap">
-      <div class="block-h"><h2 id="rel-h">Latest release</h2></div>
-      <div class="card release">
-        <div>
-          <p class="step-label">Release</p>
-          <p class="big-ver">GTM OS 0.3.1</p>
-          <p class="step-label" data-rollout hidden style="margin:8px 0 0">Release 0.3.1 (rolling out)</p>
-          <p style="color:var(--muted);margin-top:10px">The Integration Bridge: link your integrations account once, then connect any of about 1,700 apps from GTM OS, with as many accounts per app as you need, honest sync results and metered, approved writes.</p>
-          <ul>
-            <li>Mapping packs and recipes for SEO, GEO, ads and CRM data (beta, not yet checked against live accounts)</li>
-            <li>Per-key grants for outside agents, and a monthly limit on app calls</li>
-            <li>Motions your organization owns, privacy rules for mail and calendar, your own workspace layout</li>
-            <li>From 0.3.0, additive migrations only: upgrade with <code>gtm upgrade --to 0.3.1</code></li>
-          </ul>
-          <p style="margin-top:20px"><a class="btn btn-ghost btn-sm" href="release-0.3.1.html">Release notes</a> <a class="btn btn-ghost btn-sm" href="release-0.3.0.html">0.3.0</a></p>
-        </div>
-        <dl>
-          <dt>CLI</dt><dd><a href="https://www.npmjs.com/package/@gtmos/cli"><code>@gtmos/cli</code></a> 0.3.1</dd>
-          <dt>Images</dt><dd><code>ghcr.io/ay-automate/gtmos-{api,worker,mcp,console}:0.3.1</code></dd>
-          <dt>Install</dt><dd><code>npm i -g @gtmos/cli</code>, then <code>gtm init</code></dd>
-          <dt>Upgrade</dt><dd><code>gtm upgrade --check</code>, then <code>gtm upgrade --channel stable --yes</code></dd>
-          <dt>Docs</dt><dd><a href="user-guide.html">User guide</a>, <a href="gtm-engineer-guide.html">Engineer guide</a>, <a href="product-documentation.html">Product documentation</a></dd>
-        </dl>
+        <article class="card gain"><span class="n">02</span><h3>Agents that never act alone</h3><p>Agents propose and people decide. By default, every customer-facing action waits for a person's approval, and an agent never approves its own work.</p></article>
+        <article class="card gain"><span class="n">03</span><h3>Safe by default with Dry Mode</h3><p>Start in Dry Mode, see exactly what would have happened, then go live one engine at a time with caps.</p></article>
+        <article class="card gain"><span class="n">04</span><h3>Updates that never touch your data</h3><p>Every upgrade takes a verified backup first and only adds. If a step fails, the images roll back to where you were.</p></article>
       </div>
     </div>
   </section>
@@ -138,7 +191,7 @@
     <div class="wrap">
       <div class="block-h">
         <h2 id="vid-h">Learn it in six parts</h2>
-        <p>A video series that follows the real order of building a GTM system. Each clip shows the console and the exact prompt to ask your agent. The series is being published in parts: <span id="avail-count">clips are added as they are ready</span>. These are first cuts, and more clips and refreshed visuals are coming.</p>
+        <p>A video series that follows the real order of building a GTM system. Each clip shows the console and the exact prompt to ask your agent. <span id="avail-count">Clips are added as they are ready.</span> Some clips were recorded on an earlier version, so a few page names on screen are older than these docs.</p>
       </div>
       <ol class="ladder" aria-label="The levels ladder">
         <li><a style="--i:0" href="videos/index.html#part-1"><span class="pt">Part 1</span><span class="lv">Plan</span><span class="tt">Understand and get running</span></a></li>
@@ -148,40 +201,37 @@
         <li><a style="--i:4" href="videos/index.html#part-5"><span class="pt">Part 5</span><span class="lv">Optimize</span><span class="tt">Trust and going live</span></a></li>
         <li><a style="--i:5" href="videos/index.html#part-6"><span class="pt">Part 6</span><span class="lv">Scale</span><span class="tt">Extending and operating</span></a></li>
       </ol>
-      <p style="margin-top:26px"><a class="btn btn-primary" href="videos/index.html">Open the video series</a></p>
-    </div>
-  </section>
-
-  <section class="block alt" aria-labelledby="docs-h">
-    <div class="wrap">
-      <div class="block-h"><h2 id="docs-h">Documentation</h2></div>
-      <div class="grid g2">
-        <a class="card linkcard" href="user-guide.html"><h3>User guide</h3><p>Quickstart, then how to do every task: connections, agents, approvals, going live, troubleshooting.</p></a>
-        <a class="card linkcard" href="gtm-engineer-guide.html"><h3>Engineer guide</h3><p>For the person who builds and customizes: connect Claude over MCP, definitions as code, every engine, 20+ copy-paste prompt recipes, troubleshooting and reference.</p></a>
-        <a class="card linkcard" href="product-documentation.html"><h3>Product documentation</h3><p>Architecture, core concepts, the engines, end-to-end flows, integrations and security.</p></a>
-        <a class="card linkcard" href="https://github.com/ay-automate/gtmos-releases"><h3>Releases on GitHub</h3><p>Release notes, images and support. Open an issue and the team answers.</p></a>
-      </div>
     </div>
   </section>
 </main>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <p>GTM OS by AY Automate. This site holds releases and documentation only.</p>
-    <ul>
-      <li><a href="videos/index.html">Videos</a></li>
-      <li><a href="user-guide.html">User guide</a></li>
-      <li><a href="gtm-engineer-guide.html">Engineer guide</a></li>
-      <li><a href="product-documentation.html">Product docs</a></li>
-      <li><a href="https://github.com/ay-automate/gtmos-releases/issues">Support</a></li>
-    </ul>
-  </div>
-</footer>
 <script>
 fetch("videos/videos.json").then(function(r){return r.json()}).then(function(d){
   var n=d.clips.filter(function(c){return c.mp4&&c.status!=="coming-soon"}).length, t=d.clips.length;
-  var e=document.getElementById("avail-count"); if(e&&n) e.textContent=n+" of "+t+" clips are available now";
+  var e=document.getElementById("avail-count"); if(e&&n) e.textContent=n+" of "+t+" clips are available now.";
 }).catch(function(){});
 </script>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-brand">
+      <p><b>GTM OS.</b> This site holds releases and documentation only.</p>
+      
+      <p>Written for GTM OS 0.3.2. <a href="https://github.com/ay-automate/gtmos-releases">Source of this site on GitHub</a>. <a href="https://github.com/ay-automate/gtmos-releases/issues">Ask for help or report a problem</a>.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="foot-links"><li><a href="start/index.html">Start</a></li><li><a href="setup/index.html">Setup</a></li><li><a href="operate/index.html">Operate</a></li><li><a href="governance/index.html">Governance</a></li><li><a href="engines/index.html">Engines</a></li><li><a href="reference/index.html">Reference</a></li><li><a href="help/index.html">Help</a></li><li><a href="releases/index.html">Releases</a></li><li><a href="videos/index.html">Videos</a></li></ul>
+      <ul class="foot-links foot-small"><li><a href="llms.txt">llms.txt</a></li><li><a href="sitemap.xml">Sitemap</a></li><li><a href="releases.json">Release list</a></li></ul>
+    </nav>
+  </div>
+</footer>
+<dialog class="search-dialog" id="search-dialog" aria-label="Search the docs">
+  <form method="dialog" class="search-form" role="search">
+    <label class="sr" for="search-input">Search the docs</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the docs, or paste the message on your screen" aria-describedby="search-help" aria-controls="search-results">
+    <button class="search-close" type="submit" aria-label="Close search">Esc</button>
+  </form>
+  <p id="search-help" class="search-help">Type at least two letters. Results come from every page, the release notes and the video titles.</p>
+  <ul id="search-results" class="search-results" aria-live="polite"></ul>
+</dialog>
 </body>
 </html>

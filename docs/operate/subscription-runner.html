@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Run built-in agents on your model subscription | GTM OS docs</title>
+<meta name="description" content="Run the built-in GTM OS agents on a Claude or Codex subscription with gtm runner instead of an API key: setup, caps, cost and honest limits.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://ay-automate.github.io/gtmos-releases/operate/subscription-runner.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GTM OS">
+<meta property="og:title" content="Run built-in agents on your model subscription">
+<meta property="og:description" content="Run the built-in GTM OS agents on a Claude or Codex subscription with gtm runner instead of an API key: setup, caps, cost and honest limits.">
+<meta property="og:url" content="https://ay-automate.github.io/gtmos-releases/operate/subscription-runner.html">
+<meta property="og:image" content="https://ay-automate.github.io/gtmos-releases/assets/brand/og-image.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="The GTM OS logo: gtm, go to market os">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Run built-in agents on your model subscription">
+<meta name="twitter:description" content="Run the built-in GTM OS agents on a Claude or Codex subscription with gtm runner instead of an API key: setup, caps, cost and honest limits.">
+<meta name="twitter:image" content="https://ay-automate.github.io/gtmos-releases/assets/brand/og-image.png">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js"></script>
+<script src="../assets/release-status.js"></script>
+<script src="../assets/release-banner.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"HowTo","name":"Run built-in agents on your model subscription","description":"Run the built-in GTM OS agents on a Claude or Codex subscription with gtm runner instead of an API key: setup, caps, cost and honest limits.","url":"https://ay-automate.github.io/gtmos-releases/operate/subscription-runner.html","step":[{"@type":"HowToStep","position":1,"name":"What stays where","url":"https://ay-automate.github.io/gtmos-releases/operate/subscription-runner.html#what-stays-where"},{"@type":"HowToStep","position":2,"name":"Set it up","url":"https://ay-automate.github.io/gtmos-releases/operate/subscription-runner.html#set-it-up"},{"@type":"HowToStep","position":3,"name":"Caps and cost","url":"https://ay-automate.github.io/gtmos-releases/operate/subscription-runner.html#caps-and-cost"},{"@type":"HowToStep","position":4,"name":"Keep it running","url":"https://ay-automate.github.io/gtmos-releases/operate/subscription-runner.html#keep-it-running"},{"@type":"HowToStep","position":5,"name":"Honest limits","url":"https://ay-automate.github.io/gtmos-releases/operate/subscription-runner.html#honest-limits"},{"@type":"HowToStep","position":6,"name":"If something goes wrong","url":"https://ay-automate.github.io/gtmos-releases/operate/subscription-runner.html#if-something-goes-wrong"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GTM OS","item":"https://ay-automate.github.io/gtmos-releases/"},{"@type":"ListItem","position":2,"name":"Operate","item":"https://ay-automate.github.io/gtmos-releases/operate/"},{"@type":"ListItem","position":3,"name":"Run built-in agents on your model subscription","item":"https://ay-automate.github.io/gtmos-releases/operate/subscription-runner.html"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap hdr">
+    <a class="brand" href="../index.html" aria-label="GTM OS home">
+      <img class="logo logo-on-light" src="../assets/brand/lockup-on-light-176.png" srcset="../assets/brand/lockup-on-light-176.png 1x, ../assets/brand/lockup-on-light-320.png 2x" width="78" height="36" alt="GTM OS">
+      <img class="logo logo-on-dark" src="../assets/brand/lockup-on-dark-176.png" srcset="../assets/brand/lockup-on-dark-176.png 1x, ../assets/brand/lockup-on-dark-320.png 2x" width="75" height="36" alt="GTM OS">
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a href="../start/index.html">Start</a>
+      <a href="../setup/index.html">Setup</a>
+      <a href="../operate/index.html" aria-current="page">Operate</a>
+      <a href="../governance/index.html">Governance</a>
+      <a href="../engines/index.html">Engines</a>
+      <a href="../reference/index.html">Reference</a>
+      <a href="../help/index.html">Help</a>
+      <a href="../releases/index.html">Releases</a>
+      <a href="../videos/index.html">Videos</a>
+    </nav>
+    <div class="hdr-tools">
+      <button class="search-btn" type="button" aria-label="Search the docs" aria-haspopup="dialog" aria-controls="search-dialog"><span>Search</span> <kbd>/</kbd></button>
+      <button class="theme-btn" type="button" aria-label="Switch theme" aria-pressed="false"></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="doc">
+  <div class="wrap doc-grid">
+    <aside class="doc-side">
+      <details class="side-details" open>
+        <summary>Operate: Subscription runner</summary>
+        <nav aria-label="Operate pages">
+          <p class="side-h">Operate</p>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="upgrade-and-rollback.html">Upgrade and roll back</a></li>
+            <li><a href="backup-and-restore.html">Back up and restore</a></li>
+            <li><a href="subscription-runner.html" aria-current="page">Subscription runner</a></li>
+            <li><a href="images-and-architectures.html">Images and architectures</a></li>
+          </ul>
+          <ul class="side-other">
+            <li><a href="../start/index.html">Start</a></li>
+            <li><a href="../setup/index.html">Setup</a></li>
+            <li><a href="../governance/index.html">Governance</a></li>
+            <li><a href="../engines/index.html">Engines</a></li>
+            <li><a href="../reference/index.html">Reference</a></li>
+            <li><a href="../help/index.html">Help</a></li>
+            <li><a href="../releases/index.html">Releases</a></li>
+            <li><a href="../videos/index.html">Videos</a></li>
+          </ul>
+        </nav>
+      </details>
+    </aside>
+    <article class="doc-body prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">GTM OS</a></li><li><a href="index.html">Operate</a></li><li aria-current="page">Run built-in agents on your model subscription</li></ol></nav>
+      <h1>Run built-in agents on your model subscription</h1>
+      <p class="doc-meta"><span class="chip-since">From 0.3.2</span><span>Written for GTM OS 0.3.2</span><span>Updated 30 November 2026</span></p>
+<p>From 0.3.2, the built-in agents of GTM OS (insights, the setup assistant, chat and the agent loop) can run on a Claude or Codex subscription you already pay for, with no API key. A small program, <code>gtm runner</code>, runs on your own computer, takes each model request from GTM OS, passes it to the vendor CLI as text and sends the answer back. Without this, those agents need an API key for a model provider.</p>
+<p>0.3.2 is not released yet. The steps below describe what 0.3.2 does. On 0.3.1 and older there is no <code>gtm runner</code>: use an API key.</p>
+<h2 id="what-stays-where">What stays where<a class="anchor" href="#what-stays-where" aria-label="Link to this section"></a></h2>
+<ul><li>GTM OS keeps approvals, tools, your records, grounding and the agent loop.</li><li>The vendor CLI gets the text of one request. It gets no GTM OS key, no tool and no MCP server. It runs in an empty temporary folder, with no shell, a scrubbed environment, and its own tools, hooks, MCP servers, slash commands and session files turned off.</li><li>The runner signs in with a key that holds one scope, <code>model.runner</code>. That key can pass model requests and nothing else. Only a signed-in owner or admin can create it. An agent never can.</li><li>An API key for a kind of work still wins, unless the owner picks &quot;Subscription first&quot;.</li></ul>
+<h2 id="set-it-up">Set it up<a class="anchor" href="#set-it-up" aria-label="Link to this section"></a></h2>
+<ol><li><p><strong>Sign in to the vendor CLI on the computer that will run the runner.</strong></p>
+<ul><li>Claude Code: run <code>claude</code>, then <code>/login</code>.</li><li>Codex: run <code>codex login</code>.</li></ul>
+<p>Done when: the CLI answers a prompt without asking you to sign in.</p></li><li><p><strong>Turn it on in the console.</strong> An owner or admin opens Integrations &gt; Agents &gt; &quot;Use a subscription (no API key)&quot;, picks the CLI, reads the notice, ticks the box and presses &quot;Turn on&quot;. Then press &quot;Create a runner key&quot; and copy the key. It is shown once.</p>
+<p>Done when: the card shows the subscription as on and you have the key saved in your password manager.</p></li><li><p><strong>Log the runner in.</strong> On the computer with the CLI:</p>
+<pre class="codebox" data-lang="bash"><code class="language-bash">gtm runner login --api-url &lt;your API address&gt; --org &lt;organization id&gt; --vendor claude</code><button class="copy" type="button" data-copy="gtm runner login --api-url &lt;your API address&gt; --org &lt;organization id&gt; --vendor claude" aria-label="Copy code">Copy</button></pre>
+<p>Use <code>--vendor codex</code> for Codex. Paste the key when asked. You can also pipe it on stdin, or set <code>GTMOS_RUNNER_KEY</code> for that one command. The key is saved in <code>~/.gtmos/runner.json</code> (or <code>&lt;folder&gt;/runner.json</code> with <code>--dir &lt;folder&gt;</code>) and is never printed again. On macOS and Linux the file is readable by you only. On Windows the file mode does not apply: protection comes from your user profile, so keep <code>--dir</code> inside your own profile.</p>
+<p>Done when: the command ends without an error.</p></li><li><p><strong>Check the setup.</strong></p>
+<pre class="codebox" data-lang="bash"><code class="language-bash">gtm runner doctor</code><button class="copy" type="button" data-copy="gtm runner doctor" aria-label="Copy code">Copy</button></pre>
+<p>It checks that the CLI is installed and signed in, and that the instance accepts the runner key. It also prints how to keep the runner running as a service on your system.</p>
+<p>Done when: every line it prints is a pass.</p></li><li><p><strong>Start the runner.</strong></p>
+<pre class="codebox" data-lang="bash"><code class="language-bash">gtm runner run</code><button class="copy" type="button" data-copy="gtm runner run" aria-label="Copy code">Copy</button></pre>
+<p>Press Ctrl+C to stop. Other options: <code>--once</code> takes at most one task and exits, <code>--concurrency 2</code> runs two at a time (1 to 8), <code>--cli-path &lt;path&gt;</code> points at the CLI program.</p>
+<p>Done when: the console card shows &quot;Runner online&quot; within a few seconds.</p></li><li><p><strong>Check that it really answers.</strong> On the card press &quot;Check it now&quot;. It sends one small test request through the runner, uses one request of your subscription and waits at most 45 seconds. Only after it passes do Setup and the status read as verified. A pass counts for 6 hours and only while a runner is online.</p>
+<p>Done when: the card says the check passed.</p></li></ol>
+<h2 id="caps-and-cost">Caps and cost<a class="anchor" href="#caps-and-cost" aria-label="Link to this section"></a></h2>
+<ul><li>Calls on the runner are booked at $0 with the cost source &quot;subscription&quot;. GTM OS has no per-token cost for them. Your plan bills you.</li><li>The caps are tasks per 24 hours (default 200, at most 5000) and tasks at once (default 2, at most 8).</li><li>A runner counts as online for 60 seconds after its last heartbeat.</li></ul>
+<h2 id="keep-it-running">Keep it running<a class="anchor" href="#keep-it-running" aria-label="Link to this section"></a></h2>
+<p>Run it as your own user, never as root or SYSTEM, because the CLI's sign-in belongs to your user. <code>gtm runner doctor</code> prints the exact lines for your system: a scheduled task on Windows, a launchd agent on macOS, a systemd user unit on Linux.</p>
+<h2 id="honest-limits">Honest limits<a class="anchor" href="#honest-limits" aria-label="Link to this section"></a></h2>
+<ul><li>It uses one computer's CLI login. If that computer is off, asleep or signed out, calls fail with &quot;no runner seen&quot;.</li><li>The vendor's rate limits and terms on automated use apply to you. Read them before you turn it on.</li><li>Prompts leave your instance for the vendor, as they do with an API key.</li><li>It handles text only. A call with images needs an API key.</li><li>It is refused under a residency or zero-data-retention rule.</li><li>Answers are slower than an API call, because the CLI starts for each task.</li><li>One CLI vendor at a time per organization.</li><li>Not live-verified: the runner against a real vendor CLI has been tested with fakes only.</li></ul>
+<h2 id="if-something-goes-wrong">If something goes wrong<a class="anchor" href="#if-something-goes-wrong" aria-label="Link to this section"></a></h2>
+<ul><li><strong>&quot;no runner has been seen in the last 60 seconds&quot;.</strong> Start <code>gtm runner run</code>, or check the service.</li><li><strong>&quot;the CLI is not signed in&quot;.</strong> Sign in again (<code>claude</code> then <code>/login</code>, or <code>codex login</code>).</li><li><strong>&quot;The runner could not complete the test request&quot;.</strong> The CLI may be signed out or out of quota. Fix that on the computer, then press &quot;Check it now&quot; again.</li><li><strong>&quot;only a .cmd script was found&quot; (Windows).</strong> Install the native <code>.exe</code> of the CLI, or pass <code>--cli-path &lt;path to the .exe&gt;</code>.</li><li><strong>&quot;daily task cap&quot;.</strong> Raise the cap on the card, add an API key, or wait.</li><li><strong>A refused-key line on every attempt.</strong> The key was revoked or replaced. The runner reads its key once when it starts: run <code>gtm runner login</code> with the new key, then start <code>gtm runner run</code> again.</li><li><strong>&quot;the server is not answering properly&quot;.</strong> The API is down, restarting, or behind a proxy that answers with a web page. The runner keeps retrying, waiting longer after each failure, and says when the server answers again.</li><li><strong>The runner says it is off.</strong> An owner or admin turns it on, for the same CLI, on the card.</li></ul>
+      <footer class="doc-foot">
+        <nav class="pager" aria-label="Previous and next page"><a href="backup-and-restore.html"><small>Previous</small>Back up and restore</a><a href="images-and-architectures.html"><small>Next</small>Images and architectures</a></nav>
+        <p class="edit"><a href="https://github.com/ay-automate/gtmos-releases/blob/main/docs-src/operate/subscription-runner.md">Edit this page on GitHub</a>. <a href="subscription-runner.md">Read this page as Markdown</a>.</p>
+      </footer>
+    </article>
+    <aside class="doc-toc" aria-label="On this page">
+      <p class="toc-h">On this page</p>
+      <ul>
+        <li class="l2"><a href="#what-stays-where">What stays where</a></li>
+        <li class="l2"><a href="#set-it-up">Set it up</a></li>
+        <li class="l2"><a href="#caps-and-cost">Caps and cost</a></li>
+        <li class="l2"><a href="#keep-it-running">Keep it running</a></li>
+        <li class="l2"><a href="#honest-limits">Honest limits</a></li>
+        <li class="l2"><a href="#if-something-goes-wrong">If something goes wrong</a></li>
+      </ul>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-brand">
+      <p><b>GTM OS.</b> This site holds releases and documentation only.</p>
+      
+      <p>Written for GTM OS 0.3.2. <a href="https://github.com/ay-automate/gtmos-releases">Source of this site on GitHub</a>. <a href="https://github.com/ay-automate/gtmos-releases/issues">Ask for help or report a problem</a>.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="foot-links"><li><a href="../start/index.html">Start</a></li><li><a href="../setup/index.html">Setup</a></li><li><a href="../operate/index.html">Operate</a></li><li><a href="../governance/index.html">Governance</a></li><li><a href="../engines/index.html">Engines</a></li><li><a href="../reference/index.html">Reference</a></li><li><a href="../help/index.html">Help</a></li><li><a href="../releases/index.html">Releases</a></li><li><a href="../videos/index.html">Videos</a></li></ul>
+      <ul class="foot-links foot-small"><li><a href="../llms.txt">llms.txt</a></li><li><a href="../sitemap.xml">Sitemap</a></li><li><a href="../releases.json">Release list</a></li></ul>
+    </nav>
+  </div>
+</footer>
+<dialog class="search-dialog" id="search-dialog" aria-label="Search the docs">
+  <form method="dialog" class="search-form" role="search">
+    <label class="sr" for="search-input">Search the docs</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the docs, or paste the message on your screen" aria-describedby="search-help" aria-controls="search-results">
+    <button class="search-close" type="submit" aria-label="Close search">Esc</button>
+  </form>
+  <p id="search-help" class="search-help">Type at least two letters. Results come from every page, the release notes and the video titles.</p>
+  <ul id="search-results" class="search-results" aria-live="polite"></ul>
+</dialog>
+</body>
+</html>

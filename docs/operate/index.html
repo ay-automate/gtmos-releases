@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Operate | GTM OS docs</title>
+<meta name="description" content="Run it day to day: upgrade, roll back, back up, restore and keep it healthy. Part of the GTM OS documentation.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://ay-automate.github.io/gtmos-releases/operate/">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GTM OS">
+<meta property="og:title" content="Operate">
+<meta property="og:description" content="Run it day to day: upgrade, roll back, back up, restore and keep it healthy. Part of the GTM OS documentation.">
+<meta property="og:url" content="https://ay-automate.github.io/gtmos-releases/operate/">
+<meta property="og:image" content="https://ay-automate.github.io/gtmos-releases/assets/brand/og-image.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="The GTM OS logo: gtm, go to market os">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Operate">
+<meta name="twitter:description" content="Run it day to day: upgrade, roll back, back up, restore and keep it healthy. Part of the GTM OS documentation.">
+<meta name="twitter:image" content="https://ay-automate.github.io/gtmos-releases/assets/brand/og-image.png">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js"></script>
+<script src="../assets/release-status.js"></script>
+<script src="../assets/release-banner.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"headline":"Operate","description":"Run it day to day: upgrade, roll back, back up, restore and keep it healthy. Part of the GTM OS documentation.","url":"https://ay-automate.github.io/gtmos-releases/operate/","inLanguage":"en","dateModified":"2026-11-30","isPartOf":{"@type":"WebSite","name":"GTM OS documentation","url":"https://ay-automate.github.io/gtmos-releases/"},"about":{"@type":"SoftwareApplication","name":"GTM OS","softwareVersion":"0.3.2"},"@type":"TechArticle"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GTM OS","item":"https://ay-automate.github.io/gtmos-releases/"},{"@type":"ListItem","position":2,"name":"Operate","item":"https://ay-automate.github.io/gtmos-releases/operate/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap hdr">
+    <a class="brand" href="../index.html" aria-label="GTM OS home">
+      <img class="logo logo-on-light" src="../assets/brand/lockup-on-light-176.png" srcset="../assets/brand/lockup-on-light-176.png 1x, ../assets/brand/lockup-on-light-320.png 2x" width="78" height="36" alt="GTM OS">
+      <img class="logo logo-on-dark" src="../assets/brand/lockup-on-dark-176.png" srcset="../assets/brand/lockup-on-dark-176.png 1x, ../assets/brand/lockup-on-dark-320.png 2x" width="75" height="36" alt="GTM OS">
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a href="../start/index.html">Start</a>
+      <a href="../setup/index.html">Setup</a>
+      <a href="../operate/index.html" aria-current="page">Operate</a>
+      <a href="../governance/index.html">Governance</a>
+      <a href="../engines/index.html">Engines</a>
+      <a href="../reference/index.html">Reference</a>
+      <a href="../help/index.html">Help</a>
+      <a href="../releases/index.html">Releases</a>
+      <a href="../videos/index.html">Videos</a>
+    </nav>
+    <div class="hdr-tools">
+      <button class="search-btn" type="button" aria-label="Search the docs" aria-haspopup="dialog" aria-controls="search-dialog"><span>Search</span> <kbd>/</kbd></button>
+      <button class="theme-btn" type="button" aria-label="Switch theme" aria-pressed="false"></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="doc">
+  <div class="wrap doc-grid">
+    <aside class="doc-side">
+      <details class="side-details" open>
+        <summary>Operate: overview</summary>
+        <nav aria-label="Operate pages">
+          <p class="side-h">Operate</p>
+          <ul>
+            <li><a href="index.html" aria-current="page">Overview</a></li>
+            <li><a href="upgrade-and-rollback.html">Upgrade and roll back</a></li>
+            <li><a href="backup-and-restore.html">Back up and restore</a></li>
+            <li><a href="subscription-runner.html">Subscription runner</a></li>
+            <li><a href="images-and-architectures.html">Images and architectures</a></li>
+          </ul>
+          <ul class="side-other">
+            <li><a href="../start/index.html">Start</a></li>
+            <li><a href="../setup/index.html">Setup</a></li>
+            <li><a href="../governance/index.html">Governance</a></li>
+            <li><a href="../engines/index.html">Engines</a></li>
+            <li><a href="../reference/index.html">Reference</a></li>
+            <li><a href="../help/index.html">Help</a></li>
+            <li><a href="../releases/index.html">Releases</a></li>
+            <li><a href="../videos/index.html">Videos</a></li>
+          </ul>
+        </nav>
+      </details>
+    </aside>
+    <article class="doc-body prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">GTM OS</a></li><li aria-current="page">Operate</li></ol></nav>
+      <h1>Operate</h1>
+      <p class="doc-meta"><span>Written for GTM OS 0.3.2</span><span>Updated 30 November 2026</span></p>
+<p class="doc-lede">Run it day to day: upgrade, roll back, back up, restore and keep it healthy.</p>
+<div class="cards"><a class="card linkcard" href="upgrade-and-rollback.html"><h3>Upgrade and roll back</h3><p>Move an instance to a new GTM OS version: update the CLI first, rehearse, upgrade with --yes, and roll back by swapping images if it fails.</p></a><a class="card linkcard" href="backup-and-restore.html"><h3>Back up and restore</h3><p>Take a verified backup with gtm backup, keep the master key apart, and restore with gtm restore without ever writing over the live database.</p><span class="chip-since">From 0.3.2</span></a><a class="card linkcard" href="subscription-runner.html"><h3>Run built-in agents on your model subscription</h3><p>Run the built-in GTM OS agents on a Claude or Codex subscription with gtm runner instead of an API key: setup, caps, cost and honest limits.</p><span class="chip-since">From 0.3.2</span></a><a class="card linkcard" href="images-and-architectures.html"><h3>Images and architectures</h3><p>The GTM OS images for linux/amd64 and linux/arm64: what is published, how to check a tag's platforms, and upgrading on an arm64 host.</p><span class="chip-since">From 0.3.2</span></a></div>
+      <footer class="doc-foot">
+        
+        <p class="edit"><a href="https://github.com/ay-automate/gtmos-releases/blob/main/docs-src/operate/index.md">Edit this page on GitHub</a>. <a href="index.md">Read this page as Markdown</a>.</p>
+      </footer>
+    </article>
+    
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-brand">
+      <p><b>GTM OS.</b> This site holds releases and documentation only.</p>
+      
+      <p>Written for GTM OS 0.3.2. <a href="https://github.com/ay-automate/gtmos-releases">Source of this site on GitHub</a>. <a href="https://github.com/ay-automate/gtmos-releases/issues">Ask for help or report a problem</a>.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="foot-links"><li><a href="../start/index.html">Start</a></li><li><a href="../setup/index.html">Setup</a></li><li><a href="../operate/index.html">Operate</a></li><li><a href="../governance/index.html">Governance</a></li><li><a href="../engines/index.html">Engines</a></li><li><a href="../reference/index.html">Reference</a></li><li><a href="../help/index.html">Help</a></li><li><a href="../releases/index.html">Releases</a></li><li><a href="../videos/index.html">Videos</a></li></ul>
+      <ul class="foot-links foot-small"><li><a href="../llms.txt">llms.txt</a></li><li><a href="../sitemap.xml">Sitemap</a></li><li><a href="../releases.json">Release list</a></li></ul>
+    </nav>
+  </div>
+</footer>
+<dialog class="search-dialog" id="search-dialog" aria-label="Search the docs">
+  <form method="dialog" class="search-form" role="search">
+    <label class="sr" for="search-input">Search the docs</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the docs, or paste the message on your screen" aria-describedby="search-help" aria-controls="search-results">
+    <button class="search-close" type="submit" aria-label="Close search">Esc</button>
+  </form>
+  <p id="search-help" class="search-help">Type at least two letters. Results come from every page, the release notes and the video titles.</p>
+  <ul id="search-results" class="search-results" aria-live="polite"></ul>
+</dialog>
+</body>
+</html>

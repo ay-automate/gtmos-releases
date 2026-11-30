@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Back up and restore | GTM OS docs</title>
+<meta name="description" content="Take a verified backup with gtm backup, keep the master key apart, and restore with gtm restore without ever writing over the live database.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://ay-automate.github.io/gtmos-releases/operate/backup-and-restore.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GTM OS">
+<meta property="og:title" content="Back up and restore">
+<meta property="og:description" content="Take a verified backup with gtm backup, keep the master key apart, and restore with gtm restore without ever writing over the live database.">
+<meta property="og:url" content="https://ay-automate.github.io/gtmos-releases/operate/backup-and-restore.html">
+<meta property="og:image" content="https://ay-automate.github.io/gtmos-releases/assets/brand/og-image.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="The GTM OS logo: gtm, go to market os">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Back up and restore">
+<meta name="twitter:description" content="Take a verified backup with gtm backup, keep the master key apart, and restore with gtm restore without ever writing over the live database.">
+<meta name="twitter:image" content="https://ay-automate.github.io/gtmos-releases/assets/brand/og-image.png">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js"></script>
+<script src="../assets/release-status.js"></script>
+<script src="../assets/release-banner.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"HowTo","name":"Back up and restore","description":"Take a verified backup with gtm backup, keep the master key apart, and restore with gtm restore without ever writing over the live database.","url":"https://ay-automate.github.io/gtmos-releases/operate/backup-and-restore.html","step":[{"@type":"HowToStep","position":1,"name":"What a backup is","url":"https://ay-automate.github.io/gtmos-releases/operate/backup-and-restore.html#what-a-backup-is"},{"@type":"HowToStep","position":2,"name":"Take a backup","url":"https://ay-automate.github.io/gtmos-releases/operate/backup-and-restore.html#take-a-backup"},{"@type":"HowToStep","position":3,"name":"Restore a backup","url":"https://ay-automate.github.io/gtmos-releases/operate/backup-and-restore.html#restore-a-backup"},{"@type":"HowToStep","position":4,"name":"What is not covered","url":"https://ay-automate.github.io/gtmos-releases/operate/backup-and-restore.html#what-is-not-covered"},{"@type":"HowToStep","position":5,"name":"If something goes wrong","url":"https://ay-automate.github.io/gtmos-releases/operate/backup-and-restore.html#if-something-goes-wrong"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GTM OS","item":"https://ay-automate.github.io/gtmos-releases/"},{"@type":"ListItem","position":2,"name":"Operate","item":"https://ay-automate.github.io/gtmos-releases/operate/"},{"@type":"ListItem","position":3,"name":"Back up and restore","item":"https://ay-automate.github.io/gtmos-releases/operate/backup-and-restore.html"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap hdr">
+    <a class="brand" href="../index.html" aria-label="GTM OS home">
+      <img class="logo logo-on-light" src="../assets/brand/lockup-on-light-176.png" srcset="../assets/brand/lockup-on-light-176.png 1x, ../assets/brand/lockup-on-light-320.png 2x" width="78" height="36" alt="GTM OS">
+      <img class="logo logo-on-dark" src="../assets/brand/lockup-on-dark-176.png" srcset="../assets/brand/lockup-on-dark-176.png 1x, ../assets/brand/lockup-on-dark-320.png 2x" width="75" height="36" alt="GTM OS">
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a href="../start/index.html">Start</a>
+      <a href="../setup/index.html">Setup</a>
+      <a href="../operate/index.html" aria-current="page">Operate</a>
+      <a href="../governance/index.html">Governance</a>
+      <a href="../engines/index.html">Engines</a>
+      <a href="../reference/index.html">Reference</a>
+      <a href="../help/index.html">Help</a>
+      <a href="../releases/index.html">Releases</a>
+      <a href="../videos/index.html">Videos</a>
+    </nav>
+    <div class="hdr-tools">
+      <button class="search-btn" type="button" aria-label="Search the docs" aria-haspopup="dialog" aria-controls="search-dialog"><span>Search</span> <kbd>/</kbd></button>
+      <button class="theme-btn" type="button" aria-label="Switch theme" aria-pressed="false"></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="doc">
+  <div class="wrap doc-grid">
+    <aside class="doc-side">
+      <details class="side-details" open>
+        <summary>Operate: Back up and restore</summary>
+        <nav aria-label="Operate pages">
+          <p class="side-h">Operate</p>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="upgrade-and-rollback.html">Upgrade and roll back</a></li>
+            <li><a href="backup-and-restore.html" aria-current="page">Back up and restore</a></li>
+            <li><a href="subscription-runner.html">Subscription runner</a></li>
+            <li><a href="images-and-architectures.html">Images and architectures</a></li>
+          </ul>
+          <ul class="side-other">
+            <li><a href="../start/index.html">Start</a></li>
+            <li><a href="../setup/index.html">Setup</a></li>
+            <li><a href="../governance/index.html">Governance</a></li>
+            <li><a href="../engines/index.html">Engines</a></li>
+            <li><a href="../reference/index.html">Reference</a></li>
+            <li><a href="../help/index.html">Help</a></li>
+            <li><a href="../releases/index.html">Releases</a></li>
+            <li><a href="../videos/index.html">Videos</a></li>
+          </ul>
+        </nav>
+      </details>
+    </aside>
+    <article class="doc-body prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">GTM OS</a></li><li><a href="index.html">Operate</a></li><li aria-current="page">Back up and restore</li></ol></nav>
+      <h1>Back up and restore</h1>
+      <p class="doc-meta"><span class="chip-since">From 0.3.2</span><span>Written for GTM OS 0.3.2</span><span>Updated 30 November 2026</span></p>
+<p><code>gtm backup</code> takes a verified copy of the whole GTM OS database, every organization included, into the <code>backups</code> folder of your instance. <code>gtm restore &lt;file&gt;</code> puts a backup back without ever writing over the live database. Both commands are in the CLI from 0.3.2 and need an installed instance (a folder created by <code>gtm setup</code> or <code>gtm up</code>). There is no restore for a single organization.</p>
+<p>Run them from the instance folder, or add <code>--dir &lt;path&gt;</code>.</p>
+<p>From 0.3.2. The CLI 0.3.1 and older have no <code>gtm backup</code> or <code>gtm restore</code>. On those versions the only backup is the one <code>gtm upgrade</code> takes before an update, and <code>gtm upgrade --help</code> prints the manual restore steps.</p>
+<h2 id="what-a-backup-is">What a backup is<a class="anchor" href="#what-a-backup-is" aria-label="Link to this section"></a></h2>
+<ul><li>A <code>pg_dump</code> in custom format of the whole <code>gtmos</code> database: every organization, every table, the schema, the grants and the row-level security policies.</li><li>It is read back with <code>pg_restore --list</code> before it counts. An unreadable file is renamed with the ending <code>.unverified</code>, and the command fails.</li><li>A file named <code>&lt;backup&gt;.meta.json</code> sits beside it. It records when the backup was taken, the version, and a fingerprint of the master key that sealed your stored credentials. It never holds the key.</li><li>It holds no secrets: no <code>GTMOS_MASTER_KEY</code>, no role passwords, no Postgres password. Stored connection credentials are in it only as ciphertext.</li><li>It is not encrypted and it holds personal data. Keep the <code>backups</code> folder private (files are written readable by you only on Linux and macOS) and move copies off the machine.</li><li>It is taken while the apps run, so it is consistent as of one moment. It is not point-in-time recovery. Schedule <code>gtm backup</code> yourself (cron or Task Scheduler) and copy the files off the host.</li><li><code>gtm upgrade</code> also takes its own <code>gtmos-pre-upgrade-&lt;stamp&gt;.dump</code> before every update and keeps the newest five. You can restore it the same way.</li></ul>
+<p>Keep <code>GTMOS_MASTER_KEY</code> apart from the backups, in your own password manager. Without it a restore brings back all your data, but every stored credential (connections, OAuth tokens, single sign-on) is unreadable.</p>
+<h2 id="take-a-backup">Take a backup<a class="anchor" href="#take-a-backup" aria-label="Link to this section"></a></h2>
+<ol><li><p><strong>Run the command.</strong></p>
+<pre class="codebox" data-lang="bash"><code class="language-bash">gtm backup</code><button class="copy" type="button" data-copy="gtm backup" aria-label="Copy code">Copy</button></pre>
+<p>To choose the file yourself:</p>
+<pre class="codebox" data-lang="bash"><code class="language-bash">gtm backup --out /safe/place/before-change.dump</code><button class="copy" type="button" data-copy="gtm backup --out /safe/place/before-change.dump" aria-label="Copy code">Copy</button></pre>
+<p>Done when: it prints the path of the file (by default <code>backups/gtmos-backup-&lt;stamp&gt;.dump</code>) and exits with code 0. A backup never overwrites another file: if the path exists, it stops.</p></li><li><p><strong>Check the key.</strong> If the master key in your <code>.env</code> does not open the data keys in the database, the backup is still kept, but the command exits with code 3 and says so.</p>
+<p>Done when: the exit code is 0.</p></li><li><p><strong>Copy the file and its <code>.meta.json</code> off the machine.</strong></p>
+<p>Done when: you can open the copy's folder from another machine.</p></li></ol>
+<h2 id="restore-a-backup">Restore a backup<a class="anchor" href="#restore-a-backup" aria-label="Link to this section"></a></h2>
+<ol><li><p><strong>Make sure the roles exist.</strong> On a brand-new empty instance, run <code>gtm up</code> once so the migrations create the three runtime roles (<code>gtmos_app</code>, <code>gtmos_authsvc</code>, <code>gtmos_scheduler</code>). Put the original <code>GTMOS_MASTER_KEY</code> in <code>.env</code>.</p>
+<p>Done when: <code>gtm up</code> finished without an error.</p></li><li><p><strong>Run the restore.</strong></p>
+<pre class="codebox" data-lang="bash"><code class="language-bash">gtm restore backups/gtmos-backup-&lt;stamp&gt;.dump</code><button class="copy" type="button" data-copy="gtm restore backups/gtmos-backup-&lt;stamp&gt;.dump" aria-label="Copy code">Copy</button></pre>
+<p>It asks you to type the database name to confirm. For an unattended run add <code>--yes</code>:</p>
+<pre class="codebox" data-lang="bash"><code class="language-bash">gtm restore &lt;file&gt; --yes</code><button class="copy" type="button" data-copy="gtm restore &lt;file&gt; --yes" aria-label="Copy code">Copy</button></pre>
+<p>Only add <code>--force-key-mismatch</code> if you accept losing every stored credential:</p>
+<pre class="codebox" data-lang="bash"><code class="language-bash">gtm restore &lt;file&gt; --yes --force-key-mismatch</code><button class="copy" type="button" data-copy="gtm restore &lt;file&gt; --yes --force-key-mismatch" aria-label="Copy code">Copy</button></pre>
+<p>What it does, in order:</p>
+<ul><li>Before it touches anything it checks that the file is readable and that the roles exist. If the master key in <code>.env</code> differs from the one recorded in the <code>.meta.json</code>, an unattended <code>--yes</code> restore is refused with exit code 3. Interactively you see a warning first.</li><li>It stops <code>api</code>, <code>worker</code>, <code>mcp</code> and <code>console</code>.</li><li>It never restores over the live database. The live <code>gtmos</code> is renamed to <code>gtmos_before_restore_&lt;stamp&gt;</code> and kept. A new empty <code>gtmos</code> is created and the backup is restored into it by section.</li><li>If any step fails, the new database is dropped, the old one is renamed back and the apps are started again. Your data is as it was.</li><li>On success it checks that the master key opens the restored data keys (exit code 3 if not).</li></ul>
+<p>Done when: it prints how to start the apps again and exits with code 0.</p></li><li><p><strong>Start the apps.</strong></p>
+<pre class="codebox" data-lang="bash"><code class="language-bash">docker compose --env-file .env -f docker-compose.yml up -d</code><button class="copy" type="button" data-copy="docker compose --env-file .env -f docker-compose.yml up -d" aria-label="Copy code">Copy</button></pre>
+<p>Done when: <code>docker compose ps</code> shows the services healthy and you can sign in to the console.</p></li><li><p><strong>Drop the old database yourself</strong> when you are satisfied. It is named <code>gtmos_before_restore_&lt;stamp&gt;</code>. GTM OS never drops it for you.</p>
+<p>Done when: you have checked your data and removed it on purpose.</p></li></ol>
+<h2 id="what-is-not-covered">What is not covered<a class="anchor" href="#what-is-not-covered" aria-label="Link to this section"></a></h2>
+<ul><li>No organization-scoped restore. <code>gtm org export</code> writes one organization's data and config, but nothing loads that bundle back. To recover one organization, restore a backup into a scratch instance and copy what you need.</li><li>No point-in-time recovery and no encryption by GTM OS. Use an encrypted disk, or encrypt the copies you ship off the host.</li></ul>
+<h2 id="if-something-goes-wrong">If something goes wrong<a class="anchor" href="#if-something-goes-wrong" aria-label="Link to this section"></a></h2>
+<ul><li><strong>&quot;already exists; a backup never overwrites another one&quot;.</strong> Pick a new <code>--out</code> path or remove the old file on purpose.</li><li><strong>&quot;pg_dump failed ... Is the postgres service running&quot;.</strong> Start it with <code>docker compose up -d postgres</code>, then run the backup again. The partial file was removed.</li><li><strong>&quot;the backup is not readable&quot;.</strong> The file was kept as <code>&lt;file&gt;.unverified</code> and is not a backup. Take a new one.</li><li><strong>&quot;refusing an unattended (--yes) restore with a mismatched master key&quot;.</strong> Nothing was changed. Put the <code>GTMOS_MASTER_KEY</code> the backup was made with into <code>.env</code>, or add <code>--force-key-mismatch</code> if you accept losing stored credentials.</li><li><strong>&quot;could not rename ... something still holds it open&quot;.</strong> Nothing was changed. Stop whatever is connected to the database and try again.</li><li><strong>A step failed part way.</strong> The command puts the previous database back and starts the apps again. Read its message, then run <code>gtm doctor</code>.</li><li><strong>A missing or malformed <code>GTMOS_MASTER_KEY</code>.</strong> The commands now say &quot;not configured&quot; and what to do.</li></ul>
+      <footer class="doc-foot">
+        <nav class="pager" aria-label="Previous and next page"><a href="upgrade-and-rollback.html"><small>Previous</small>Upgrade and roll back</a><a href="subscription-runner.html"><small>Next</small>Subscription runner</a></nav>
+        <p class="edit"><a href="https://github.com/ay-automate/gtmos-releases/blob/main/docs-src/operate/backup-and-restore.md">Edit this page on GitHub</a>. <a href="backup-and-restore.md">Read this page as Markdown</a>.</p>
+      </footer>
+    </article>
+    <aside class="doc-toc" aria-label="On this page">
+      <p class="toc-h">On this page</p>
+      <ul>
+        <li class="l2"><a href="#what-a-backup-is">What a backup is</a></li>
+        <li class="l2"><a href="#take-a-backup">Take a backup</a></li>
+        <li class="l2"><a href="#restore-a-backup">Restore a backup</a></li>
+        <li class="l2"><a href="#what-is-not-covered">What is not covered</a></li>
+        <li class="l2"><a href="#if-something-goes-wrong">If something goes wrong</a></li>
+      </ul>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-brand">
+      <p><b>GTM OS.</b> This site holds releases and documentation only.</p>
+      
+      <p>Written for GTM OS 0.3.2. <a href="https://github.com/ay-automate/gtmos-releases">Source of this site on GitHub</a>. <a href="https://github.com/ay-automate/gtmos-releases/issues">Ask for help or report a problem</a>.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="foot-links"><li><a href="../start/index.html">Start</a></li><li><a href="../setup/index.html">Setup</a></li><li><a href="../operate/index.html">Operate</a></li><li><a href="../governance/index.html">Governance</a></li><li><a href="../engines/index.html">Engines</a></li><li><a href="../reference/index.html">Reference</a></li><li><a href="../help/index.html">Help</a></li><li><a href="../releases/index.html">Releases</a></li><li><a href="../videos/index.html">Videos</a></li></ul>
+      <ul class="foot-links foot-small"><li><a href="../llms.txt">llms.txt</a></li><li><a href="../sitemap.xml">Sitemap</a></li><li><a href="../releases.json">Release list</a></li></ul>
+    </nav>
+  </div>
+</footer>
+<dialog class="search-dialog" id="search-dialog" aria-label="Search the docs">
+  <form method="dialog" class="search-form" role="search">
+    <label class="sr" for="search-input">Search the docs</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the docs, or paste the message on your screen" aria-describedby="search-help" aria-controls="search-results">
+    <button class="search-close" type="submit" aria-label="Close search">Esc</button>
+  </form>
+  <p id="search-help" class="search-help">Type at least two letters. Results come from every page, the release notes and the video titles.</p>
+  <ul id="search-results" class="search-results" aria-live="polite"></ul>
+</dialog>
+</body>
+</html>

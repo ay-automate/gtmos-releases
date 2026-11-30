@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Troubleshooting by message | GTM OS docs</title>
+<meta name="description" content="Find the message GTM OS shows you, learn why it appears, and fix it in the console, through your coding agent, or with an operation.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://ay-automate.github.io/gtmos-releases/help/troubleshooting.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GTM OS">
+<meta property="og:title" content="Troubleshooting by message">
+<meta property="og:description" content="Find the message GTM OS shows you, learn why it appears, and fix it in the console, through your coding agent, or with an operation.">
+<meta property="og:url" content="https://ay-automate.github.io/gtmos-releases/help/troubleshooting.html">
+<meta property="og:image" content="https://ay-automate.github.io/gtmos-releases/assets/brand/og-image.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="The GTM OS logo: gtm, go to market os">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Troubleshooting by message">
+<meta name="twitter:description" content="Find the message GTM OS shows you, learn why it appears, and fix it in the console, through your coding agent, or with an operation.">
+<meta name="twitter:image" content="https://ay-automate.github.io/gtmos-releases/assets/brand/og-image.png">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js"></script>
+<script src="../assets/release-status.js"></script>
+<script src="../assets/release-banner.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"headline":"Troubleshooting by message","description":"Find the message GTM OS shows you, learn why it appears, and fix it in the console, through your coding agent, or with an operation.","url":"https://ay-automate.github.io/gtmos-releases/help/troubleshooting.html","inLanguage":"en","dateModified":"2026-11-30","isPartOf":{"@type":"WebSite","name":"GTM OS documentation","url":"https://ay-automate.github.io/gtmos-releases/"},"about":{"@type":"SoftwareApplication","name":"GTM OS","softwareVersion":"0.3.2"},"@type":"TechArticle"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GTM OS","item":"https://ay-automate.github.io/gtmos-releases/"},{"@type":"ListItem","position":2,"name":"Help","item":"https://ay-automate.github.io/gtmos-releases/help/"},{"@type":"ListItem","position":3,"name":"Troubleshooting by message","item":"https://ay-automate.github.io/gtmos-releases/help/troubleshooting.html"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap hdr">
+    <a class="brand" href="../index.html" aria-label="GTM OS home">
+      <img class="logo logo-on-light" src="../assets/brand/lockup-on-light-176.png" srcset="../assets/brand/lockup-on-light-176.png 1x, ../assets/brand/lockup-on-light-320.png 2x" width="78" height="36" alt="GTM OS">
+      <img class="logo logo-on-dark" src="../assets/brand/lockup-on-dark-176.png" srcset="../assets/brand/lockup-on-dark-176.png 1x, ../assets/brand/lockup-on-dark-320.png 2x" width="75" height="36" alt="GTM OS">
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a href="../start/index.html">Start</a>
+      <a href="../setup/index.html">Setup</a>
+      <a href="../operate/index.html">Operate</a>
+      <a href="../governance/index.html">Governance</a>
+      <a href="../engines/index.html">Engines</a>
+      <a href="../reference/index.html">Reference</a>
+      <a href="../help/index.html" aria-current="page">Help</a>
+      <a href="../releases/index.html">Releases</a>
+      <a href="../videos/index.html">Videos</a>
+    </nav>
+    <div class="hdr-tools">
+      <button class="search-btn" type="button" aria-label="Search the docs" aria-haspopup="dialog" aria-controls="search-dialog"><span>Search</span> <kbd>/</kbd></button>
+      <button class="theme-btn" type="button" aria-label="Switch theme" aria-pressed="false"></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="doc">
+  <div class="wrap doc-grid">
+    <aside class="doc-side">
+      <details class="side-details" open>
+        <summary>Help: Troubleshooting</summary>
+        <nav aria-label="Help pages">
+          <p class="side-h">Help</p>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="troubleshooting.html" aria-current="page">Troubleshooting</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="known-limits.html">Known limits</a></li>
+          </ul>
+          <ul class="side-other">
+            <li><a href="../start/index.html">Start</a></li>
+            <li><a href="../setup/index.html">Setup</a></li>
+            <li><a href="../operate/index.html">Operate</a></li>
+            <li><a href="../governance/index.html">Governance</a></li>
+            <li><a href="../engines/index.html">Engines</a></li>
+            <li><a href="../reference/index.html">Reference</a></li>
+            <li><a href="../releases/index.html">Releases</a></li>
+            <li><a href="../videos/index.html">Videos</a></li>
+          </ul>
+        </nav>
+      </details>
+    </aside>
+    <article class="doc-body prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">GTM OS</a></li><li><a href="index.html">Help</a></li><li aria-current="page">Troubleshooting by message</li></ol></nav>
+      <h1>Troubleshooting by message</h1>
+      <p class="doc-meta"><span>Written for GTM OS 0.3.2</span><span>Updated 30 November 2026</span></p>
+<p>Find the words you see on screen. Each entry says why it happens and gives up to three ways to fix it:
+in the console, by asking your coding agent (Claude Code or Codex), and with an operation over MCP or the <code>gtm</code> CLI.
+It also says who is allowed to make the fix.</p>
+<aside class="callout callout-tip" role="note" aria-label="Tip"><p class="callout-title">Tip</p><p>Search for a few exact words from the message, not the whole line. Words in angle brackets, such as <code>&lt;engine&gt;</code>, stand for your own values. An error from an operation also carries a <code>remediation</code> line: read it first, it names the exact fix.</p></aside>
+<aside class="callout callout-note" role="note" aria-label="Note"><p class="callout-title">Note</p><p>An agent can read, explain and propose. On its own authority it never approves, signs, executes, or loosens a safety switch. Those steps are a person's. The one exception is a limited right that the sole owner of a one-person organization can give one named agent: see <a href="#approvals">Approvals</a>.</p></aside>
+<p>&quot;From 0.3.2&quot; boxes mark behaviour that changed since 0.3.1. If you still run 0.3.1, read the 0.3.1 note in that box. The open limits of each version are on <a href="known-limits.html">Known limits</a>.</p>
+<h2 id="definitions-and-going-live">Definitions and going live<a class="anchor" href="#definitions-and-going-live" aria-label="Link to this section"></a></h2>
+<h3 id="my-change-is-not-used">My change is not used (no error)<a class="anchor" href="#my-change-is-not-used" aria-label="Link to this section"></a></h3>
+<p><strong>What you see:</strong> you changed a scoring model, a lane or another definition, but the engine still behaves as before. A Qualification result names a built-in policy such as <code>score.default.v2</code> instead of <code>definition.scoring_model:default:v&lt;N&gt;</code>.</p>
+<p><strong>Why:</strong> engines read only a <strong>signed</strong> version, in the environment the call runs in. The live environment is <code>prod</code>. A draft or proposed version is ignored. A version signed in <code>dev</code> is not used in <code>prod</code> until it is promoted. With no signed version, the engine uses its built-in default.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> Environments &gt; Go live. Click &quot;Review &amp; sign all proposed (N)&quot;, then &quot;Promote dev -&gt; prod&quot;.</li><li><strong>Ask your agent:</strong> &quot;Which definitions are not live yet, and why? Check config.promotion_status.&quot; The agent can propose the promotion. A person signs and approves.</li><li><strong>MCP or CLI:</strong> read <code>config.promotion_status</code> (what waits for a signature, what is not live) and <code>config.history</code> with <code>kind</code>, <code>key</code> and <code>env</code> (each version's status: draft, proposed or signed). Then a person runs <code>gtm definition sign &lt;kind&gt;/&lt;key&gt; --env dev</code>, and <code>gtm promote --all dev prod</code> proposes the promotion.</li></ul>
+<p><strong>Who can do it:</strong> signing is for a person only (<code>definition.sign</code>). Anyone with the build scope proposes a promotion. A person approves it.</p>
+<h3 id="definitions-are-in-dev-not-live">N definitions are in dev, not live<a class="anchor" href="#definitions-are-in-dev-not-live" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>N definitions are in dev, not live (prod).</code></p>
+<p><strong>What you see:</strong> a banner on Home, Engines and Apps.</p>
+<p><strong>Why:</strong> signed or proposed definitions sit in <code>dev</code>. Nothing in <code>dev</code> affects live work.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> click the banner, or open Environments &gt; Go live. Sign, then promote.</li><li><strong>Ask your agent:</strong> &quot;What is waiting in dev? Propose the promotion to prod.&quot;</li><li><strong>MCP or CLI:</strong> <code>config.promotion_status</code>, then a person runs <code>gtm definition sign-all --env dev</code>, then <code>gtm promote --all dev prod</code>.</li></ul>
+<p><strong>Who can do it:</strong> a person signs. A different person approves the promotion, unless your organization allows self-approval.</p>
+<h3 id="cannot-promote-not-signed">Cannot promote to prod-class environment: not signed<a class="anchor" href="#cannot-promote-not-signed" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>Cannot promote &quot;&lt;kind&gt;/&lt;key&gt;&quot; to prod-class environment &quot;prod&quot; -- the source version (v&lt;N&gt;) is &quot;draft&quot;, not &quot;signed&quot;</code></p>
+<p><strong>Why:</strong> only a signed version can reach <code>prod</code>.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> Environments &gt; Go live &gt; &quot;Review &amp; sign all proposed (N)&quot;, then promote again.</li><li><strong>Ask your agent:</strong> &quot;Submit this definition for signing.&quot; The agent runs <code>definition.propose_for_signing</code>. A person signs.</li><li><strong>MCP or CLI:</strong> a person runs <code>gtm definition sign &lt;kind&gt;/&lt;key&gt; --env dev</code>, then <code>gtm promote &lt;kind&gt; &lt;key&gt; dev prod</code>.</li></ul>
+<p><strong>Who can do it:</strong> a person signs (<code>definition.sign</code> is human only).</p>
+<h3 id="definitions-cannot-be-published-into-prod">Definitions cannot be published directly into a prod-class environment<a class="anchor" href="#definitions-cannot-be-published-into-prod" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>Definitions cannot be published directly into a prod-class environment (&quot;prod&quot;) -- publish to a lower environment, sign it, then promote</code></p>
+<p><strong>Why:</strong> a definition is published to a lower environment such as <code>dev</code>, signed there, then promoted. It is never written straight into <code>prod</code>.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> make the change in <code>dev</code>, then use Environments &gt; Go live.</li><li><strong>Ask your agent:</strong> &quot;Apply this to dev and tell me what to sign.&quot;</li><li><strong>MCP or CLI:</strong> apply with <code>--env dev</code> (or <code>env: &quot;dev&quot;</code>), then sign and promote.</li></ul>
+<p><strong>Who can do it:</strong> anyone with the build scope applies to <code>dev</code>. A person signs.</p>
+<h3 id="cannot-sign-different-person">Cannot sign: a different person must sign it<a class="anchor" href="#cannot-sign-different-person" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>Cannot sign: you proposed this version for signing -- a different person must sign it (four-eyes)</code></p>
+<p>Also: <code>Cannot sign: your own agent proposed this version for signing -- a different person must sign it (four-eyes)</code></p>
+<p><strong>Why:</strong> under the default approval policy, the person who proposed a version, or whose agent proposed it, cannot sign it.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> another owner or admin signs in Environments &gt; Go live. If you work alone, choose &quot;I can approve my own changes&quot; in Settings &gt; Safety.</li><li><strong>Ask your agent:</strong> &quot;Ask the owners to let me approve my own changes.&quot; The agent can only record the request (<code>org.approval_policy.request_change</code>).</li><li><strong>MCP or CLI:</strong> a second person runs <code>gtm definition sign &lt;ref&gt; --env &lt;env&gt;</code>.</li></ul>
+<p><strong>Who can do it:</strong> a different owner or admin, or the same person once an owner or admin allows self-approval.</p>
+<h3 id="definition-sign-is-human-only">definition.sign is human-only<a class="anchor" href="#definition-sign-is-human-only" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>definition.sign is human-only -- an agent principal can never sign a definition</code></p>
+<p><strong>Why:</strong> your coding agent tried to sign. Signing is a person's decision.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> a person signs in Environments &gt; Go live.</li><li><strong>Ask your agent:</strong> &quot;List what needs a signature.&quot;</li><li><strong>MCP or CLI:</strong> a person runs <code>gtm definition sign &lt;ref&gt; --env &lt;env&gt;</code> from their own signed-in session.</li></ul>
+<p><strong>Who can do it:</strong> a person. In a one-person organization, the owner can let one named agent sign some reviewed definition kinds (<code>approval.solo_grant.create</code> with <code>signKinds</code>).</p>
+<h2 id="dry-mode-and-engine-modes">Dry Mode and engine modes<a class="anchor" href="#dry-mode-and-engine-modes" aria-label="Link to this section"></a></h2>
+<p>Two switches hold outward actions, and one setting holds AI calls. Turning one off does not release what another holds. A new organization starts with organization Dry Mode on and every engine dry.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Switch, Where, Operation, Who can loosen it, What you see while it holds"><table><thead><tr><th scope="col">Switch</th><th scope="col">Where</th><th scope="col">Operation</th><th scope="col">Who can loosen it</th><th scope="col">What you see while it holds</th></tr></thead><tbody><tr><td>Organization Dry Mode</td><td>Settings &gt; Safety &gt; Dry Mode</td><td><code>policy.set_dry_mode</code></td><td>Owner or admin, signed in as a person. An agent can only turn it on: its &quot;off&quot; becomes a proposal.</td><td>&quot;Held by organization-wide Dry Mode (the org switch, currently on).&quot; A banner on every page.</td></tr><tr><td>Each engine's own mode</td><td>Settings &gt; Safety &gt; Engines</td><td><code>policy.engine_modes.set</code></td><td>Owner or admin. An agent can set an engine dry at once: &quot;live&quot; from an agent becomes a proposal.</td><td>&quot;Held by the <code>&lt;Engine&gt;</code> engine's own mode (<code>&lt;key&gt;</code> = dry), not by organization Dry Mode.&quot;</td></tr><tr><td>Plays engine mode</td><td>Settings &gt; Safety &gt; Engines</td><td><code>policy.engine_modes.set</code> with engine <code>plays</code></td><td>Owner or admin.</td><td>&quot;Held by the Plays engine's own mode (plays = dry), which applies to every action a play takes.&quot;</td></tr><tr><td>Hold AI calls under Dry Mode</td><td>Settings &gt; Safety &gt; AI calls under Dry Mode</td><td><code>policy.dry_mode.ai_hold.set</code></td><td>Owner or admin, signed in as a person. Never an agent.</td><td>&quot;<code>&lt;what&gt;</code> did not use the model: AI calls are held while Dry Mode is on (the AI hold). Nothing was sent to a provider.&quot;</td></tr></tbody></table></div>
+<p>Read the state at any time with <code>policy.dry_status</code>: one line per engine, which switch holds it, and how to change it.</p>
+<h3 id="held-by-organization-wide-dry-mode">Held by organization-wide Dry Mode<a class="anchor" href="#held-by-organization-wide-dry-mode" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>Held by organization-wide Dry Mode (the org switch, currently on). Turn it off in Settings &gt; Safety &gt; Dry Mode (policy.set_dry_mode: an owner or admin, signed in as a person; an agent can only turn it on). Engines that are still dry stay held after that until each is set live too (policy.dry_status lists which).</code></p>
+<p>Often after <code>Drafted, nothing was done:</code> or <code>Held as a draft.</code></p>
+<p><strong>Why:</strong> organization Dry Mode is on. Every customer-facing action becomes a draft. Nothing leaves GTM OS.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> Settings &gt; Safety &gt; Dry Mode: switch it off. Tick &quot;Also set the N dry engines live&quot; if you want those engines live too.</li><li><strong>Ask your agent:</strong> &quot;Why is this held? Read policy.dry_status.&quot; The agent explains. It cannot turn Dry Mode off: its call only creates a proposal for a person.</li><li><strong>MCP or CLI:</strong> a person runs <code>policy.set_dry_mode</code> with <code>{&quot;enabled&quot;: false}</code>. From an agent key, the same call returns <code>status: &quot;proposed&quot;</code> with an approval id.</li></ul>
+<p><strong>Who can do it:</strong> owner or admin, signed in as a person.</p>
+<aside class="callout callout-changed" role="note" aria-label="From 0.3.2"><p class="callout-title">From 0.3.2</p><p>The message names the exact switch and where to change it. In 0.3.1 it read &quot;Dry Mode is on for this organization. Turn it off to run actions for real.&quot;</p></aside>
+<h3 id="held-by-the-engine-own-mode">Held by the engine's own mode, not by organization Dry Mode<a class="anchor" href="#held-by-the-engine-own-mode" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>Held by the &lt;Engine&gt; engine's own mode (&lt;key&gt; = dry), not by organization Dry Mode. Set the &lt;key&gt; engine live in Settings &gt; Safety &gt; Engines (policy.engine_modes.set with engine &quot;&lt;key&gt;&quot; and mode &quot;live&quot;: an owner or admin; an agent can only propose it). Turning organization Dry Mode off does not change this.</code></p>
+<p><strong>Why:</strong> the engine itself is in dry mode. Organization Dry Mode may already be off.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> Settings &gt; Safety &gt; Engines: set that engine live.</li><li><strong>Ask your agent:</strong> &quot;Propose setting the outreach engine live.&quot; The agent's call becomes a proposal. A person approves it.</li><li><strong>MCP or CLI:</strong> a person runs <code>policy.engine_modes.set</code> with <code>{&quot;changes&quot;: [{&quot;engine&quot;: &quot;&lt;key&gt;&quot;, &quot;mode&quot;: &quot;live&quot;}]}</code>.</li></ul>
+<p><strong>Who can do it:</strong> owner or admin. Setting an engine live is always a person's decision.</p>
+<aside class="callout callout-changed" role="note" aria-label="From 0.3.2"><p class="callout-title">From 0.3.2</p><p>The message says which switch holds the action. In 0.3.1 every hold read as &quot;Dry Mode is on&quot;, even when only the engine's own mode held it.</p></aside>
+<h3 id="engine-follows-the-default-which-is-dry">The engine follows the organization's engine default, which is dry<a class="anchor" href="#engine-follows-the-default-which-is-dry" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>Held by the &lt;Engine&gt; engine's mode (&lt;key&gt;): it has no mode of its own yet, so it follows the organization's engine default, which is dry; organization Dry Mode is not what holds it.</code></p>
+<p><strong>Why:</strong> the engine was never set live. New organizations start with every engine dry.</p>
+<p><strong>Fix it:</strong> as in the entry above, set that engine live in Settings &gt; Safety &gt; Engines (<code>policy.engine_modes.set</code>).</p>
+<p><strong>Who can do it:</strong> owner or admin.</p>
+<h3 id="org-dry-mode-off-engines-still-dry">Organization Dry Mode is off, but engines are still dry<a class="anchor" href="#org-dry-mode-off-engines-still-dry" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>Organization Dry Mode is off, but N engines are still in its own dry mode and only draft: &lt;names&gt;. Turning organization Dry Mode off does not set an engine live. Set them live in Settings &gt; Safety &gt; Engines.</code></p>
+<p>Also: the Mission Control chip <code>Live, N engines dry</code>.</p>
+<p><strong>Why:</strong> turning organization Dry Mode off does not set any engine live. Each engine keeps its own mode.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> Settings &gt; Safety &gt; Engines. Set each engine you want live.</li><li><strong>Ask your agent:</strong> &quot;Which engines are still dry? Read policy.dry_status.&quot;</li><li><strong>MCP or CLI:</strong> <code>policy.dry_status</code>, then a person runs <code>policy.engine_modes.set</code>.</li></ul>
+<p><strong>Who can do it:</strong> owner or admin.</p>
+<aside class="callout callout-changed" role="note" aria-label="From 0.3.2"><p class="callout-title">From 0.3.2</p><p>This banner and the chip are new. In 0.3.1 the console showed &quot;Live&quot; while engines were still dry.</p></aside>
+<h2 id="ai-calls-under-dry-mode">AI calls under Dry Mode<a class="anchor" href="#ai-calls-under-dry-mode" aria-label="Link to this section"></a></h2>
+<h3 id="did-not-use-the-model-ai-hold">Did not use the model: AI calls are held while Dry Mode is on<a class="anchor" href="#did-not-use-the-model-ai-hold" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>&lt;what&gt; did not use the model: AI calls are held while Dry Mode is on (the AI hold). Nothing was sent to a provider.</code></p>
+<p>Examples of <code>&lt;what&gt;</code>: &quot;The stage map AI suggestion&quot;, &quot;The studio draft&quot;, &quot;The adapter mapping&quot;.</p>
+<p><strong>Why:</strong> while organization Dry Mode is on, AI calls are held by default. These paths fall back to their plain result, made without a model, and say so.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> Settings &gt; Safety &gt; AI calls under Dry Mode: switch it so it reads &quot;AI calls can run while Dry Mode is on&quot;. Or turn Dry Mode off.</li><li><strong>Ask your agent:</strong> &quot;Is the AI hold on? Read policy.get_dry_mode.&quot; The agent cannot release the hold.</li><li><strong>MCP or CLI:</strong> a person runs <code>policy.dry_mode.ai_hold.set</code> with <code>{&quot;holdAiCalls&quot;: false}</code>.</li></ul>
+<p><strong>Who can do it:</strong> owner or admin, signed in as a person. Never an agent.</p>
+<aside class="callout callout-warning" role="note" aria-label="Warning"><p class="callout-title">Warning</p><p>Releasing the hold lets prompts and the data they refer to reach your AI provider. Spend caps and privacy rules still apply, and external sends stay held. Embeddings and search indexing are outside the hold.</p></aside>
+<aside class="callout callout-changed" role="note" aria-label="From 0.3.2"><p class="callout-title">From 0.3.2</p><p>The AI hold is new. In 0.3.1, Dry Mode did not hold AI calls.</p></aside>
+<h3 id="field-backfill-did-not-run">field.backfill did not run: AI calls are held<a class="anchor" href="#field-backfill-did-not-run" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>field.backfill did not run: AI calls are held while Dry Mode is on (the AI hold). Nothing was sent to a provider.</code></p>
+<p>Also: <code>field.backfill for &quot;&lt;field&gt;&quot; on &lt;type&gt; did not run: ...</code>, with code <code>POLICY_DENIED</code> and reason <code>ai_hold</code>.</p>
+<p><strong>Why:</strong> AI field fill has no plain fallback, so it is refused before anything is queued.</p>
+<p><strong>Fix it:</strong> as in the entry above. Release the AI hold, or turn Dry Mode off, then run the fill again.</p>
+<p><strong>Who can do it:</strong> owner or admin, signed in as a person.</p>
+<aside class="callout callout-changed" role="note" aria-label="From 0.3.2"><p class="callout-title">From 0.3.2</p><p>New. In 0.3.1 AI field fill ran under Dry Mode.</p></aside>
+<h3 id="dry-mode-on-ai-call-held">Dry Mode is on, so the AI call was held<a class="anchor" href="#dry-mode-on-ai-call-held" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>Dry Mode is on, so the AI call was held and nothing was spent. An owner or admin can turn Dry Mode off, or let AI calls run under Dry Mode, in Settings &gt; Safety.</code></p>
+<p>Also: <code>This engine is still in dry mode, so the AI call was held and nothing was spent. An owner or admin can set the engine live in Settings &gt; Safety.</code></p>
+<p><strong>Why:</strong> an AI draft or AI step ran while Dry Mode, or the engine's own dry mode, holds it.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> Settings &gt; Safety. Turn Dry Mode off, or let AI calls run under Dry Mode. For the engine variant, set the engine live in Settings &gt; Safety &gt; Engines.</li><li><strong>Ask your agent:</strong> &quot;Which switch holds this AI call? Read policy.dry_status.&quot;</li><li><strong>MCP or CLI:</strong> a person runs <code>policy.dry_mode.ai_hold.set</code> or <code>policy.engine_modes.set</code>.</li></ul>
+<p><strong>Who can do it:</strong> owner or admin, signed in as a person.</p>
+<h2 id="approvals">Approvals<a class="anchor" href="#approvals" aria-label="Link to this section"></a></h2>
+<p>Who approves depends on one setting, <strong>Who can approve changes</strong> in Settings &gt; Safety (<code>org.approval_policy.get</code>):</p>
+<ul><li><strong>A second person must approve</strong> (<code>second_person_required</code>, the default): the person who proposed a change, or whose agent proposed it, cannot approve or run it.</li><li><strong>I can approve my own changes</strong> (<code>self_approval_allowed</code>): an owner or admin signed in as a person approves, signs and runs their own changes and their agents' proposals.</li></ul>
+<p>Only an owner or admin signed in as a person changes it. An agent never approves on its own. In a one-person organization the owner can give one named agent a limited, revocable right to approve internal changes (<code>approval.solo_grant.create</code>): internal effects only, never a send, never its own proposals, never safety, access or money settings.</p>
+<h3 id="own-agent-different-person">An action proposed by your own agent must be approved by a different person<a class="anchor" href="#own-agent-different-person" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>An action proposed by your own agent must be approved by a different person</code></p>
+<p>Also: <code>An action cannot be approved by the identity that proposed it</code></p>
+<p><strong>Why:</strong> your organization uses &quot;A second person must approve&quot;. You proposed the change, or your agent proposed it for you.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> another owner or admin approves in Approvals. If you work alone, open Settings &gt; Safety &gt; Who can approve changes and choose &quot;I can approve my own changes&quot;, then approve and run it.</li><li><strong>Ask your agent:</strong> &quot;Ask the owners to let me approve my own changes.&quot; The agent records a request with <code>org.approval_policy.request_change</code>. Nothing changes until an owner or admin confirms it in Settings &gt; Safety.</li><li><strong>MCP or CLI:</strong> a person runs <code>org.approval_policy.set</code> with <code>{&quot;policy&quot;: &quot;self_approval_allowed&quot;}</code> from their own signed-in session, or a second owner or admin approves (<code>gtm member add --email approver@example.com --password &lt;password&gt; --role admin</code> adds one).</li></ul>
+<p><strong>Who can do it:</strong> owner or admin, signed in as a person.</p>
+<h3 id="only-member-second-person">You are the only member and a second person must approve every change<a class="anchor" href="#only-member-second-person" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>You are the only member and a second person must approve every change, so your own changes cannot be approved. Choose &quot;I can approve my own changes&quot; in Settings &gt; Safety, or add a second owner or admin (gtm member add).</code></p>
+<p><strong>Why:</strong> a one-person organization still uses the team setting. Nothing can be approved.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> Settings &gt; Safety &gt; Who can approve changes &gt; &quot;I can approve my own changes&quot;.</li><li><strong>Ask your agent:</strong> &quot;Request self-approval for this organization.&quot; It records the request only.</li><li><strong>MCP or CLI:</strong> a person runs <code>org.approval_policy.set</code> with <code>{&quot;policy&quot;: &quot;self_approval_allowed&quot;}</code>. Or add a second owner or admin with <code>gtm member add</code>.</li></ul>
+<p><strong>Who can do it:</strong> owner or admin, signed in as a person.</p>
+<h3 id="only-owner-admin-person-approval-policy">Only an owner or admin signed in as a person can change who approves changes<a class="anchor" href="#only-owner-admin-person-approval-policy" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>Only an owner or admin signed in as a person can change who approves changes. An agent, a service, an API key or an automation cannot.</code></p>
+<p><strong>Why:</strong> an agent key, API key or automation called <code>org.approval_policy.set</code>. This setting decides who may approve, so only a person changes it.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> Settings &gt; Safety &gt; Who can approve changes.</li><li><strong>Ask your agent:</strong> &quot;Record a request to change who approves.&quot; (<code>org.approval_policy.request_change</code>). The answer reads &quot;Asked. An owner or admin must confirm it in Settings &gt; Safety; nothing has changed yet.&quot;</li><li><strong>MCP or CLI:</strong> call <code>org.approval_policy.set</code> from your own signed-in session, not with an agent key.</li></ul>
+<p><strong>Who can do it:</strong> owner or admin, signed in as a person.</p>
+<h3 id="agent-cannot-approve">An agent principal cannot approve or reject an action approval<a class="anchor" href="#agent-cannot-approve" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>An agent principal cannot approve or reject an action approval -- only a human can</code></p>
+<p>Also: <code>Operation &quot;&lt;operation&gt;&quot; can only be performed by a human</code></p>
+<p><strong>Why:</strong> your coding agent tried to approve, reject, execute, sign, or change its own authority.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> a person opens Approvals (or Needs a human) and decides.</li><li><strong>Ask your agent:</strong> &quot;Give me the approval id and the link.&quot; The agent reports and stops.</li><li><strong>MCP or CLI:</strong> a person runs the step from their own session.</li></ul>
+<p><strong>Who can do it:</strong> an owner or admin, signed in as a person.</p>
+<h3 id="role-does-not-hold-action-approve">Role does not hold action.approve<a class="anchor" href="#role-does-not-hold-action-approve" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>Role &quot;member&quot; does not hold action.approve</code></p>
+<p><strong>Why:</strong> only owners and admins approve.</p>
+<p><strong>Fix it:</strong> ask an owner or admin. In the console they see the approval in Approvals. Roles are managed in Settings &gt; Members.</p>
+<p><strong>Who can do it:</strong> owner or admin.</p>
+<h3 id="approval-expired">This approval expired<a class="anchor" href="#approval-expired" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>This approval expired. Archive it, or ask the proposer to propose again.</code></p>
+<p>Over MCP or REST: <code>ActionApproval has expired</code> (code <code>CONFLICT</code>).</p>
+<p><strong>Why:</strong> a proposal waits 7 days. After that it cannot be approved or run.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> archive it in Approvals, then propose the change again.</li><li><strong>Ask your agent:</strong> &quot;Propose this change again.&quot;</li><li><strong>MCP or CLI:</strong> run the proposing operation again.</li></ul>
+<p><strong>Who can do it:</strong> whoever proposed it proposes again. A person approves.</p>
+<h3 id="approved-but-nothing-ran">Approved, but nothing ran<a class="anchor" href="#approved-but-nothing-ran" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>Approved, but &lt;cause&gt;, so running it now would only make a draft and nothing would be done.</code></p>
+<p><strong>What you see:</strong> an approved action that never started.</p>
+<p><strong>Why:</strong> approving never runs an action by itself. <code>runtime.get_approval</code> returns <code>execution.reason</code>:</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Reason, What to do"><table><thead><tr><th scope="col">Reason</th><th scope="col">What to do</th></tr></thead><tbody><tr><td><code>needs_person_to_execute</code></td><td>A person opens the approval and clicks Execute.</td></tr><tr><td><code>blocked_by_dry_mode</code></td><td>A dry switch holds it. Read <code>policy.dry_status</code> and change the switch it names.</td></tr><tr><td><code>distinct_executor_required</code></td><td>Under &quot;A second person must approve&quot;, the approver or another owner or admin runs it, not the proposer.</td></tr><tr><td><code>self_approval_needs_signed_in_person</code></td><td>Run it while signed in as yourself, not with an API key or a flow.</td></tr><tr><td><code>agent_cannot_execute</code></td><td>An agent never runs it. A person does.</td></tr></tbody></table></div>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> Approvals &gt; open the approval &gt; Execute, while signed in as yourself.</li><li><strong>Ask your agent:</strong> &quot;Why did approval <code>&lt;id&gt;</code> not run? Read runtime.get_approval.&quot;</li><li><strong>MCP or CLI:</strong> a person runs <code>runtime.execute_approval</code>.</li></ul>
+<p><strong>Who can do it:</strong> an owner or admin, signed in as a person.</p>
+<h2 id="outreach-and-sending">Outreach and sending<a class="anchor" href="#outreach-and-sending" aria-label="Link to this section"></a></h2>
+<p>A send goes out only when all of these hold: organization Dry Mode is off, the Outreach engine is live, the send has an activated lane with a mailbox, the draft passes its checks, and a person approved it. The <a href="faq.html#why-was-nothing-sent">FAQ</a> walks through them in order.</p>
+<h3 id="draft-not-fit-to-send">This draft is not fit to send<a class="anchor" href="#draft-not-fit-to-send" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>this draft is not fit to send -- &lt;reason&gt;; &lt;reason&gt;</code></p>
+<p>Code <code>VALIDATION_FAILED</code>, with <code>blocked_draft_hygiene</code> in the details.</p>
+<p><strong>Why:</strong> the draft is checked when its send is proposed. These problems block it:</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Reason starts with, What it means"><table><thead><tr><th scope="col">Reason starts with</th><th scope="col">What it means</th></tr></thead><tbody><tr><td><code>the &lt;field&gt; contains placeholder or internal text</code></td><td>Template or note text would be sent as written.</td></tr><tr><td><code>the &lt;field&gt; still contains an unfilled merge token</code></td><td>A merge field was left unfilled.</td></tr><tr><td><code>the &lt;field&gt; has doubled or stray punctuation</code></td><td>A sign of a broken template substitution.</td></tr><tr><td><code>the company name &quot;&lt;company&gt;&quot; is written &quot;&lt;name&gt;&quot; at the start of a sentence</code></td><td>A lowercase company name starts a sentence.</td></tr><tr><td><code>the &lt;field&gt; states something about the recipient's own Google position</code></td><td>A claim with no finding attached to the draft.</td></tr><tr><td><code>the &lt;field&gt; opens with a generic line</code></td><td>A fake personal opener that names no fact.</td></tr><tr><td><code>the &lt;field&gt; promises an outcome</code></td><td>The draft promises a result. Describe the process or a checkable finding.</td></tr><tr><td><code>the greeting says &quot;&lt;name&gt;&quot; but the recipient is &quot;&lt;name&gt;&quot;</code></td><td>The greeting names someone else.</td></tr><tr><td><code>the body has a sentence that cannot be read as written</code></td><td>A broken sentence.</td></tr><tr><td><code>the body is &lt;n&gt; words: a first message over 200 words is not read</code></td><td>Too long. From 121 to 200 words it is only a warning.</td></tr></tbody></table></div>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> Outreach &gt; held drafts. Open the draft, read the reasons, edit it, or regenerate it. Owners and admins can discard flagged drafts in bulk from the Approve lane (&quot;Drafts that need a fix&quot;).</li><li><strong>Ask your agent:</strong> &quot;Fix the held drafts that need a fix.&quot; The agent can edit a draft (<code>outreach.edit_draft</code>) or write it again (<code>outreach.draft_personalized_message</code>). It cannot approve the send.</li><li><strong>MCP or CLI:</strong> <code>outreach.lint_drafts</code> lists held drafts with their problems. Then <code>outreach.edit_draft</code>, and propose the send again.</li></ul>
+<p><strong>Who can do it:</strong> any member with the operate scope edits a draft. A person approves the send.</p>
+<aside class="callout callout-note" role="note" aria-label="Note"><p class="callout-title">Note</p><p>The &quot;Needs a fix&quot; badge in the console shows the template problems (placeholder text, merge tokens, punctuation, company name, Google claim) and queue problems (empty body, a greeting only, an archived recipient or one with no address, several open drafts for one person). The other problems in the table appear when the send is proposed. The check is a best-effort lint: it misses rephrasings, other languages and facts that are simply wrong. A person still reads every send.</p></aside>
+<aside class="callout callout-changed" role="note" aria-label="From 0.3.2"><p class="callout-title">From 0.3.2</p><p>These checks are new. In 0.3.1 such drafts could be proposed and approved.</p></aside>
+<h3 id="draft-breaks-brand-safety">This draft breaks the brand's safety rules<a class="anchor" href="#draft-breaks-brand-safety" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>this draft breaks the brand's safety rules -- &lt;violations&gt;</code></p>
+<p><code>&lt;violations&gt;</code> lists items such as <code>[forbidden claim] &quot;&lt;phrase&gt;&quot; in &lt;field&gt;</code>, <code>[avoid word] &quot;&lt;phrase&gt;&quot; in &lt;field&gt;</code> or <code>[missing line] &lt;label&gt;</code>.</p>
+<p><strong>Why:</strong> the draft makes a claim your brand forbids, uses a word to avoid, or misses a line your brand voice requires (a sender identity line or an unsubscribe line, per channel). Checked when the send is proposed and again when it runs.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> edit or regenerate the draft. The rules are on Settings &gt; Brand &amp; compliance &gt; Brand safety.</li><li><strong>Ask your agent:</strong> &quot;Rewrite this draft to follow the brand rules. Read brand.get first.&quot;</li><li><strong>MCP or CLI:</strong> <code>brand.get</code> shows the rules. <code>outreach.edit_draft</code> fixes the draft. An owner or admin changes the rules with <code>brand.set</code>.</li></ul>
+<p><strong>Who can do it:</strong> any member with the operate scope edits a draft. Only an owner or admin, signed in as a person, changes the rules.</p>
+<aside class="callout callout-changed" role="note" aria-label="From 0.3.2"><p class="callout-title">From 0.3.2</p><p>Required lines (<code>[missing line]</code>) are new.</p></aside>
+<h3 id="contact-already-has-open-draft">The contact already has an open draft<a class="anchor" href="#contact-already-has-open-draft" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>&quot;&lt;contact&gt;&quot; already has an open draft email message in this sequence (&lt;message id&gt;) -- cancel or send that one before drafting another</code></p>
+<p><strong>Why:</strong> one person gets at most one open draft per sequence and channel, so two drafts cannot both go out.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> open the first draft. Edit it, send it, or discard it.</li><li><strong>Ask your agent:</strong> &quot;Edit the existing draft instead of writing a new one.&quot;</li><li><strong>MCP or CLI:</strong> edit the first draft (<code>outreach.edit_draft</code>), or discard it, then draft again.</li></ul>
+<p><strong>Who can do it:</strong> any member with the operate scope.</p>
+<aside class="callout callout-changed" role="note" aria-label="From 0.3.2"><p class="callout-title">From 0.3.2</p><p>New.</p></aside>
+<h3 id="no-ai-model-draft-cannot-be-written">No AI model is connected, so this draft cannot be written<a class="anchor" href="#no-ai-model-draft-cannot-be-written" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>No AI model is connected, so this draft cannot be written: a message is never built from the goal text.</code></p>
+<p><strong>Why:</strong> a personalised draft needs an AI model. GTM OS no longer builds one from the play's goal text.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> Integrations &gt; Agents: add an AI model key, or turn on &quot;Use a subscription (no API key)&quot;. The message's own hint may still name an older page: the model keys are on Integrations &gt; Agents.</li><li><strong>Ask your agent:</strong> &quot;Is an AI model connected? Read model.status.&quot;</li><li><strong>MCP or CLI:</strong> <code>model.status</code>. Or write the message yourself with a template: a one-to-many tier with a template needs no model.</li></ul>
+<p><strong>Who can do it:</strong> owner or admin adds the key.</p>
+<aside class="callout callout-changed" role="note" aria-label="From 0.3.2"><p class="callout-title">From 0.3.2</p><p>New. In 0.3.1 a draft could be built from the play's goal text.</p></aside>
+<h3 id="refusing-an-un-laned-send">Refusing an un-laned send<a class="anchor" href="#refusing-an-un-laned-send" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>refusing an un-laned email send: no sending lane is bound to message &quot;&lt;id&gt;&quot;, so consent, suppression, caps, open-deal, reply-stop and unsubscribe would not run.</code></p>
+<p>Code <code>FORBIDDEN</code>, check <code>lane_required</code>.</p>
+<p><strong>Why:</strong> every send needs an activated lane. The lane carries the consent, suppression, caps and unsubscribe rules.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> set a lane on the sequence, then propose the send again.</li><li><strong>Ask your agent:</strong> &quot;Bind this send to the primary email lane.&quot; The agent passes <code>laneKey</code> and <code>environmentId</code> to <code>outreach.send_message</code>, or sets the lane on the sequence.</li><li><strong>MCP or CLI:</strong> activate the lane first with <code>gtm lane activate &lt;laneKey&gt; --env &lt;env&gt;</code>. It proposes the activation. A different person approves it.</li></ul>
+<p><strong>Who can do it:</strong> anyone with the build scope proposes the activation. A person approves.</p>
+<h3 id="email-sends-require-a-bound-mailbox">Email sends require a bound mailbox<a class="anchor" href="#email-sends-require-a-bound-mailbox" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>email sends require a bound mailbox so warm-up and per-mailbox daily caps can be enforced</code></p>
+<p>Also: <code>mailbox &quot;&lt;mailbox&gt;&quot; has reached its warm-up daily send cap</code>.</p>
+<p><strong>Why:</strong> an email send needs a connected mailbox, so warm-up and the daily cap per mailbox apply. A mailbox that reached its cap waits for the next day.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> connect a Gmail or Microsoft 365 mailbox with sending turned on in Settings &gt; Connected accounts, and bind it to the lane or the send. For the cap: wait, or add mailboxes.</li><li><strong>Ask your agent:</strong> &quot;Which mailbox is bound to this lane?&quot;</li><li><strong>MCP or CLI:</strong> bind <code>mailbox</code> on the sequence lane or on the send.</li></ul>
+<p><strong>Who can do it:</strong> an owner or admin connects the mailbox. Do not raise caps to skip warm-up.</p>
+<h3 id="lane-has-no-sender-postal-address">The email lane has no sender postal address<a class="anchor" href="#lane-has-no-sender-postal-address" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>email lane &quot;&lt;laneKey&gt;&quot; has no sender postal address: a live email send must carry one in its footer (anti-spam law), so this send is refused</code></p>
+<p>Code <code>FORBIDDEN</code>, check <code>sender_address_required</code>.</p>
+<p><strong>Why:</strong> a live email must carry the sender's postal address in its footer.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> approve the sender postal address on the consent card in Setup.</li><li><strong>Ask your agent:</strong> &quot;Propose the lane again with the sender postal address.&quot; The agent proposes the lane with <code>senderPhysicalAddress</code> (<code>definition.lane</code>).</li><li><strong>MCP or CLI:</strong> propose the lane with <code>senderPhysicalAddress</code>, then a person signs and promotes it.</li></ul>
+<p><strong>Who can do it:</strong> a person approves the consent card, or signs the lane.</p>
+<aside class="callout callout-changed" role="note" aria-label="From 0.3.2"><p class="callout-title">From 0.3.2</p><p>Re-applying a blueprint keeps the stored address, and the consent card can be reached after setup.</p></aside>
+<h3 id="lane-activation-refused-spf-dkim-dmarc">Lane activation refused: the sending domain does not pass SPF/DKIM/DMARC<a class="anchor" href="#lane-activation-refused-spf-dkim-dmarc" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>lane activation refused: sending domain &quot;&lt;domain&gt;&quot; does not pass SPF/DKIM/DMARC -- spf=&lt;result&gt; (&lt;reason&gt;); dkim=&lt;result&gt;; dmarc=&lt;result&gt;; a prod-class env requires an explicit pass</code></p>
+<p><strong>Why:</strong> in <code>prod</code>, a lane with a <code>sendingDomain</code> activates only when SPF, DKIM and DMARC all pass on real DNS. A result that cannot be read counts as a failure. In <code>dev</code> and <code>staging</code> it is only a warning (<code>domainAuth.warning</code>).</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> fix the DNS records at your domain host, then activate the lane again.</li><li><strong>Ask your agent:</strong> &quot;Activate the lane again and show me the domainAuth result.&quot;</li><li><strong>MCP or CLI:</strong> <code>gtm lane activate &lt;laneKey&gt; --env &lt;env&gt; --json</code> shows each leg. Pass <code>dkimSelector</code> on <code>lane.activate</code> when your provider uses its own selector (Resend uses <code>resend</code>).</li></ul>
+<p><strong>Who can do it:</strong> whoever manages the domain's DNS fixes the records. Anyone with the build scope proposes the activation. A person approves it.</p>
+<h3 id="held-until-send-window-opens">Held, nothing was done yet: held until the send window opens<a class="anchor" href="#held-until-send-window-opens" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>Held, nothing was done yet: The sequence step's send window for the recipient (&lt;time zone&gt;) is &lt;window&gt;. Held until it opens. It runs when the hold ends (&lt;time&gt;).</code></p>
+<p><strong>Why:</strong> quiet hours or the step's send window apply in the recipient's local time. The send waits. It is not dropped.</p>
+<p><strong>Fix it:</strong> wait, or change the step's send window or the quiet hours in the guardrails. If the message says the window &quot;never overlaps the quiet hours&quot;, the step can never be sent until you change one of them.</p>
+<p><strong>Who can do it:</strong> an owner or admin changes guardrails.</p>
+<h2 id="crm-sync-and-stage-maps">CRM sync and stage maps<a class="anchor" href="#crm-sync-and-stage-maps" aria-label="Link to this section"></a></h2>
+<h3 id="records-held-on-unmapped-stage-values">Records held on unmapped stage values<a class="anchor" href="#records-held-on-unmapped-stage-values" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>&lt;n&gt; record(s) held on &lt;v&gt; unmapped stage value(s) -- map them in Settings &gt; Journeys</code></p>
+<p>Also: the &quot;Held&quot; column in Data health, and <code>&lt;n&gt; record(s) are held because their stage value is not mapped yet.</code></p>
+<p><strong>What you see:</strong> deals or companies from your CRM do not appear, revenue and funnel numbers stay empty.</p>
+<p><strong>Why:</strong> a CRM stage value (for example a HubSpot pipeline stage id) that no stage map entry covers is held for a person to decide. It is never guessed. A record already in GTM OS keeps its previous stage. A new one is created on the next sync after its value is mapped.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> Settings &gt; Journeys &gt; Stage maps. Map each value that &quot;Needs you&quot; to a journey stage, or ignore it. &quot;Guess for me&quot; suggests stages without a model.</li><li><strong>Ask your agent:</strong> &quot;List the unmapped stage values and suggest a stage for each.&quot; The agent reads <code>stage_map.unmapped</code> and <code>stage_map.suggest</code>. Its <code>stage_map.set</code> becomes a proposal that a person approves.</li><li><strong>MCP or CLI:</strong> <code>stage_map.unmapped</code>, <code>stage_map.suggest</code>, then <code>stage_map.set</code> with entries of <code>{field, value, journey, stage}</code> or <code>{field, value, ignore: true}</code>. A person's call publishes the map signed. The map's key is <code>&lt;system&gt;.&lt;account|contact|deal&gt;</code>, for example <code>hubspot.deal</code>.</li></ul>
+<p><strong>Who can do it:</strong> owner or admin decides. An agent with the build scope proposes.</p>
+<aside class="callout callout-note" role="note" aria-label="Note"><p class="callout-title">Note</p><p>&quot;Guess with the model&quot; (<code>stage_map.ai_suggest</code>) is held while the AI hold is on. It then returns the plain guesses and says the model was not used.</p></aside>
+<h3 id="preview-first-crm-sync">Preview what the first CRM sync will do<a class="anchor" href="#preview-first-crm-sync" aria-label="Link to this section"></a></h3>
+<p><strong>What you see:</strong> you are about to run the first HubSpot sync and want to know what it will create.</p>
+<p><strong>Why:</strong> the first sync creates companies, people and deals, and can merge rows into accounts you already have.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Ask your agent:</strong> &quot;Preview the first CRM sync with crm.sync_preview.&quot;</li><li><strong>MCP or CLI:</strong> <code>crm.sync_preview</code>. It reads your CRM with read tools only and writes nothing. It returns how many rows would be created, merged by domain or name, or skipped, how new companies would be classed (prospect, customer, other, your own company), and a warning for rows on a free-mail domain.</li></ul>
+<p><strong>Who can do it:</strong> owner, admin or builder. An agent key needs the connection.manage scope and the CRM app grant.</p>
+<aside class="callout callout-changed" role="note" aria-label="From 0.3.2"><p class="callout-title">From 0.3.2</p><p>New. A HubSpot import now makes a company a prospect only with evidence (a deal, a lifecycle stage past lead, a lead a person created, or an assigned owner). Other new companies are &quot;other&quot;. Your own company is created as other. Existing accounts are never changed.</p></aside>
+<h3 id="archived-in-gtm-os">Archived in GTM OS<a class="anchor" href="#archived-in-gtm-os" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>&lt;object&gt;: &lt;n&gt; read, &lt;m&gt; mirrored (&lt;a&gt; new, &lt;b&gt; updated, &lt;c&gt; already up to date), &lt;k&gt; not mirrored (&lt;x&gt; archived in GTM OS, so hidden and not counted in Data health; ...)</code></p>
+<p>Also: <code>Last sync &lt;time&gt;: &lt;status&gt;, &lt;n&gt; rows read (&lt;x&gt; archived in GTM OS), &lt;w&gt; warnings.</code></p>
+<p><strong>Why:</strong> a person archived those records in GTM OS. The sync does not bring them back, and Data health does not count them, so completeness reads lower than what the CRM holds.</p>
+<p><strong>Fix it:</strong> restore a record in GTM OS if you want it mirrored again. Otherwise nothing is wrong.</p>
+<p><strong>Who can do it:</strong> any member who may edit the record.</p>
+<aside class="callout callout-changed" role="note" aria-label="From 0.3.2"><p class="callout-title">From 0.3.2</p><p>Archived records are counted on their own. In 0.3.1 they were counted as &quot;unchanged&quot;.</p></aside>
+<h3 id="change-crm-sync-schedule">Change how often the CRM syncs<a class="anchor" href="#change-crm-sync-schedule" aria-label="Link to this section"></a></h3>
+<p><strong>What you see:</strong> the CRM app's Data tab, section Sync, control &quot;How often&quot;: &quot;Every 15 minutes&quot;, &quot;Every hour&quot;, &quot;Every 6 hours&quot;, &quot;Every 12 hours&quot;, &quot;Every day&quot;, &quot;Every week&quot;, &quot;Custom (minutes)&quot; or &quot;Off (only Sync now)&quot;.</p>
+<p><strong>Why:</strong> the default is every 6 hours. A shorter interval makes more calls to your CRM provider.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> the CRM app page &gt; Data &gt; Sync &gt; How often.</li><li><strong>Ask your agent:</strong> &quot;Make the CRM sync less frequent.&quot; An agent may only make it less frequent or turn it off.</li><li><strong>MCP or CLI:</strong> <code>crm.sync_schedule.set</code> with one of <code>intervalMinutes</code> (15 to 10080), <code>off: true</code> or <code>reset: true</code>.</li></ul>
+<p><strong>Who can do it:</strong> owner or admin. An agent asking for a shorter interval, or to turn it back on, is refused: &quot;An agent may make the scheduled sync less frequent or turn it off, but not make it more frequent or turn it on: that uses more of the provider's calls.&quot;</p>
+<h3 id="accounts-from-mailbox-senders">Accounts created from mailbox senders<a class="anchor" href="#accounts-from-mailbox-senders" aria-label="Link to this section"></a></h3>
+<p><strong>What you see:</strong> companies you never sold to (vendors, newsletters, notification senders) show up as prospects and get scored.</p>
+<p><strong>Why:</strong> when a person turns on &quot;create contacts from new correspondents&quot; for their mailbox sync, GTM OS creates a company for each new sender domain that is not free mail. Those companies start as prospects.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> open the company, Overview, field Status, and set it to Other. For many at once: Companies, select them, Actions &gt; Set status.</li><li><strong>Ask your agent:</strong> &quot;Mark these sender companies as other.&quot; The agent's <code>canon.edit</code> becomes a proposal.</li><li><strong>MCP or CLI:</strong> <code>canon.edit</code> with <code>values.relationshipStatus</code> set to <code>other</code>.</li></ul>
+<p><strong>Who can do it:</strong> any member who may edit companies. Only the mailbox owner changes their own mailbox sync settings. An agent is refused: &quot;An agent cannot change a person's mailbox sync settings (mailSync, calendarSync, autoCreateContacts).&quot;</p>
+<h3 id="no-data-source-connected-yet">No data source has been connected yet<a class="anchor" href="#no-data-source-connected-yet" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>No data source has been connected yet.</code></p>
+<p><strong>What you see:</strong> an item on the first-win checklist stays open although your CRM is connected.</p>
+<p><strong>Why:</strong> in 0.3.1 the checklist counted only a connection created through the older connection flow. A CRM connected through Integrations &gt; Apps did not count.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> check Integrations &gt; Apps: the CRM app should show an active account. Run Sync now on its Data tab.</li><li><strong>Ask your agent:</strong> &quot;Read sources.coverage and onboarding.first_win.&quot;</li><li><strong>MCP or CLI:</strong> <code>sources.coverage</code> lists each source with <code>connected</code>, record count and last sync.</li></ul>
+<p><strong>Who can do it:</strong> owner or admin connects apps.</p>
+<aside class="callout callout-changed" role="note" aria-label="From 0.3.2"><p class="callout-title">From 0.3.2</p><p>An active Integrations account or connection of a data-source app counts as connected. The checklist is computed live from events and from what is actually there.</p></aside>
+<h2 id="signals">Signals<a class="anchor" href="#signals" aria-label="Link to this section"></a></h2>
+<h3 id="new-signals-do-not-count">My new signals do not count<a class="anchor" href="#new-signals-do-not-count" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>Held for review: it does not count toward scores and sellers do not see it until it is verified.</code></p>
+<p><strong>What you see:</strong> a scan or a recorded signal succeeded, but scores did not move and sellers see nothing.</p>
+<p><strong>Why:</strong> a new organization starts with the verification gate set to Strict. Under Strict, only verified signals count toward scores and reach sellers (hot list, lead queue, outreach drafts, routing, alerts, plays). A scan creates unverified signals. Verifying is a person's decision.</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Gate, What counts"><table><thead><tr><th scope="col">Gate</th><th scope="col">What counts</th></tr></thead><tbody><tr><td>Off</td><td>Every signal counts and reaches sellers when recorded.</td></tr><tr><td>Hide from sellers</td><td>Unverified signals count toward scores but never reach a seller until verified.</td></tr><tr><td>Strict</td><td>Only verified signals count and reach sellers.</td></tr></tbody></table></div>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> Signals &gt; Review (<code>/org/&lt;orgId&gt;/signals?view=review</code>). Read the evidence, then Verify or Dispute (a dispute needs a reason). The gate is in the Signals dock, Settings, &quot;Verification gate&quot;.</li><li><strong>Ask your agent:</strong> &quot;List the signals waiting for review and summarize the evidence.&quot; The agent reads <code>signals.review_queue</code>. It cannot verify.</li><li><strong>MCP or CLI:</strong> a person runs <code>signals.verify</code> with <code>signalIds</code> (up to 500) and <code>action</code> <code>verify</code> or <code>dispute</code>. There is no <code>gtm</code> CLI command to verify.</li></ul>
+<p><strong>Who can do it:</strong> any person who is a member verifies. Only an owner or admin changes the gate (<code>signals.settings.set</code>).</p>
+<aside class="callout callout-note" role="note" aria-label="Note"><p class="callout-title">Note</p><p>A bulk verify skips web signals flagged low relevance (the result does not mention the account). Verify those one at a time, or pass <code>includeLowRelevance: true</code> to <code>signals.verify</code>.</p></aside>
+<aside class="callout callout-changed" role="note" aria-label="From 0.3.2"><p class="callout-title">From 0.3.2</p><p>Unverified signals are visible in <code>signals.feed</code> and <code>signals.review_queue</code> for agents and people alike, marked <code>sellerVisible: false</code> and <code>countsInScore: false</code>. In 0.3.1 an agent saw an empty feed under Strict: use the console Review view there.</p></aside>
+<h3 id="signals-verify-human-only">Operation signals.verify can only be performed by a human<a class="anchor" href="#signals-verify-human-only" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>Operation &quot;signals.verify&quot; can only be performed by a human</code></p>
+<p>Also: <code>Only a human can verify or dispute a signal.</code></p>
+<p><strong>Why:</strong> your coding agent tried to verify. Verifying decides what counts toward scores and what sellers see.</p>
+<p><strong>Fix it:</strong> a person verifies in Signals &gt; Review. Ask your agent for the list and the evidence, then decide yourself.</p>
+<p><strong>Who can do it:</strong> a person. In a one-person organization the owner can give one named agent a broad, limited right that covers verifying (<code>approval.solo_grant.create</code>).</p>
+<h3 id="record-a-signal-date-refused">Record a signal: the date is refused<a class="anchor" href="#record-a-signal-date-refused" aria-label="Link to this section"></a></h3>
+<p><strong>Message (form):</strong> <code>That is not a real date. Pick a day from the calendar.</code> / <code>That date is before 1990. Give the day it happened.</code> / <code>That date is in the future. Give the day it happened, not a day to come.</code></p>
+<p><strong>Message (operation):</strong> <code>signal.occurredAt is not a valid date: &lt;value&gt;</code>, <code>signal.occurredAt is before 1990-01-01 (&lt;date&gt;); give the date the event happened</code>, <code>signal.occurredAt is in the future (&lt;date&gt;); give the date the event happened</code></p>
+<p><strong>Why:</strong> every signal needs the real day the event happened: a valid date, not before 1990-01-01, and not more than 24 hours ahead.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> Signals &gt; &quot;Record a signal&quot;. Fill Company, What kind of signal, What happened, Date it happened and, if you have one, Source link. The form keeps what you typed after a refusal.</li><li><strong>Ask your agent:</strong> &quot;Record this signal with the date it happened.&quot; An agent records it unverified.</li><li><strong>MCP or CLI:</strong> <code>signals.record</code> with a valid <code>occurredAt</code>.</li></ul>
+<p><strong>Who can do it:</strong> any member, and agents. A recorded signal is saved unverified. Under Strict it does not count until a person verifies it.</p>
+<aside class="callout callout-changed" role="note" aria-label="From 0.3.2"><p class="callout-title">From 0.3.2</p><p>The form and the date rule are new. In 0.3.1 <code>signals.record</code> dropped an unreadable date without a word.</p></aside>
+<h3 id="web-research-not-connected">Web research is not connected, so nothing was scanned<a class="anchor" href="#web-research-not-connected" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>Web research is not connected, so nothing was scanned and no sample data was saved. Connect looot in Settings &gt; Connections to scan for signals.</code></p>
+<p><strong>Why:</strong> the signal scan uses the looot data provider and finds no key for your organization.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> Integrations &gt; Other &gt; Looot card: paste your organization's looot key and click Test. The message names an older page: the key goes on Integrations &gt; Other.</li><li><strong>Ask your agent:</strong> &quot;Test the looot connection and tell me which key real calls use.&quot; From 0.3.2 the agent can run <code>connections.test</code> itself when its key holds connection.manage.</li><li><strong>MCP or CLI:</strong> <code>connections.test</code> returns <code>resolver</code>: which key a real call uses (console connection, instance .env or missing) and whether it is usable.</li></ul>
+<p><strong>Who can do it:</strong> owner or admin adds the key.</p>
+<aside class="callout callout-changed" role="note" aria-label="From 0.3.2"><p class="callout-title">From 0.3.2</p><p>A key saved in the console works at once for the scan, enrichment and the worker, with no restart. In 0.3.1 the scan read only the instance key: set <code>LOOOT_TOKEN</code> in the instance <code>.env</code> as well as saving the console connection, then recreate the api, worker and mcp containers (<code>docker compose up -d</code>).</p></aside>
+<h3 id="signal-scan-accounts-and-cap">Signal scan: accounts scanned, cost and the spend cap<a class="anchor" href="#signal-scan-accounts-and-cap" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>signal scan: &lt;a&gt;/&lt;b&gt; accounts, &lt;n&gt; new signals, $&lt;spent&gt; of $&lt;cap&gt;; &lt;x&gt; of &lt;N&gt; accounts scanned, &lt;k&gt; skipped as scanned within the last 7 days</code></p>
+<p>When it stops: <code>signal scan STOPPED at the spend cap after &lt;a&gt;/&lt;b&gt; accounts</code>, and an alert &quot;Daily signal scan stopped at its spend cap&quot; with <code>Raise signals.scan.perRunCapUsd or the org looot budget to scan the remaining accounts.</code></p>
+<p><strong>Why:</strong> by default a run takes 10 accounts, spends at most $1, and skips accounts scanned in the last 7 days. Only accounts marked prospect are scanned by default. The least recently scanned go first, so the whole book is covered over several runs.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> Feature flags (<code>/org/&lt;orgId&gt;/flags</code>), flag <code>signals.scan</code>: change <code>maxAccounts</code> (1 to 500), <code>perRunCapUsd</code> (0 to 1000) or <code>freshnessDays</code> (0 turns the skip off) for the daily scan.</li><li><strong>Ask your agent:</strong> &quot;Start a signal scan for 25 accounts.&quot; The agent can call <code>signals.scan_now</code> only when its key holds the build scope and acts for an owner or admin.</li><li><strong>MCP or CLI:</strong> <code>signals.scan_now</code> with <code>maxAccounts</code> (1 to 500) for one run. An on-demand scan never spends more than $1, whatever the flag says. Read the result with <code>signals.scan_status</code>.</li></ul>
+<p><strong>Who can do it:</strong> owner or admin starts a scan now. Changing the flag needs the build scope.</p>
+<aside class="callout callout-warning" role="note" aria-label="Warning"><p class="callout-title">Warning</p><p>A scan spends looot credits. In Dry Mode <code>signals.scan_now</code> queues nothing: &quot;An on-demand scan would spend real looot credits, so nothing was queued.&quot;</p></aside>
+<aside class="callout callout-changed" role="note" aria-label="From 0.3.2"><p class="callout-title">From 0.3.2</p><p>Never-scanned and least recently scanned accounts go first, and <code>maxAccounts</code> on <code>signals.scan_now</code> is new. In 0.3.1 a second scan on the same day repeated the same 10 accounts.</p></aside>
+<h2 id="qualification-score">Qualification (Score)<a class="anchor" href="#qualification-score" aria-label="Link to this section"></a></h2>
+<h3 id="not-scored">Not scored: Score only considers prospect and customer accounts<a class="anchor" href="#not-scored" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>Not scored</code> with <code>Marked &lt;relationship&gt;</code> in the Companies list.</p>
+<p>Also: <code>The account is marked other, and Score only considers prospect and customer accounts. Mark it prospect or customer to score it.</code></p>
+<p>And above the ranked list: <code>&lt;n&gt; accounts are marked other and not scored.</code></p>
+<p><strong>Why:</strong> Qualification (the Score engine) scores only accounts marked prospect or customer. Accounts marked other, partner or former customer stay in your CRM but leave the rescan, tiers, ranked and hot lists and KPIs. A contact follows its companies: it is scored when it works at a prospect or customer account, or has no company.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> open the company, Overview, field Status, set Prospect or Customer. For many: Companies, select, Actions &gt; Set status. The note above the ranked list links to the accounts (&quot;See the accounts&quot;).</li><li><strong>Ask your agent:</strong> &quot;Mark these accounts as prospects.&quot; The agent's <code>canon.edit</code> becomes a proposal.</li><li><strong>MCP or CLI:</strong> <code>canon.edit</code> with <code>values.relationshipStatus</code> set to <code>prospect</code> or <code>customer</code>.</li></ul>
+<p><strong>Who can do it:</strong> any member who may edit companies.</p>
+<aside class="callout callout-changed" role="note" aria-label="From 0.3.2"><p class="callout-title">From 0.3.2</p><p>New. The account keeps its earlier score and gets it back when it is marked prospect again. The first rescan after the upgrade re-scores every scored account once.</p></aside>
+<h3 id="no-data-why-this-score">No data in Why this score<a class="anchor" href="#no-data-why-this-score" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>No data</code>, with <code>Nothing is recorded on this account for it. It earns nothing, and the real value is never guessed.</code></p>
+<p><strong>Why:</strong> the account has no value for that criterion. It earns no points. GTM OS never invents the value.</p>
+<p><strong>Fix it:</strong> fill the field (enrich the account, or edit it), then rescore. Ask your agent: &quot;Which criteria have no data for this account?&quot;</p>
+<p><strong>Who can do it:</strong> any member who may edit the account. Enrichment may spend credits.</p>
+<h2 id="enrichment-and-the-data-provider">Enrichment and the data provider<a class="anchor" href="#enrichment-and-the-data-provider" aria-label="Link to this section"></a></h2>
+<h3 id="enrichment-queued-as-run">Queued as a background run<a class="anchor" href="#enrichment-queued-as-run" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>Queued as run &lt;id&gt;. It runs in the background, one record at a time; the fills of each record are stored as soon as its lookups come back. Read progress with enrichment.list_runs { &quot;runId&quot;: &quot;&lt;id&gt;&quot; }.</code></p>
+<p>In the console: &quot;Run queued&quot;, then Recent runs shows &quot;<code>&lt;n&gt;</code> of <code>&lt;N&gt;</code>&quot;.</p>
+<p><strong>Why:</strong> an enrichment run over more than 2 records is a background job. A worker on the same version must be running.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> Enrichment &gt; Recent runs. If it stays Queued, check Settings &gt; Worker.</li><li><strong>Ask your agent:</strong> &quot;Read the progress of run <code>&lt;id&gt;</code>.&quot;</li><li><strong>MCP or CLI:</strong> <code>enrichment.list_runs</code> with <code>runId</code>.</li></ul>
+<p><strong>Who can do it:</strong> any member with the operate scope.</p>
+<aside class="callout callout-changed" role="note" aria-label="From 0.3.2"><p class="callout-title">From 0.3.2</p><p>New. In 0.3.1 a bulk run ran inside one request with a 30 second limit: a long run failed, its cost was booked and nothing was saved. On 0.3.1, enrich a handful of records at a time and check the run log.</p></aside>
+<h3 id="enrichment-already-running">An enrichment run for this record type is already running<a class="anchor" href="#enrichment-already-running" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>An enrichment run for this record type is already running (run &lt;id&gt;), so nothing new was queued or spent.</code></p>
+<p><strong>Why:</strong> one run per record type at a time.</p>
+<p><strong>Fix it:</strong> wait for that run, and read it with <code>enrichment.list_runs</code>. A run whose worker stopped is closed after 20 minutes with no heartbeat: &quot;The worker stopped before the run finished. Results already stored are kept; start the run again to continue.&quot;</p>
+<p><strong>Who can do it:</strong> any member with the operate scope.</p>
+<h3 id="headcount-not-filled">Headcount was not filled<a class="anchor" href="#headcount-not-filled" aria-label="Link to this section"></a></h3>
+<p><strong>What you see:</strong> employee count stays empty for some accounts after enrichment.</p>
+<p><strong>Why:</strong> the headcount lookup needs the company's LinkedIn URL. A record without one skips that step, with no call and no spend, and falls back to the company lookup.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> add the LinkedIn company URL on the account, then enrich again.</li><li><strong>Ask your agent:</strong> &quot;Re-apply the blueprint so the headcount binding gets the new mapping.&quot;</li><li><strong>MCP or CLI:</strong> re-apply your blueprint (<code>blueprint.apply</code>). An organization created before 0.3.2 keeps its old binding until it is re-applied.</li></ul>
+<p><strong>Who can do it:</strong> a person approves the re-applied definitions.</p>
+<aside class="callout callout-changed" role="note" aria-label="From 0.3.2"><p class="callout-title">From 0.3.2</p><p>The shipped binding passes the LinkedIn URL. Existing organizations keep the binding they applied.</p></aside>
+<h3 id="limit-and-maxentities-differ">Limit and maxEntities differ<a class="anchor" href="#limit-and-maxentities-differ" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>limit and maxEntities are the same cap and differ here</code></p>
+<p><strong>Why:</strong> <code>limit</code> is accepted as another name for <code>maxEntities</code>. Give only one.</p>
+<p><strong>Fix it:</strong> send <code>limit</code> or <code>maxEntities</code>, not both.</p>
+<aside class="callout callout-changed" role="note" aria-label="From 0.3.2"><p class="callout-title">From 0.3.2</p><p><code>limit</code> is accepted. In 0.3.1 it was silently ignored.</p></aside>
+<h2 id="keys-connections-and-agent-access">Keys, connections and agent access<a class="anchor" href="#keys-connections-and-agent-access" aria-label="Link to this section"></a></h2>
+<h3 id="test-ok-but-not-connected">Test says OK, but the scan or quote says not connected<a class="anchor" href="#test-ok-but-not-connected" aria-label="Link to this section"></a></h3>
+<p><strong>What you see (0.3.1):</strong> the console Test button for the data provider passes, but the signal scan or a capability quote says it is not connected.</p>
+<p><strong>Why:</strong> in 0.3.1 the capability broker and the signal scan read only the instance key (<code>LOOOT_TOKEN</code> in the <code>.env</code>), while the Test button used the console connection.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>0.3.1:</strong> set <code>LOOOT_TOKEN</code> in the instance <code>.env</code> (legacy name <code>LOOOT_API_KEY</code>) and save the console connection. Then recreate the containers from the instance folder: <code>docker compose --env-file .env -f docker-compose.yml up -d</code>. Keys in <code>.env</code> apply only after the api, worker and mcp containers are recreated.</li><li><strong>0.3.2:</strong> a console key alone is enough, with no restart. <code>connections.test</code> shows <code>resolver</code>: which key real calls use. If both are set and differ: &quot;Both a console connection and the instance .env hold a key for this provider and they are different. The console key is used. Remove one so there is a single source.&quot;</li></ul>
+<p><strong>Who can do it:</strong> owner or admin saves the console key. The person who runs the instance edits <code>.env</code>.</p>
+<aside class="callout callout-changed" role="note" aria-label="From 0.3.2"><p class="callout-title">From 0.3.2</p><p>One place for credentials: the console connection first, then the instance <code>.env</code>. A removed connection never falls back to the <code>.env</code> key: &quot;The instance .env holds a key, but this organization removed its own connection, so the instance key is not used for it.&quot;</p></aside>
+<h3 id="agents-cannot-use-the-tool">Agents cannot use the tool: its app is in the category<a class="anchor" href="#agents-cannot-use-the-tool" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>Agents cannot use the tool &quot;&lt;tool&gt;&quot;: its app is in the category &quot;&lt;category&gt;&quot;. A person can run it, or allow it for agents in the tool's policy.</code></p>
+<p>Code <code>FORBIDDEN</code>, reason <code>agent_denied_tool</code>.</p>
+<p><strong>Why:</strong> some connected-app tools are closed to agents. An agent key always may not use write, destructive or unclassified tools of these categories, and never tools of people or contact data, enrichment, lead generation, prospecting, web search, scraping or crawling, browsers, raw HTTP or webhooks, or AI models.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> a person runs the action, or an owner or admin allows that tool for agents in the tool's policy (Integrations, the app page).</li><li><strong>Ask your agent:</strong> &quot;Search the tools and tell me why this one is blocked.&quot; <code>integrations.search_tools</code> returns <code>agentBlockedReason</code>.</li><li><strong>MCP or CLI:</strong> a person runs <code>integrations.tool_policy.set</code>. Loosening a policy becomes a proposal that a different person approves.</li></ul>
+<p><strong>Who can do it:</strong> owner or admin, signed in as a person.</p>
+<aside class="callout callout-changed" role="note" aria-label="From 0.3.2"><p class="callout-title">From 0.3.2</p><p>An agent key that holds an app's grant can read that app's proven read-only tools whatever the category label says (for example a CRM's pipeline stages). In 0.3.1 such reads were refused for apps labelled as marketing automation.</p></aside>
+<h3 id="gsc-required-for-seo-geo">Google Search Console is required for SEO &amp; GEO<a class="anchor" href="#gsc-required-for-seo-geo" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>Google Search Console is required for SEO &amp; GEO -- no Search Console property is connected for this organization.</code></p>
+<p>Code <code>NOT_CONFIGURED</code> with <code>requirement: &quot;gsc&quot;</code> (or <code>gsc_property</code> when the property is missing or ambiguous).</p>
+<p><strong>Why:</strong> on a live instance, SEO &amp; GEO needs a connected Search Console property.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> Settings &gt; Connected accounts &gt; Google: tick Search Console, connect, and use it for the organization. Then set the property.</li><li><strong>Ask your agent:</strong> &quot;List the Search Console properties and set ours.&quot; It reads <code>seo_geo.gsc_properties</code>.</li><li><strong>MCP or CLI:</strong> <code>seo_geo.gsc_properties</code>, then <code>connections.set_provider_setting</code> for <code>gsc/site_url</code> with <code>sc-domain:example.com</code> or <code>https://www.example.com/</code>. <code>gtm doctor</code> reports it until it is live.</li></ul>
+<p><strong>Who can do it:</strong> owner or admin.</p>
+<h3 id="ahrefs-not-connected">Ahrefs not connected<a class="anchor" href="#ahrefs-not-connected" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>No Ahrefs keywords recorded: connect Ahrefs through your integrations account, then open the Visibility tab and choose Run visibility now.</code></p>
+<p>Also on SEO &amp; GEO: <code>Ahrefs not connected</code>.</p>
+<p><strong>Why:</strong> Ahrefs data comes from your own Ahrefs account, connected as an app.</p>
+<p><strong>Fix it:</strong> connect Ahrefs on Integrations &gt; Apps, then run visibility again on SEO &amp; GEO.</p>
+<p><strong>Who can do it:</strong> owner or admin connects apps.</p>
+<h2 id="install-upgrade-worker-and-backups">Install, upgrade, worker and backups<a class="anchor" href="#install-upgrade-worker-and-backups" aria-label="Link to this section"></a></h2>
+<h3 id="upgrade-needs-newer-cli">Upgrading needs a newer gtm CLI<a class="anchor" href="#upgrade-needs-newer-cli" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>upgrading to &lt;version&gt; needs gtm CLI &lt;need&gt; or newer (you have &lt;cli&gt;) -- first run: npm i -g @gtmos/cli@&lt;need&gt;</code></p>
+<p>Printed as <code>[gtm upgrade] ... Nothing was changed.</code></p>
+<p><strong>Why:</strong> the CLI writes the compose file your instance runs with, so it must be at least as new as the release you move to.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> none. This runs on the machine that hosts GTM OS.</li><li><strong>Ask your agent:</strong> &quot;Check gtm upgrade --check and tell me which CLI I need.&quot;</li><li><strong>MCP or CLI:</strong> <code>npm i -g @gtmos/cli@&lt;need&gt;</code>, then <code>gtm upgrade --check</code>, then <code>gtm upgrade</code>.</li></ul>
+<p><strong>Who can do it:</strong> the person who runs the instance.</p>
+<aside class="callout callout-important" role="note" aria-label="Important"><p class="callout-title">Important</p><p>Order: update the CLI, take a backup (<code>gtm backup</code>), then run <code>gtm upgrade</code>. The upgrade's own backup is a verified database dump (<code>pg_dump</code>). It does not copy the Docker volume or your master key. Keep your <code>.env</code> out of git.</p></aside>
+<h3 id="port-already-in-use">Port is already in use on this machine<a class="anchor" href="#port-already-in-use" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>port &lt;port&gt; is already in use on this machine (&lt;service&gt;). Set &lt;VARIABLE&gt; in .env, or pass &lt;--flag&gt; &lt;free-port&gt;.</code></p>
+<p><strong>Why:</strong> another program uses one of the four host ports: console 3000, API 3001, MCP 3004, Postgres 5432.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>MCP or CLI:</strong> on a new install, pass <code>--console-port</code>, <code>--api-port</code>, <code>--mcp-port</code> or <code>--postgres-port</code>. On an existing install, edit <code>CONSOLE_HOST_PORT</code>, <code>API_HOST_PORT</code>, <code>MCP_HOST_PORT</code> or <code>POSTGRES_HOST_PORT</code> in <code>.env</code>: a flag is ignored once <code>.env</code> exists. Keep <code>PUBLIC_API_URL</code> and <code>PUBLIC_CONSOLE_URL</code> in step with the new ports.</li></ul>
+<p><strong>Who can do it:</strong> the person who runs the instance.</p>
+<h3 id="could-not-run-docker">Could not run Docker, or docker compose exited<a class="anchor" href="#could-not-run-docker" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>[gtm up] could not run Docker: &lt;error&gt;</code></p>
+<p>Also: <code>[gtm up] docker compose exited &lt;code&gt;. Check the output above</code></p>
+<p><strong>Why:</strong> Docker is not installed, not running, or could not pull the images. GTM OS has no separate &quot;Docker is not running&quot; message: read the Docker lines printed above.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>MCP or CLI:</strong> install Docker Engine 24 or newer with the Compose v2 plugin, or start Docker Desktop. Then run <code>gtm up</code> again.</li></ul>
+<p><strong>Who can do it:</strong> the person who runs the instance.</p>
+<h3 id="no-worker-is-running">No worker is running<a class="anchor" href="#no-worker-is-running" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>No worker is running. The last one reported &lt;time&gt; ago. &lt;N&gt; jobs are waiting for one.</code></p>
+<p>Members see: <code>Background work is off. Some tasks will wait until it is started.</code></p>
+<p><strong>Why:</strong> background jobs (syncs, scans, enrichment runs, setup builds) need a worker. Without one they wait in the queue. They are not lost.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> Settings &gt; Worker. If you see &quot;Start worker&quot;, click it. If the card shows a command instead, run that command.</li><li><strong>Ask your agent:</strong> &quot;Is a worker running? Read worker.status.&quot; The agent cannot start it.</li><li><strong>MCP or CLI:</strong> in the folder where you ran <code>gtm up</code>, run <code>gtm worker start</code>, then <code>gtm worker status</code>.</li></ul>
+<p><strong>Who can do it:</strong> in the console, an owner or admin signed in as a person (<code>worker.start</code>). On the host, the person who runs the instance.</p>
+<aside class="callout callout-changed" role="note" aria-label="From 0.3.2"><p class="callout-title">From 0.3.2</p><p>Settings &gt; Worker and <code>gtm worker</code> are new.</p></aside>
+<h3 id="console-cannot-start-worker">The console cannot start or stop the worker on this install<a class="anchor" href="#console-cannot-start-worker" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>The console cannot start or stop the worker on this install. Start it yourself with gtm worker start (or run the worker service of your install; gtm up starts it).</code></p>
+<p><strong>Why:</strong> the Start and Stop buttons work only where the API runs the opt-in supervisor. A Docker install shows the start command instead.</p>
+<p><strong>Fix it:</strong> run <code>gtm worker start</code> in the folder where you ran <code>gtm up</code> (on Windows PowerShell: <code>Set-Location &quot;&lt;folder&gt;&quot;</code>, then <code>gtm worker start</code>).</p>
+<p><strong>Who can do it:</strong> the person who runs the instance.</p>
+<h3 id="paid-outward-work-off">Paid and outward kinds of background work are off<a class="anchor" href="#paid-outward-work-off" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>Paid and outward kinds of background work are off. They wait in the queue until you switch them on.</code></p>
+<p><strong>Why:</strong> in an organization created on 0.3.2 or later, job kinds that spend money or act outside GTM OS start switched off.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> Settings &gt; Worker &gt; Paid and outward work. Switch on each kind you want. The toast reads &quot;<code>&lt;kind&gt;</code> is on. A worker will take it.&quot;</li><li><strong>Ask your agent:</strong> &quot;Which job kinds are off? Read jobs.policy.get.&quot; The agent cannot switch them on.</li><li><strong>MCP or CLI:</strong> a person runs <code>jobs.policy.set</code> with <code>kind</code> and <code>enabled: true</code>.</li></ul>
+<p><strong>Who can do it:</strong> owner or admin, signed in as a person.</p>
+<aside class="callout callout-changed" role="note" aria-label="From 0.3.2"><p class="callout-title">From 0.3.2</p><p>New. Organizations created before 0.3.2 keep running what they ran.</p></aside>
+<h3 id="restore-mismatched-master-key">Refusing an unattended restore with a mismatched master key<a class="anchor" href="#restore-mismatched-master-key" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>refusing an unattended (--yes) restore with a mismatched master key; nothing was changed.</code></p>
+<p>Exit code 3. Before it: <code>WARNING: GTMOS_MASTER_KEY fingerprint &lt;a&gt; differs from the backup's &lt;b&gt;: restored credentials will NOT open with it.</code></p>
+<p><strong>Why:</strong> the backup holds no secrets. Stored credentials open only with the master key the backup was made with.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>MCP or CLI:</strong> put the original <code>GTMOS_MASTER_KEY</code> in the instance <code>.env</code>, then run <code>gtm restore &lt;file&gt;</code> again. Use <code>--force-key-mismatch</code> only if you accept that every stored credential must be reconnected.</li></ul>
+<p><strong>Who can do it:</strong> the person who runs the instance.</p>
+<aside class="callout callout-note" role="note" aria-label="Note"><p class="callout-title">Note</p><p><code>gtm restore</code> never writes over the live database. It renames it to <code>gtmos_before_restore_&lt;stamp&gt;</code> and keeps it until you drop it yourself.</p></aside>
+<aside class="callout callout-changed" role="note" aria-label="From 0.3.2"><p class="callout-title">From 0.3.2</p><p><code>gtm backup</code> and <code>gtm restore</code> are new.</p></aside>
+<h3 id="master-key-required">GTMOS_MASTER_KEY is required<a class="anchor" href="#master-key-required" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>GTMOS_MASTER_KEY is required to wrap/unwrap per-org data keys (envelope encryption) -- refusing an insecure default. This installation has no encryption key set, so it cannot store a key or a sign-in safely.</code></p>
+<p>Also: <code>GTMOS_MASTER_KEY must decode (base64) to exactly 32 bytes for AES-256-GCM -- got &lt;n&gt; byte(s)</code></p>
+<p><strong>Why:</strong> the instance has no master key, or a malformed one.</p>
+<p><strong>Fix it:</strong> set <code>GTMOS_MASTER_KEY</code> in the instance <code>.env</code> (generate one with <code>gtm init secrets</code>) and restart. Replacing a key that already protects stored credentials means reconnecting them.</p>
+<p><strong>Who can do it:</strong> the person who runs the instance.</p>
+<h3 id="not-configured-live-mode">Is not configured, and GTMOS_LIVE=true forbids the fixture fallback<a class="anchor" href="#not-configured-live-mode" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>&lt;subject&gt; is not configured, and GTMOS_LIVE=true forbids the fixture fallback (no fake data on a live instance)</code></p>
+<p>Code <code>NOT_CONFIGURED</code>. The <code>remediation</code> names the key or connection to add.</p>
+<p><strong>Why:</strong> the instance runs in live mode. A tool with no key fails instead of serving demo data.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> add the key named in the remediation. AI model keys go on Integrations &gt; Agents. The data provider (looot), MCP servers and the messaging add-on go on Integrations &gt; Other. Apps, mailboxes and senders go on Integrations &gt; Apps.</li><li><strong>Ask your agent:</strong> &quot;Run gtm doctor and list what is MISSING.&quot;</li><li><strong>MCP or CLI:</strong> <code>gtm doctor --status not_configured</code>. Each <code>MISSING</code> line is followed by the fix.</li></ul>
+<p><strong>Who can do it:</strong> owner or admin adds keys in the console. Env-only keys are set by the person who runs the instance.</p>
+<h3 id="no-model-provider-configured">No model provider is configured for this workspace<a class="anchor" href="#no-model-provider-configured" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>No model provider is configured for this workspace</code></p>
+<p>In <code>gtm doctor</code>: <code>STEP ONE  AI model not connected.</code></p>
+<p><strong>Why:</strong> no AI model key and no subscription runner. Most AI steps need one.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> Integrations &gt; Agents. Add a key (OpenRouter, Anthropic, OpenAI or Gemini), or turn on &quot;Use a subscription (no API key)&quot;.</li><li><strong>Ask your agent:</strong> &quot;Read model.status and tell me which route each kind of work uses.&quot;</li><li><strong>MCP or CLI:</strong> <code>model.status</code>, then <code>gtm doctor</code>.</li></ul>
+<p><strong>Who can do it:</strong> owner or admin.</p>
+<h3 id="subscription-runner-not-seen">The model subscription runner is on, but no runner has been seen<a class="anchor" href="#subscription-runner-not-seen" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>The model subscription runner is on, but no runner has been seen in the last 60 seconds.</code></p>
+<p>Also, from &quot;Check it now&quot;: <code>No runner has been seen in the last minute. Start gtm runner run on the computer where the CLI is signed in, then check again.</code></p>
+<p><strong>Why:</strong> the subscription runner sends AI work to a vendor CLI on a person's own computer. That computer must run <code>gtm runner run</code>.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> Integrations &gt; Agents &gt; Use a subscription (no API key) &gt; &quot;Check it now&quot;.</li><li><strong>Ask your agent:</strong> &quot;Read model.runner.status.&quot;</li><li><strong>MCP or CLI:</strong> on that computer: <code>gtm runner doctor</code>, then <code>gtm runner run</code>. A person runs <code>model.runner.verify</code> to check it.</li></ul>
+<p><strong>Who can do it:</strong> the runner key is created by an owner or admin signed in as a person (&quot;Create a runner key&quot;). It is shown once.</p>
+<aside class="callout callout-changed" role="note" aria-label="From 0.3.2"><p class="callout-title">From 0.3.2</p><p>The subscription runner is new. <code>model.status</code> says <code>verified: true</code> only while a check passed in the last 6 hours and a runner is online.</p></aside>
+<h2 id="mcp-rest-and-your-coding-agent">MCP, REST and your coding agent<a class="anchor" href="#mcp-rest-and-your-coding-agent" aria-label="Link to this section"></a></h2>
+<h3 id="gtmos-tools-vanished-after-restart">The gtmos tools vanished after a restart<a class="anchor" href="#gtmos-tools-vanished-after-restart" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>GTM OS is starting or restarting, or its database is not reachable yet.</code> (MCP, HTTP 503 with <code>Retry-After</code>)</p>
+<p><strong>What you see:</strong> after the stack was recreated or restarted, your coding agent lost its GTM OS tools.</p>
+<p><strong>Why:</strong> the MCP server keeps no session. The same key works again as soon as the stack is up.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Ask your agent:</strong> nothing to ask until it reconnects.</li><li><strong>In Claude Code:</strong> wait until the stack is healthy, type <code>/mcp</code>, pick gtmos and reconnect. No restart of Claude Code is needed. If the tools do not come back, restart the coding agent.</li><li><strong>MCP or CLI:</strong> <code>gtm doctor</code> (its Access section checks the key and the MCP server).</li></ul>
+<p><strong>Who can do it:</strong> the person using the coding agent.</p>
+<aside class="callout callout-note" role="note" aria-label="Note"><p class="callout-title">Note</p><p>The <code>/mcp</code> reconnect is checked for Claude Code. Other clients, such as Codex, may need a restart. See <a href="known-limits.html">Known limits</a>.</p></aside>
+<h3 id="no-valid-session-or-agent-token">No valid session or agent token<a class="anchor" href="#no-valid-session-or-agent-token" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>No valid session or agent token (send Authorization: Bearer &lt;session-token-or-agent-token&gt;): &lt;reason&gt;</code></p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Reason, Meaning"><table><thead><tr><th scope="col">Reason</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>no_authorization_header</code></td><td>No Authorization header was sent.</td></tr><tr><td><code>not_a_bearer_header</code></td><td>The header is not a Bearer token.</td></tr><tr><td><code>empty_token</code></td><td>The token is empty: an unset <code>GTMOS_AGENT_TOKEN</code> expands to nothing.</td></tr><tr><td><code>token_not_recognised</code></td><td>Wrong, revoked, rotated or expired. Agent keys default to 90 days.</td></tr></tbody></table></div>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Console:</strong> create a new agent key on the developer page (Connect Claude Code / Codex). Copy it at once: it is shown once.</li><li><strong>In Claude Code:</strong> sign in with OAuth instead of a key: <code>gtm harness . --oauth --force</code>, then type <code>/mcp</code>, pick gtmos and choose Authenticate.</li><li><strong>MCP or CLI:</strong> <code>gtm token create --name &lt;agent&gt; --preset full-gtm-engineer</code>, set <code>GTMOS_AGENT_TOKEN</code>, restart the client. On Windows, <code>setx</code> applies only to new terminals.</li></ul>
+<p><strong>Who can do it:</strong> a person creates agent keys. An agent never creates its own.</p>
+<h3 id="key-shown-once">Copy it now: it is shown once<a class="anchor" href="#key-shown-once" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>Agent key created for &quot;&lt;name&gt;&quot;. Copy it now -- it is shown once.</code></p>
+<p>Also on Integrations: <code>Keys are stored sealed and never shown again.</code></p>
+<p><strong>Why:</strong> agent keys are stored hashed. Provider keys (AI model, data provider, apps) and the single sign-on client secret are stored sealed. Nobody can read them back, not even an owner.</p>
+<p><strong>Fix it:</strong> keep keys in your own password manager. If one is lost, create a new key and revoke the old one (<code>gtm token revoke &lt;key-id&gt;</code>, or on the developer page). For a provider key, paste a new one on its card.</p>
+<p><strong>Who can do it:</strong> a person.</p>
+<h3 id="unknown-key-input-nothing-ran">Unknown key &quot;input&quot;. Nothing ran.<a class="anchor" href="#unknown-key-input-nothing-ran" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>Invalid input for &quot;&lt;operation&gt;&quot;: unknown key &quot;input&quot;. Nothing ran.</code></p>
+<p>Code <code>VALIDATION_FAILED</code>.</p>
+<p><strong>Why:</strong> REST bodies are flat. <code>POST /v1/operations/&lt;name&gt;</code> takes the operation's fields as the JSON body itself. A body wrapped in <code>{&quot;input&quot;: {...}}</code> sends one unknown key named <code>input</code>.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>MCP or CLI:</strong> send the fields directly, for example <code>{&quot;enabled&quot;: false}</code>, not <code>{&quot;input&quot;: {&quot;enabled&quot;: false}}</code>. A GET reads <code>?input=&lt;JSON object&gt;</code>. <code>GET /v1/openapi.json</code> describes every operation.</li><li><strong>Ask your agent:</strong> &quot;Describe the operation first with gtm_describe.&quot;</li></ul>
+<p><strong>Who can do it:</strong> whoever writes the client.</p>
+<h3 id="unknown-key-nothing-ran">Invalid input: unknown key. Nothing ran.<a class="anchor" href="#unknown-key-nothing-ran" aria-label="Link to this section"></a></h3>
+<p><strong>Message:</strong> <code>Invalid input for &quot;&lt;operation&gt;&quot;: unknown key &quot;&lt;key&gt;&quot;. Nothing ran.</code></p>
+<p><strong>Why:</strong> every operation refuses input keys it does not know, before anything runs. This protects you from a paid run with a mistyped key.</p>
+<p><strong>Fix it</strong></p>
+<ul><li><strong>Ask your agent:</strong> &quot;Read the operation's inputs with gtm_describe, then send only those keys.&quot;</li><li><strong>MCP or CLI:</strong> <code>gtm_describe {&quot;name&quot;: &quot;&lt;operation&gt;&quot;}</code> (MCP) or the <code>gtm.describe</code> operation. Neither runs anything.</li></ul>
+<p><strong>Who can do it:</strong> anyone.</p>
+<aside class="callout callout-changed" role="note" aria-label="From 0.3.2"><p class="callout-title">From 0.3.2</p><p>New. In 0.3.1 an unknown key was silently ignored and the operation ran with its defaults.</p></aside>
+      <footer class="doc-foot">
+        <nav class="pager" aria-label="Previous and next page"><span class="off"></span><a href="faq.html"><small>Next</small>FAQ</a></nav>
+        <p class="edit"><a href="https://github.com/ay-automate/gtmos-releases/blob/main/docs-src/help/troubleshooting.md">Edit this page on GitHub</a>. <a href="troubleshooting.md">Read this page as Markdown</a>.</p>
+      </footer>
+    </article>
+    <aside class="doc-toc" aria-label="On this page">
+      <p class="toc-h">On this page</p>
+      <ul>
+        <li class="l2"><a href="#definitions-and-going-live">Definitions and going live</a></li>
+        <li class="l2"><a href="#dry-mode-and-engine-modes">Dry Mode and engine modes</a></li>
+        <li class="l2"><a href="#ai-calls-under-dry-mode">AI calls under Dry Mode</a></li>
+        <li class="l2"><a href="#approvals">Approvals</a></li>
+        <li class="l2"><a href="#outreach-and-sending">Outreach and sending</a></li>
+        <li class="l2"><a href="#crm-sync-and-stage-maps">CRM sync and stage maps</a></li>
+        <li class="l2"><a href="#signals">Signals</a></li>
+        <li class="l2"><a href="#qualification-score">Qualification (Score)</a></li>
+        <li class="l2"><a href="#enrichment-and-the-data-provider">Enrichment and the data provider</a></li>
+        <li class="l2"><a href="#keys-connections-and-agent-access">Keys, connections and agent access</a></li>
+        <li class="l2"><a href="#install-upgrade-worker-and-backups">Install, upgrade, worker and backups</a></li>
+        <li class="l2"><a href="#mcp-rest-and-your-coding-agent">MCP, REST and your coding agent</a></li>
+      </ul>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-brand">
+      <p><b>GTM OS.</b> This site holds releases and documentation only.</p>
+      
+      <p>Written for GTM OS 0.3.2. <a href="https://github.com/ay-automate/gtmos-releases">Source of this site on GitHub</a>. <a href="https://github.com/ay-automate/gtmos-releases/issues">Ask for help or report a problem</a>.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="foot-links"><li><a href="../start/index.html">Start</a></li><li><a href="../setup/index.html">Setup</a></li><li><a href="../operate/index.html">Operate</a></li><li><a href="../governance/index.html">Governance</a></li><li><a href="../engines/index.html">Engines</a></li><li><a href="../reference/index.html">Reference</a></li><li><a href="../help/index.html">Help</a></li><li><a href="../releases/index.html">Releases</a></li><li><a href="../videos/index.html">Videos</a></li></ul>
+      <ul class="foot-links foot-small"><li><a href="../llms.txt">llms.txt</a></li><li><a href="../sitemap.xml">Sitemap</a></li><li><a href="../releases.json">Release list</a></li></ul>
+    </nav>
+  </div>
+</footer>
+<dialog class="search-dialog" id="search-dialog" aria-label="Search the docs">
+  <form method="dialog" class="search-form" role="search">
+    <label class="sr" for="search-input">Search the docs</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the docs, or paste the message on your screen" aria-describedby="search-help" aria-controls="search-results">
+    <button class="search-close" type="submit" aria-label="Close search">Esc</button>
+  </form>
+  <p id="search-help" class="search-help">Type at least two letters. Results come from every page, the release notes and the video titles.</p>
+  <ul id="search-results" class="search-results" aria-live="polite"></ul>
+</dialog>
+</body>
+</html>

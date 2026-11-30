@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Known limits in 0.3.2 | GTM OS docs</title>
+<meta name="description" content="What GTM OS 0.3.2 does not do yet and what to do about it, plus the 0.3.1 problems that 0.3.2 fixes and their workarounds until you upgrade.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://ay-automate.github.io/gtmos-releases/help/known-limits.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GTM OS">
+<meta property="og:title" content="Known limits in 0.3.2">
+<meta property="og:description" content="What GTM OS 0.3.2 does not do yet and what to do about it, plus the 0.3.1 problems that 0.3.2 fixes and their workarounds until you upgrade.">
+<meta property="og:url" content="https://ay-automate.github.io/gtmos-releases/help/known-limits.html">
+<meta property="og:image" content="https://ay-automate.github.io/gtmos-releases/assets/brand/og-image.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="The GTM OS logo: gtm, go to market os">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Known limits in 0.3.2">
+<meta name="twitter:description" content="What GTM OS 0.3.2 does not do yet and what to do about it, plus the 0.3.1 problems that 0.3.2 fixes and their workarounds until you upgrade.">
+<meta name="twitter:image" content="https://ay-automate.github.io/gtmos-releases/assets/brand/og-image.png">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js"></script>
+<script src="../assets/release-status.js"></script>
+<script src="../assets/release-banner.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"headline":"Known limits in 0.3.2","description":"What GTM OS 0.3.2 does not do yet and what to do about it, plus the 0.3.1 problems that 0.3.2 fixes and their workarounds until you upgrade.","url":"https://ay-automate.github.io/gtmos-releases/help/known-limits.html","inLanguage":"en","dateModified":"2026-11-30","isPartOf":{"@type":"WebSite","name":"GTM OS documentation","url":"https://ay-automate.github.io/gtmos-releases/"},"about":{"@type":"SoftwareApplication","name":"GTM OS","softwareVersion":"0.3.2"},"@type":"TechArticle"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GTM OS","item":"https://ay-automate.github.io/gtmos-releases/"},{"@type":"ListItem","position":2,"name":"Help","item":"https://ay-automate.github.io/gtmos-releases/help/"},{"@type":"ListItem","position":3,"name":"Known limits in 0.3.2","item":"https://ay-automate.github.io/gtmos-releases/help/known-limits.html"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap hdr">
+    <a class="brand" href="../index.html" aria-label="GTM OS home">
+      <img class="logo logo-on-light" src="../assets/brand/lockup-on-light-176.png" srcset="../assets/brand/lockup-on-light-176.png 1x, ../assets/brand/lockup-on-light-320.png 2x" width="78" height="36" alt="GTM OS">
+      <img class="logo logo-on-dark" src="../assets/brand/lockup-on-dark-176.png" srcset="../assets/brand/lockup-on-dark-176.png 1x, ../assets/brand/lockup-on-dark-320.png 2x" width="75" height="36" alt="GTM OS">
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a href="../start/index.html">Start</a>
+      <a href="../setup/index.html">Setup</a>
+      <a href="../operate/index.html">Operate</a>
+      <a href="../governance/index.html">Governance</a>
+      <a href="../engines/index.html">Engines</a>
+      <a href="../reference/index.html">Reference</a>
+      <a href="../help/index.html" aria-current="page">Help</a>
+      <a href="../releases/index.html">Releases</a>
+      <a href="../videos/index.html">Videos</a>
+    </nav>
+    <div class="hdr-tools">
+      <button class="search-btn" type="button" aria-label="Search the docs" aria-haspopup="dialog" aria-controls="search-dialog"><span>Search</span> <kbd>/</kbd></button>
+      <button class="theme-btn" type="button" aria-label="Switch theme" aria-pressed="false"></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="doc">
+  <div class="wrap doc-grid">
+    <aside class="doc-side">
+      <details class="side-details" open>
+        <summary>Help: Known limits</summary>
+        <nav aria-label="Help pages">
+          <p class="side-h">Help</p>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="troubleshooting.html">Troubleshooting</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="known-limits.html" aria-current="page">Known limits</a></li>
+          </ul>
+          <ul class="side-other">
+            <li><a href="../start/index.html">Start</a></li>
+            <li><a href="../setup/index.html">Setup</a></li>
+            <li><a href="../operate/index.html">Operate</a></li>
+            <li><a href="../governance/index.html">Governance</a></li>
+            <li><a href="../engines/index.html">Engines</a></li>
+            <li><a href="../reference/index.html">Reference</a></li>
+            <li><a href="../releases/index.html">Releases</a></li>
+            <li><a href="../videos/index.html">Videos</a></li>
+          </ul>
+        </nav>
+      </details>
+    </aside>
+    <article class="doc-body prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">GTM OS</a></li><li><a href="index.html">Help</a></li><li aria-current="page">Known limits in 0.3.2</li></ol></nav>
+      <h1>Known limits in 0.3.2</h1>
+      <p class="doc-meta"><span>Written for GTM OS 0.3.2</span><span>Updated 30 November 2026</span></p>
+<p>This page lists what 0.3.2 does not do yet, and what to do about it. Last checked: 30 November 2026, against the current build. 0.3.2 is not released yet, so some items are limits of the build, and the second half lists problems of 0.3.1 that 0.3.2 fixes, with the workaround for 0.3.1 until you upgrade. Items are removed when they are fixed.</p>
+<h2 id="limits-that-remain-in-032">Limits that remain in 0.3.2<a class="anchor" href="#limits-that-remain-in-032" aria-label="Link to this section"></a></h2>
+<ol><li><p><strong>Long operations beyond enrichment still run inside one 30 second transaction.</strong>
+Enrichment runs over more than two records are background jobs from 0.3.2. Other operations that do their work inside one call are not. Examples: <code>enrichment.refresh_stale</code>, <code>enrichment.run_steps</code>, the <code>job_change_detect</code> step of <code>enrich_contacts</code>, <code>identity_dq.scan_duplicates</code>, <code>identity_dq.quality_report</code>, <code>classification.sweep</code>, <code>canon.import</code>, <code>sync.completeness.run</code>, and <code>onboarding.launch</code>. A large run can hit the limit and fail. The limit is <code>GTMOS_OPERATION_TX_TIMEOUT_MS</code>, 30000 by default.
+What to do: run these on small sets, read the result in the run log, and raise the limit only if you run your own instance and understand the load.</p></li><li><p><strong>The first-win item &quot;A second person approved a proposed action&quot; is event-only.</strong>
+Every other first-win item can tick from the current state. This one ticks only when the approval event happens. If the approval happened before the checklist existed, it stays unticked.
+What to do: do not read it as proof either way. Open Approvals to see what was decided.</p></li><li><p><strong>MCP reconnect after a restart is verified on Claude Code only.</strong>
+When the stack is recreated, the MCP server keeps no session, so the same key works again once the stack is healthy. In Claude Code, type <code>/mcp</code>, pick gtmos and reconnect. In other clients this has not been checked.
+What to do: wait for the stack to be healthy, then reconnect. If the tools do not return, restart the coding agent. A 401 after a restart means the key was rotated or revoked.</p></li><li><p><strong>arm64 on real hardware is not confirmed.</strong>
+The images are built for linux/amd64 and linux/arm64. The emulation proof was done on the mcp image. See <a href="../operate/images-and-architectures.html">Images and architectures</a>.
+What to do: on an arm64 host, run the checks on that page and report what you see.</p></li><li><p><strong>Existing organizations keep their old headcount binding.</strong>
+The new rule that skips an account without a LinkedIn company URL is part of the blueprint. An organization that applied the blueprint earlier keeps the old binding.
+What to do: re-apply the blueprint.</p></li><li><p><strong>Signal strength can move.</strong>
+Repeated evidence of one kind is capped. An account that sat near the enrol (50) or alert (60) threshold on repeated evidence may no longer cross it.</p></li><li><p><strong>Scores move once after the update.</strong>
+Signals age from the event date and the first rescan re-scores every scored account. Accounts with old events recorded recently may drop.</p></li><li><p><strong>Draft quality is a best-effort check.</strong>
+It misses rephrasings, other languages and facts that are simply wrong. Every send still needs a person.</p></li><li><p><strong>The subscription runner has honest limits.</strong>
+One computer's CLI login, the vendor's rate limits and terms, text only, refused under a residency or zero-retention rule. See <a href="../operate/subscription-runner.html">Subscription runner</a>.</p></li><li><p><strong>Some text still says &quot;Score engine&quot;.</strong>
+The console and the guides say Qualification. A few operation descriptions and the Score app label still say Score. The engine key and the <code>score.*</code> names do not change.</p></li><li><p><strong>Not in 0.3.2.</strong>
+The owner password out of <code>.env</code>, the re-index spend under Dry Mode, other messaging channels, and a console banner that says to update the CLI first. Upgrade the CLI first on your own, as in <a href="../operate/upgrade-and-rollback.html">Upgrade and rollback</a>.</p></li><li><p><strong>Not live-verified.</strong>
+Everything was tested against fake providers and automated tests. Not checked against real accounts or in a browser: visual checks of the new console pages, browser walks of the new pages, live Search Console and a live page crawl, the subscription runner against a real vendor CLI, a live Slack post from an agent, and a 24 hour soak.</p></li><li><p><strong>A long draft body blocks the send.</strong>
+A first message body over 200 words is refused when its send is proposed. A body of 121 to 200 words only gets a warning. See <a href="../engines/outreach-draft-quality.html">Outreach draft quality</a>.
+What to do: keep a first message to 120 words or fewer.</p></li><li><p><strong>Bulk verify skips low-relevance signals without saying so.</strong>
+Verifying several signals at once in Signals &gt; Review skips web signals flagged low relevance, and the result does not count them as skipped for that reason.
+What to do: verify low-relevance signals one at a time.</p></li><li><p><strong>The first-sync preview has no console page.</strong>
+<code>crm.sync_preview</code>, which shows what the first CRM sync will do, is available over MCP and the REST API only.
+What to do: ask your coding agent to run it before the first sync.</p></li><li><p><strong>Companies created from mailbox correspondents are prospects.</strong>
+A company created from the people you email is marked prospect, so Qualification scores it until a person marks it other.
+What to do: review new companies from your mailbox and mark the ones you do not sell to as other.</p></li><li><p><strong>The unknown-key error does not mention the flat body.</strong>
+In 0.3.2 an operation refuses an input key it does not know, with <code>VALIDATION_FAILED</code> and &quot;Nothing ran&quot;. When you call the REST API with the fields wrapped in <code>{&quot;input&quot;: ...}</code>, the error names the key <code>input</code> and does not say that the body must be flat.
+What to do: send the operation's fields directly as the JSON body, with no <code>input</code> wrapper.</p></li><li><p><strong>Some messages still name the old Connections page.</strong>
+In 0.3.2 a few product messages still say &quot;Settings &gt; Connections&quot; or &quot;Integrations &gt; Connections&quot;, for example when the signal scan has no data provider. That page is now Integrations: AI models are on the Agents tab, and the data provider key and MCP servers are on the Other tab.
+What to do: read those messages as Integrations.</p></li><li><p><strong>A model step that times out is not cancelled on the network.</strong>
+In 0.3.2, when a model step times out, a late answer is refused so it cannot spend, but the HTTP request to the provider is not cancelled.
+What to do: nothing. The late answer cannot spend.</p></li><li><p><strong>The console worker buttons need the supervisor.</strong>
+In 0.3.2 the Start and Stop buttons in Settings &gt; Worker work only when the install runs the worker supervisor (<code>GTMOS_WORKER_SUPERVISOR=1</code>). On a usual Docker install the page says the console cannot start or stop the worker.
+What to do: run <code>gtm worker start</code>, or the worker service of your install (<code>gtm up</code> starts it).</p></li></ol>
+<h2 id="problems-of-031-that-032-fixes">Problems of 0.3.1 that 0.3.2 fixes<a class="anchor" href="#problems-of-031-that-032-fixes" aria-label="Link to this section"></a></h2>
+<p>If you run 0.3.1, these still apply to you until you upgrade.</p>
+<ol><li><p><strong>A key saved in the console is not used by the signal scan or the capability broker.</strong>
+The test button said OK, while a quote or a scan said not connected. Workaround on 0.3.1: put <code>LOOOT_TOKEN</code> in the instance env file as well as saving the console connection, then recreate the services (<code>docker compose up -d</code>) so <code>api</code>, <code>worker</code> and <code>mcp</code> read it. From 0.3.2 a console key alone is enough and needs no restart. The connection test says which key a real call uses, and the instance readiness check lists where each credential comes from.</p></li><li><p><strong>Dry Mode messages named the wrong switch.</strong>
+Organization Dry Mode off does not make engines live. Check Settings &gt; Safety &gt; Engines. See <a href="../governance/dry-mode-and-approvals.html">Dry Mode and approvals</a>.</p></li><li><p><strong>An agent key could not read tools it was granted.</strong>
+For example the HubSpot pipeline stages were refused with <code>agent_denied_tool</code> and the text <code>its app is in the category &quot;&lt;category&gt;&quot;</code>. Workaround on 0.3.1: an owner or admin, signed in as a person, sets the tool policy for that tool in Integrations. From 0.3.2 a key that holds an app's grant can read that app's read-only tools. Egress, search, scrape, model, enrichment and people-data categories stay denied.</p></li><li><p><strong>Scanned signals did not show in the feed.</strong>
+A scan creates unverified signals. Under Strict they are held until a person verifies them on Signals &gt; Review. On 0.3.1 an agent or MCP client sees an empty feed, so use the console. From 0.3.2 the feed and review queue list them for every caller.</p></li><li><p><strong>The scan repeated the same 10 accounts.</strong>
+On 0.3.1 the same 10 repeat when you scan again on the same day. Workaround: name accounts with <code>accountIds</code> in <code>signals.scan_now</code>, or raise <code>maxAccounts</code> in the <code>signals.scan</code> flag. From 0.3.2 the scan rotates through your whole list.</p></li><li><p><strong>Bulk enrichment timed out and lost the run.</strong>
+On 0.3.1 the whole run happens inside one 30 second transaction, <code>limit</code> was ignored, and a timeout could book cost without recording the run. An unknown input key was silently ignored, so a typo ran a paid call. Workaround on 0.3.1: enrich a handful, check the run log, never probe an operation with guessed keys, and read inputs with <code>gtm_describe</code>. From 0.3.2 runs over more than two records are background jobs, <code>limit</code> works, and unknown keys are refused with <code>VALIDATION_FAILED</code> and nothing runs.</p></li><li><p><strong>The first-win checklist stayed unticked.</strong>
+On 0.3.1 an item completed through Integrations, or before the checklist existed, could stay unticked. From 0.3.2 the data-source item and most others tick from the current state.</p></li><li><p><strong>&quot;No data source has been connected yet&quot; while a CRM is live.</strong>
+On 0.3.1 this appeared when the CRM was connected through Integrations &gt; Apps. Check Integrations &gt; Accounts and run Sync now. From 0.3.2 these count as connected.</p></li><li><p><strong>A signal with an unreadable date lost its date.</strong>
+On 0.3.1 <code>signals.record</code> dropped an <code>occurredAt</code> it could not read, without a word, and the signal aged from its observed time instead of the event date. Workaround on 0.3.1: always send a real ISO date. From 0.3.2 an unreadable date, a date before 1990-01-01 or a date more than 24 hours ahead is refused with <code>VALIDATION_FAILED</code>.</p></li></ol>
+<h2 id="if-something-goes-wrong">If something goes wrong<a class="anchor" href="#if-something-goes-wrong" aria-label="Link to this section"></a></h2>
+<ul><li><strong>Your problem is not listed.</strong> Check Known limits on the <a href="../release-0.3.2.html">0.3.2 release page</a>, then open an issue at <a href="https://github.com/ay-automate/gtmos-releases/issues" rel="noopener">https://github.com/ay-automate/gtmos-releases/issues</a> with the message you saw and the version from <code>gtm upgrade --check</code>.</li><li><strong>A call returns <code>VALIDATION_FAILED</code> &quot;unknown key&quot; after the upgrade.</strong> Your script sends a key the operation does not have. Drop it. Send the fields directly as the JSON body, with no <code>input</code> wrapper.</li><li><strong>A long operation fails with a timeout.</strong> See item 1 above. Run it on a smaller set.</li></ul>
+      <footer class="doc-foot">
+        <nav class="pager" aria-label="Previous and next page"><a href="faq.html"><small>Previous</small>FAQ</a><span class="off"></span></nav>
+        <p class="edit"><a href="https://github.com/ay-automate/gtmos-releases/blob/main/docs-src/help/known-limits.md">Edit this page on GitHub</a>. <a href="known-limits.md">Read this page as Markdown</a>.</p>
+      </footer>
+    </article>
+    <aside class="doc-toc" aria-label="On this page">
+      <p class="toc-h">On this page</p>
+      <ul>
+        <li class="l2"><a href="#limits-that-remain-in-032">Limits that remain in 0.3.2</a></li>
+        <li class="l2"><a href="#problems-of-031-that-032-fixes">Problems of 0.3.1 that 0.3.2 fixes</a></li>
+        <li class="l2"><a href="#if-something-goes-wrong">If something goes wrong</a></li>
+      </ul>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-brand">
+      <p><b>GTM OS.</b> This site holds releases and documentation only.</p>
+      
+      <p>Written for GTM OS 0.3.2. <a href="https://github.com/ay-automate/gtmos-releases">Source of this site on GitHub</a>. <a href="https://github.com/ay-automate/gtmos-releases/issues">Ask for help or report a problem</a>.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="foot-links"><li><a href="../start/index.html">Start</a></li><li><a href="../setup/index.html">Setup</a></li><li><a href="../operate/index.html">Operate</a></li><li><a href="../governance/index.html">Governance</a></li><li><a href="../engines/index.html">Engines</a></li><li><a href="../reference/index.html">Reference</a></li><li><a href="../help/index.html">Help</a></li><li><a href="../releases/index.html">Releases</a></li><li><a href="../videos/index.html">Videos</a></li></ul>
+      <ul class="foot-links foot-small"><li><a href="../llms.txt">llms.txt</a></li><li><a href="../sitemap.xml">Sitemap</a></li><li><a href="../releases.json">Release list</a></li></ul>
+    </nav>
+  </div>
+</footer>
+<dialog class="search-dialog" id="search-dialog" aria-label="Search the docs">
+  <form method="dialog" class="search-form" role="search">
+    <label class="sr" for="search-input">Search the docs</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the docs, or paste the message on your screen" aria-describedby="search-help" aria-controls="search-results">
+    <button class="search-close" type="submit" aria-label="Close search">Esc</button>
+  </form>
+  <p id="search-help" class="search-help">Type at least two letters. Results come from every page, the release notes and the video titles.</p>
+  <ul id="search-results" class="search-results" aria-live="polite"></ul>
+</dialog>
+</body>
+</html>

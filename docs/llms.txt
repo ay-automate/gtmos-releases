@@ -1,0 +1,49 @@
+# GTM OS
+
+> GTM OS is a self-hosted operating system for go-to-market. It keeps one typed record of who you sell to, runs engines that find, score, route and reach them, and by default holds every customer-facing action until a person approves it. You install it with the `gtm` CLI (`npm i -g @gtmos/cli`) and run it on Docker; agents work with it over MCP.
+
+These docs are written for GTM OS 0.3.2. The latest release is 0.3.1. Pages mark behaviour that changed with "From <version>". Every page is also published as Markdown: replace .html with .md in its URL.
+
+## Operate
+
+- [Upgrade and roll back](https://ay-automate.github.io/gtmos-releases/operate/upgrade-and-rollback.md): Move an instance to a new GTM OS version: update the CLI first, rehearse, upgrade with --yes, and roll back by swapping images if it fails.
+- [Back up and restore](https://ay-automate.github.io/gtmos-releases/operate/backup-and-restore.md): Take a verified backup with gtm backup, keep the master key apart, and restore with gtm restore without ever writing over the live database.
+- [Run built-in agents on your model subscription](https://ay-automate.github.io/gtmos-releases/operate/subscription-runner.md): Run the built-in GTM OS agents on a Claude or Codex subscription with gtm runner instead of an API key: setup, caps, cost and honest limits.
+- [Images and architectures](https://ay-automate.github.io/gtmos-releases/operate/images-and-architectures.md): The GTM OS images for linux/amd64 and linux/arm64: what is published, how to check a tag's platforms, and upgrading on an arm64 host.
+
+## Governance
+
+- [Dry Mode and approvals](https://ay-automate.github.io/gtmos-releases/governance/dry-mode-and-approvals.md): The three Dry Mode switches, who can flip each one and what you see when it holds something, plus who approves changes on a team or alone.
+
+## Engines
+
+- [Signals](https://ay-automate.github.io/gtmos-releases/engines/signals.md): The Signals engine: record and scan buying signals, verify or dispute them in Review, and see why unverified signals do not count in scores.
+- [Qualification](https://ay-automate.github.io/gtmos-releases/engines/qualification.md): The Qualification engine scores accounts from ICP fit and signals, shows why in Why this score, and scores only prospects and customers.
+- [Outreach draft quality](https://ay-automate.github.io/gtmos-releases/engines/outreach-draft-quality.md): How every outreach draft is checked against the send-ready rubric, what blocks a send, what is only advice, and what the check cannot catch.
+
+## Reference
+
+- [GTM OS user guide](https://ay-automate.github.io/gtmos-releases/user-guide.md): Run GTM OS day to day: set it up, connect your tools, use each engine, approve what goes out, upgrade, back up and fix common errors.
+- [GTM OS product documentation](https://ay-automate.github.io/gtmos-releases/product-documentation.md): How GTM OS works: its architecture, core concepts, engines, end-to-end flows, integrations, agents, security and the honest limits of 0.3.2.
+- [GTM engineer guide](https://ay-automate.github.io/gtmos-releases/gtm-engineer-guide.md): Install, connect, run and govern GTM OS as a GTM engineer, from core concepts and setup to engines, agents, backups, upgrades and security.
+
+## Help
+
+- [Help](https://ay-automate.github.io/gtmos-releases/help/index.md): How to find the fix for a message you see in GTM OS: search by the words on screen, read the cause, and fix it in the console, by agent or by operation.
+- [Troubleshooting by message](https://ay-automate.github.io/gtmos-releases/help/troubleshooting.md): Find the message GTM OS shows you, learn why it appears, and fix it in the console, through your coding agent, or with an operation.
+- [Frequently asked questions](https://ay-automate.github.io/gtmos-releases/help/faq.md): Short answers to the questions people ask most when running GTM OS: definitions, Dry Mode, approvals, signals, scores, sends, keys and agents.
+- [Known limits in 0.3.2](https://ay-automate.github.io/gtmos-releases/help/known-limits.md): What GTM OS 0.3.2 does not do yet and what to do about it, plus the 0.3.1 problems that 0.3.2 fixes and their workarounds until you upgrade.
+
+## Releases
+
+- [GTM OS 0.3.2 release notes](https://ay-automate.github.io/gtmos-releases/release-0.3.2.html): not released yet
+- [GTM OS 0.3.1 release notes](https://ay-automate.github.io/gtmos-releases/release-0.3.1.html): released. GTM OS 0.3.1: simpler solo setup, safer agents over MCP, and fixes from a live setup
+- [GTM OS 0.3.0 release notes](https://ay-automate.github.io/gtmos-releases/release-0.3.0.html): released. GTM OS 0.3.0: connect any app from inside GTM OS, many accounts per app, packs and recipes (beta), honest sync status
+- [GTM OS 0.2.6 release notes](https://ay-automate.github.io/gtmos-releases/release-0.2.6.html): released. GTM OS 0.2.6 adds AI-native recommendations and classification (connect a model key in setup), the insight-agents pack, revenue-intelligence engine additions, secret redaction in audit, approval and webhook records, an org MCP server policy, and approval payload redaction for non-approvers. Upgrade with gtm upgrade --to 0.2.6: migrations are additive and rollback is an image swap.
+- [GTM OS 0.2.5 release notes](https://ay-automate.github.io/gtmos-releases/release-0.2.5.html): released. GTM OS 0.2.5 adds a guided setup wizard, proof-checked outbound claims and learning from outcomes, and self-hosted ports now bind to 127.0.0.1 by default, so anyone reaching a server by IP address or hostname needs a reverse proxy or GTMOS_BIND_ADDRESS=0.0.0.0.
+
+## Optional
+
+- [All docs pages as one Markdown file](https://ay-automate.github.io/gtmos-releases/llms-full.txt)
+- [Signed release list](https://ay-automate.github.io/gtmos-releases/releases.json): versions, channels and image digests the CLI verifies
+- [Video series](https://ay-automate.github.io/gtmos-releases/videos/)

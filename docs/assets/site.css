@@ -462,3 +462,4 @@ section.block{padding:64px 0}
 .steps3 .codebox{margin-top:12px;font-size:.86rem}
 @media (max-width:980px){.steps3{grid-template-columns:1fr}}
 @media (max-width:860px){.safety,.needs{grid-template-columns:1fr}}
+.search-form input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}

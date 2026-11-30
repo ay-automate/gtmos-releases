@@ -1,0 +1,118 @@
+# Known limits in 0.3.2
+
+> What GTM OS 0.3.2 does not do yet and what to do about it, plus the 0.3.1 problems that 0.3.2 fixes and their workarounds until you upgrade.
+> Written for GTM OS 0.3.2. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/help/known-limits.html
+
+This page lists what 0.3.2 does not do yet, and what to do about it. Last checked: 30 November 2026, against the current build. 0.3.2 is not released yet, so some items are limits of the build, and the second half lists problems of 0.3.1 that 0.3.2 fixes, with the workaround for 0.3.1 until you upgrade. Items are removed when they are fixed.
+
+## Limits that remain in 0.3.2
+
+1. **Long operations beyond enrichment still run inside one 30 second transaction.**
+   Enrichment runs over more than two records are background jobs from 0.3.2. Other operations that do their work inside one call are not. Examples: `enrichment.refresh_stale`, `enrichment.run_steps`, the `job_change_detect` step of `enrich_contacts`, `identity_dq.scan_duplicates`, `identity_dq.quality_report`, `classification.sweep`, `canon.import`, `sync.completeness.run`, and `onboarding.launch`. A large run can hit the limit and fail. The limit is `GTMOS_OPERATION_TX_TIMEOUT_MS`, 30000 by default.
+   What to do: run these on small sets, read the result in the run log, and raise the limit only if you run your own instance and understand the load.
+
+2. **The first-win item "A second person approved a proposed action" is event-only.**
+   Every other first-win item can tick from the current state. This one ticks only when the approval event happens. If the approval happened before the checklist existed, it stays unticked.
+   What to do: do not read it as proof either way. Open Approvals to see what was decided.
+
+3. **MCP reconnect after a restart is verified on Claude Code only.**
+   When the stack is recreated, the MCP server keeps no session, so the same key works again once the stack is healthy. In Claude Code, type `/mcp`, pick gtmos and reconnect. In other clients this has not been checked.
+   What to do: wait for the stack to be healthy, then reconnect. If the tools do not return, restart the coding agent. A 401 after a restart means the key was rotated or revoked.
+
+4. **arm64 on real hardware is not confirmed.**
+   The images are built for linux/amd64 and linux/arm64. The emulation proof was done on the mcp image. See [Images and architectures](https://ay-automate.github.io/gtmos-releases/operate/images-and-architectures.html).
+   What to do: on an arm64 host, run the checks on that page and report what you see.
+
+5. **Existing organizations keep their old headcount binding.**
+   The new rule that skips an account without a LinkedIn company URL is part of the blueprint. An organization that applied the blueprint earlier keeps the old binding.
+   What to do: re-apply the blueprint.
+
+6. **Signal strength can move.**
+   Repeated evidence of one kind is capped. An account that sat near the enrol (50) or alert (60) threshold on repeated evidence may no longer cross it.
+
+7. **Scores move once after the update.**
+   Signals age from the event date and the first rescan re-scores every scored account. Accounts with old events recorded recently may drop.
+
+8. **Draft quality is a best-effort check.**
+   It misses rephrasings, other languages and facts that are simply wrong. Every send still needs a person.
+
+9. **The subscription runner has honest limits.**
+   One computer's CLI login, the vendor's rate limits and terms, text only, refused under a residency or zero-retention rule. See [Subscription runner](https://ay-automate.github.io/gtmos-releases/operate/subscription-runner.html).
+
+10. **Some text still says "Score engine".**
+    The console and the guides say Qualification. A few operation descriptions and the Score app label still say Score. The engine key and the `score.*` names do not change.
+
+11. **Not in 0.3.2.**
+    The owner password out of `.env`, the re-index spend under Dry Mode, other messaging channels, and a console banner that says to update the CLI first. Upgrade the CLI first on your own, as in [Upgrade and rollback](https://ay-automate.github.io/gtmos-releases/operate/upgrade-and-rollback.html).
+
+12. **Not live-verified.**
+    Everything was tested against fake providers and automated tests. Not checked against real accounts or in a browser: visual checks of the new console pages, browser walks of the new pages, live Search Console and a live page crawl, the subscription runner against a real vendor CLI, a live Slack post from an agent, and a 24 hour soak.
+
+13. **A long draft body blocks the send.**
+    A first message body over 200 words is refused when its send is proposed. A body of 121 to 200 words only gets a warning. See [Outreach draft quality](https://ay-automate.github.io/gtmos-releases/engines/outreach-draft-quality.html).
+    What to do: keep a first message to 120 words or fewer.
+
+14. **Bulk verify skips low-relevance signals without saying so.**
+    Verifying several signals at once in Signals > Review skips web signals flagged low relevance, and the result does not count them as skipped for that reason.
+    What to do: verify low-relevance signals one at a time.
+
+15. **The first-sync preview has no console page.**
+    `crm.sync_preview`, which shows what the first CRM sync will do, is available over MCP and the REST API only.
+    What to do: ask your coding agent to run it before the first sync.
+
+16. **Companies created from mailbox correspondents are prospects.**
+    A company created from the people you email is marked prospect, so Qualification scores it until a person marks it other.
+    What to do: review new companies from your mailbox and mark the ones you do not sell to as other.
+
+17. **The unknown-key error does not mention the flat body.**
+    In 0.3.2 an operation refuses an input key it does not know, with `VALIDATION_FAILED` and "Nothing ran". When you call the REST API with the fields wrapped in `{"input": ...}`, the error names the key `input` and does not say that the body must be flat.
+    What to do: send the operation's fields directly as the JSON body, with no `input` wrapper.
+
+18. **Some messages still name the old Connections page.**
+    In 0.3.2 a few product messages still say "Settings > Connections" or "Integrations > Connections", for example when the signal scan has no data provider. That page is now Integrations: AI models are on the Agents tab, and the data provider key and MCP servers are on the Other tab.
+    What to do: read those messages as Integrations.
+
+19. **A model step that times out is not cancelled on the network.**
+    In 0.3.2, when a model step times out, a late answer is refused so it cannot spend, but the HTTP request to the provider is not cancelled.
+    What to do: nothing. The late answer cannot spend.
+
+20. **The console worker buttons need the supervisor.**
+    In 0.3.2 the Start and Stop buttons in Settings > Worker work only when the install runs the worker supervisor (`GTMOS_WORKER_SUPERVISOR=1`). On a usual Docker install the page says the console cannot start or stop the worker.
+    What to do: run `gtm worker start`, or the worker service of your install (`gtm up` starts it).
+
+## Problems of 0.3.1 that 0.3.2 fixes
+
+If you run 0.3.1, these still apply to you until you upgrade.
+
+1. **A key saved in the console is not used by the signal scan or the capability broker.**
+   The test button said OK, while a quote or a scan said not connected. Workaround on 0.3.1: put `LOOOT_TOKEN` in the instance env file as well as saving the console connection, then recreate the services (`docker compose up -d`) so `api`, `worker` and `mcp` read it. From 0.3.2 a console key alone is enough and needs no restart. The connection test says which key a real call uses, and the instance readiness check lists where each credential comes from.
+
+2. **Dry Mode messages named the wrong switch.**
+   Organization Dry Mode off does not make engines live. Check Settings > Safety > Engines. See [Dry Mode and approvals](https://ay-automate.github.io/gtmos-releases/governance/dry-mode-and-approvals.html).
+
+3. **An agent key could not read tools it was granted.**
+   For example the HubSpot pipeline stages were refused with `agent_denied_tool` and the text `its app is in the category "<category>"`. Workaround on 0.3.1: an owner or admin, signed in as a person, sets the tool policy for that tool in Integrations. From 0.3.2 a key that holds an app's grant can read that app's read-only tools. Egress, search, scrape, model, enrichment and people-data categories stay denied.
+
+4. **Scanned signals did not show in the feed.**
+   A scan creates unverified signals. Under Strict they are held until a person verifies them on Signals > Review. On 0.3.1 an agent or MCP client sees an empty feed, so use the console. From 0.3.2 the feed and review queue list them for every caller.
+
+5. **The scan repeated the same 10 accounts.**
+   On 0.3.1 the same 10 repeat when you scan again on the same day. Workaround: name accounts with `accountIds` in `signals.scan_now`, or raise `maxAccounts` in the `signals.scan` flag. From 0.3.2 the scan rotates through your whole list.
+
+6. **Bulk enrichment timed out and lost the run.**
+   On 0.3.1 the whole run happens inside one 30 second transaction, `limit` was ignored, and a timeout could book cost without recording the run. An unknown input key was silently ignored, so a typo ran a paid call. Workaround on 0.3.1: enrich a handful, check the run log, never probe an operation with guessed keys, and read inputs with `gtm_describe`. From 0.3.2 runs over more than two records are background jobs, `limit` works, and unknown keys are refused with `VALIDATION_FAILED` and nothing runs.
+
+7. **The first-win checklist stayed unticked.**
+   On 0.3.1 an item completed through Integrations, or before the checklist existed, could stay unticked. From 0.3.2 the data-source item and most others tick from the current state.
+
+8. **"No data source has been connected yet" while a CRM is live.**
+   On 0.3.1 this appeared when the CRM was connected through Integrations > Apps. Check Integrations > Accounts and run Sync now. From 0.3.2 these count as connected.
+
+9. **A signal with an unreadable date lost its date.**
+   On 0.3.1 `signals.record` dropped an `occurredAt` it could not read, without a word, and the signal aged from its observed time instead of the event date. Workaround on 0.3.1: always send a real ISO date. From 0.3.2 an unreadable date, a date before 1990-01-01 or a date more than 24 hours ahead is refused with `VALIDATION_FAILED`.
+
+## If something goes wrong
+
+- **Your problem is not listed.** Check Known limits on the [0.3.2 release page](https://ay-automate.github.io/gtmos-releases/release-0.3.2.html), then open an issue at https://github.com/ay-automate/gtmos-releases/issues with the message you saw and the version from `gtm upgrade --check`.
+- **A call returns `VALIDATION_FAILED` "unknown key" after the upgrade.** Your script sends a key the operation does not have. Drop it. Send the fields directly as the JSON body, with no `input` wrapper.
+- **A long operation fails with a timeout.** See item 1 above. Run it on a smaller set.
