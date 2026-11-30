@@ -79,7 +79,7 @@
     data.parts.forEach(function (p, i) {
       var count = clips.filter(function (c) { return c.part === p.part; });
       var rd = count.filter(ready).length;
-      ladder.appendChild(el("li", null, [el("a", { href: "#part-" + p.part, style: "--i:" + i, "data-part": p.part }, [
+      ladder.appendChild(el("li", null, [el("a", { href: "#part-" + p.part, "data-part": p.part }, [
         el("span", { "class": "pt", text: "Part " + p.part }),
         el("span", { "class": "lv", text: p.level }),
         el("span", { "class": "tt", text: p.title }),
