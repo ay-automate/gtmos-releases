@@ -1413,9 +1413,10 @@ row-level security. See [Back up and restore](../operate/backup-and-restore.md).
 
 ### Upgrade and roll back {#upgrade}
 
-1. **Back up first** with `gtm backup`. Keep `GTMOS_MASTER_KEY` apart from the backup.
-2. **Upgrade the CLI first.** The CLI renders the compose file your instance runs with, so it must be at least as new
-   as the release you move to. If it is too old, `gtm upgrade` stops and says which version to install.
+1. **Upgrade the CLI first.** The CLI renders the compose file your instance runs with, so it must be at least as new
+   as the release you move to. If it is too old, `gtm upgrade` stops and says which version to install. `gtm backup`
+   exists from CLI 0.3.2.
+2. **Back up** with `gtm backup`. Keep `GTMOS_MASTER_KEY` apart from the backup.
 3. **Check, preview, then upgrade**, from the instance folder (or with `--dir <path>`):
 
    ```bash

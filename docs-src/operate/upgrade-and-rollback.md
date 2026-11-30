@@ -7,7 +7,7 @@ nav: Upgrade and roll back
 schema: howto
 updated: 2026-11-30
 ---
-To move a GTM OS instance to 0.3.2, update the CLI first, then run `gtm upgrade`. The updater takes and checks a database backup before it changes anything, and a failed upgrade goes back by swapping the images. This page covers moving from 0.3.0 or 0.3.1 to 0.3.2.<!-- release-status:start --> 0.3.2 is not released yet: the commands below name it so you can rehearse, but do not run the real upgrade until the release date is announced.<!-- release-status:end -->
+To move a GTM OS instance to 0.3.2, update the CLI first, then run `gtm upgrade`. The updater takes and checks a database backup before it changes anything, and a failed upgrade goes back by swapping the images. This page covers moving from 0.3.1 to 0.3.2 (from 0.3.0 the updater goes through 0.3.1 first).<!-- release-status:start --> 0.3.2 is not released yet: the commands below name it so you can rehearse, but do not run the real upgrade until the release date is announced.<!-- release-status:end -->
 
 An upgrade never removes or rewrites your data. Every migration in 0.3.2 only adds columns and tables. The updater refuses any release whose migrations are not additive, and there is no override.
 
@@ -68,7 +68,7 @@ An upgrade never removes or rewrites your data. Every migration in 0.3.2 only ad
 
 What the updater does, in order: it reads the signed release list and checks its signature, plans the path, checks free disk (twice the database size plus 2 GB), pulls the images and checks each digest against the signed digest, refuses any migration that is not additive, stops the app services, takes a `pg_dump` backup and reads it back, restores that backup into a scratch database and compares it with your live data, writes the new version into `.env`, migrates, starts, and checks health. It keeps the newest five backups.
 
-If a release in between is a required stop, the updater adds that hop for you and takes a backup at each hop.
+From 0.3.0, the updater goes through 0.3.1 first and takes a backup at each hop. 0.3.1 to 0.3.2 is the path this release is made for; the route from 0.3.0 through 0.3.1 was not tested.
 
 ## If your instance is pinned
 

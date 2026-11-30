@@ -1428,16 +1428,16 @@ The CLI version and the instance version are separate things. `gtm upgrade --che
 
 #### The upgrade, in order
 
-1. **Back up first** (from the instance folder, or add `--dir <path>`). See [Backup](#backup).
-
-   ```bash
-   gtm backup
-   ```
-
-2. **Update the CLI.** It renders the compose file your instance runs on, so it must be at least as new as the release you move to. If it is too old, `gtm upgrade` stops and names the version to install.
+1. **Update the CLI first.** It renders the compose file your instance runs on, so it must be at least as new as the release you move to. If it is too old, `gtm upgrade` stops and names the version to install. `gtm backup` exists from CLI 0.3.2.
 
    ```bash
    npm i -g @gtmos/cli@latest
+   ```
+
+2. **Back up** (from the instance folder, or add `--dir <path>`). See [Backup](#backup).
+
+   ```bash
+   gtm backup
    ```
 
 3. **See what is available**, then **rehearse**. These change nothing.

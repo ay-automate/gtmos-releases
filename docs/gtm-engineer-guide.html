@@ -954,8 +954,9 @@ row-level security. See <a href="operate/backup-and-restore.html">Back up and re
 <aside class="callout callout-changed" role="note" aria-label="From 0.3.2"><p class="callout-title">From 0.3.2</p><p><code>gtm backup</code> and <code>gtm restore</code> replace the manual <code>pg_dump</code> path for an installed instance. A missing or malformed
 <code>GTMOS_MASTER_KEY</code> now gives a clear &quot;not configured&quot; error with what to do.</p></aside>
 <h3 id="upgrade">Upgrade and roll back<a class="anchor" href="#upgrade" aria-label="Link to this section"></a></h3>
-<ol><li><p><strong>Back up first</strong> with <code>gtm backup</code>. Keep <code>GTMOS_MASTER_KEY</code> apart from the backup.</p></li><li><p><strong>Upgrade the CLI first.</strong> The CLI renders the compose file your instance runs with, so it must be at least as new
-as the release you move to. If it is too old, <code>gtm upgrade</code> stops and says which version to install.</p></li><li><p><strong>Check, preview, then upgrade</strong>, from the instance folder (or with <code>--dir &lt;path&gt;</code>):</p>
+<ol><li><p><strong>Upgrade the CLI first.</strong> The CLI renders the compose file your instance runs with, so it must be at least as new
+as the release you move to. If it is too old, <code>gtm upgrade</code> stops and says which version to install. <code>gtm backup</code>
+exists from CLI 0.3.2.</p></li><li><p><strong>Back up</strong> with <code>gtm backup</code>. Keep <code>GTMOS_MASTER_KEY</code> apart from the backup.</p></li><li><p><strong>Check, preview, then upgrade</strong>, from the instance folder (or with <code>--dir &lt;path&gt;</code>):</p>
 <pre class="codebox" data-lang="bash"><code class="language-bash">npm i -g @gtmos/cli@latest
 gtm upgrade --check                     # the CLI you run, the release your instance runs, what is offered
 gtm upgrade --channel stable --dry-run  # or --to &lt;version&gt;; changes nothing
