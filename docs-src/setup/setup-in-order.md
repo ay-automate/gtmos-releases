@@ -96,7 +96,7 @@ Your agent never sees the key. Ask it to read `model.status` after you saved it.
 **What goes wrong most:** the key is saved but its test call was held. See [Did not use the model: AI calls are held](../help/troubleshooting.md#did-not-use-the-model-ai-hold).
 
 > [!CHANGED] From 0.3.2
-> The AI hold and the subscription runner are new. In 0.3.1 Dry Mode does not hold AI calls, and a model connects with an API key only.
+> The "Hold AI calls under Dry Mode" setting and the subscription runner are new. In 0.3.1 a model connects with an API key only. In 0.3.1, Dry Mode held AI calls made through the model gateway (AI drafts) and you could not let them run while Dry Mode was on; AI field fill, Studio drafting, the stage map AI suggestion and the adapter mapping were not held.
 
 ## 5. Connect the data provider {#step-5-connect-the-data-provider}
 

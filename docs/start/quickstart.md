@@ -57,7 +57,7 @@ Your agent never takes the key. Ask Claude "Read model.status" to check the resu
 **What goes wrong most:** the test was held by the AI hold, so the key is saved but not verified. See [Did not use the model: AI calls are held](https://ay-automate.github.io/gtmos-releases/help/troubleshooting.html#did-not-use-the-model-ai-hold).
 
 > [!CHANGED] From 0.3.2
-> The AI hold and the subscription card are new, and the Setup step is called "Connect your AI". In 0.3.1 the step is called "AI model", Dry Mode does not hold AI calls, and only an API key works.
+> The "Hold AI calls under Dry Mode" setting and the subscription card are new, and the Setup step is called "Connect your AI". In 0.3.1 the step is called "AI model" and only an API key works. In 0.3.1, Dry Mode held AI calls made through the model gateway (AI drafts) and you could not let them run while Dry Mode was on; AI field fill, Studio drafting, the stage map AI suggestion and the adapter mapping were not held.
 
 ## 4. Connect looot {#step-4-connect-looot}
 
