@@ -878,8 +878,8 @@
       "number": 42,
       "part": 6,
       "title": "Upgrading",
-      "outcome": "Upgrade with a backup behind you and your data untouched.",
-      "durationSeconds": 292,
+      "outcome": "Update the CLI, back up, upgrade, and know how to go back.",
+      "durationSeconds": 237,
       "type": "Mixed",
       "tier": "Core",
       "mp4": "https://github.com/ay-automate/gtmos-releases/releases/download/videos-v1/42-upgrading.mp4",
@@ -887,12 +887,12 @@
       "poster": "media/42-upgrading/poster.jpg",
       "transcript": "media/42-upgrading/transcript.md",
       "prompts": [
-        "Check which version I run and what the next upgrade would change."
+        "Show me which sources are live and which are not configured."
       ],
       "slug": "upgrading",
       "status": "published",
-      "bytes": 24995071,
-      "sha256": "5f0d44e6d56b74640d09bda37317d6dc1ee78fcf78d655721dda8b723c91b15f"
+      "bytes": 21746187,
+      "sha256": "01cc61455bb353119e4d40dd83d927327b60f90c3c3b4616b680c75c689be608"
     },
     {
       "id": "c43",

@@ -1,65 +1,86 @@
-Through-line: An upgrade only adds, rehearses on a copy first, and rolls back by swapping images, never by touching your data.
+Through-line: update the CLI, back up, name your target, and know how to go back. An upgrade is built to only add; your own backup is the one you know about.
 
 # Clip 42: Upgrading
 
 ## Transcript
 
-### The hook and the promise
+### The hook
 
-Last clip your instance went behind its own proxy. Now keep it current without risking what's inside. Upgrade without losing a thing, and know exactly what happened.
+Last clip your instance went behind its own proxy. Now you keep it current, in the right order, with an upgrade that is built never to remove what you stored.
 
-By the end you'll upgrade in the right order, know what gets checked first, and know what happens if it fails.
+### The promise
 
-Leo upgrades late one evening, a migration fails halfway, and nobody knows which version is running or what state the data is in. These steps exist so that story never happens.
+By the end you'll check your version, back up, upgrade, and know how to go back.
 
-### First: who runs what, and the CLI
+### Why the order matters
 
-First, who runs what. Before this release, the public images were only 0.2.2 and stable. CLI versions 0.2.3 and 0.2.4 shipped no images. If you installed either, your instance still runs the 0.2.2 images. The CLI version and the instance version are separate things. In the console: Settings, Updates, for instance admins. Or ask your agent: "Check whether an upgrade is available and what it would change".
+Leo upgrades late one evening, with no backup of his own and no idea how to go back. These steps give you both.
 
-Then the CLI, always first. Install it globally at latest. The CLI renders the compose file your instance runs on. So it must be at least as new as the release you're moving to. If it's too old, gtm upgrade stops and tells you which version to install.
+### When to upgrade
 
-### Second: look before you leap
+First, when. Run G T M version. It shows your C L I, your instance, and what's available, and those are separate things. Then read the release notes. This release refuses input keys that operations don't know, so check your scripts.
 
-Second, look before you leap. Run gtm upgrade with check, which shows both versions. Then run gtm upgrade with dry run from the instance folder. It prints every command the upgrade would run. Both change nothing. One habit worth copying: run the dry run every time, and read it.
+### Update the CLI first
 
-### Third: what the real run does
+Update the C L I first. Install it globally at latest. It writes the compose file your instance runs on, so it must be at least as new as the release you're moving to. If it's too old, G T M upgrade stops before changing anything, and prints the exact install line.
 
-Third, the real run: gtm upgrade with yes. Yes is required, because it migrates your live database. Before anything changes, the signed release list is fetched and its signature checked. The path is planned by rules: no downgrade, no skipped required stop, additive only, and a minimum CLI. Then the images are pulled, and each digest must match the signed one. Every pending database change is read, and anything that drops, renames, retypes, deletes or overwrites is refused.
+### Back up
 
-Now the order that matters: backup, rehearsal, migrate. The services stop gracefully, and a backup is taken and verified. A rehearsal restores that backup into a scratch database and migrates it there. Then it compares tables, columns, row counts and checksums with your live data. Any difference refuses the upgrade. Only then does the real migration run, followed by start, health check and verification. A flag to skip the rehearsal exists. Don't use it.
+Then back up. G T M backup takes a checked copy of your whole database, every organization included, and changes nothing. The file never holds your master key, and your stored credentials are sealed with it. Keep the key apart, in your own password manager, because without it a restore brings your data back but not your connections. The file is not encrypted and holds personal data, so keep it private.
 
-### Fourth: what is kept, and the rollback
+### Check and dry run
 
-Fourth, what's kept. All of it: records, history, definitions, approvals, connections and keys. Nothing is dropped, recreated or rewritten. Your data stays yours. Your master key isn't in any backup, so keep it somewhere safe, separate from the dump.
+G T M upgrade with check changes nothing. Then run the dry run from your instance folder: G T M upgrade, to zero point three point two, dry run. It prints the path and the commands of the first step.
 
-If an upgrade fails part way, it rolls back by swapping images. The previous compose and env files and the previous images come back, and the services restart on them. The database is never restored, dropped or recreated by an upgrade. Restoring a backup is a manual last resort, for damage something else caused. Never restore over the live database. Rename it first, then restore into a new one. gtm upgrade with help prints the exact commands.
+### The real run
 
-### The objection
+Now the real run. G T M upgrade, to zero point three point two, yes. Channel stable picks the latest stable for you. Yes is required, because the upgrade migrates your live database. From zero point three point zero, the path goes through zero point three point one first. That route hasn't been tested. Upgrades are guarded and rehearsed, but take your own backup first.
 
-The worry: a rollback that never restores the database sounds risky. It's the safe part. Every migration only adds, so the previous code runs fine on the migrated database. Nothing was dropped, so nothing needs restoring.
+### The pinned trap
 
-### Fifth: two changes to expect
+One trap. If your env file names an exact version, a plain G T M upgrade only re checks it, with a restart. It ends with re verified, not upgraded. So name the target every time.
 
-Fifth, two things to expect. Coming from the older images, expect local only ports. The console, API and MCP bind to 127.0.0.1 by default. Only your machine reaches them. Both gtm up and gtm upgrade warn you first, and the setting lands in your .env. If people reach the server by address, set GTMOS_BIND_ADDRESS or run gtm up with bind. Better still, put a reverse proxy in front.
+### What it does, in order
 
-Then the apps. An upgrade changes no installed engine app. New versions arrive through apps update, which is owner or admin only. In the console: Settings, Packages, Engine app updates, Propose update. Or ask your agent: "Which engine apps have updates". A second person approves, and your edits are merged in with a three way merge. If an edit overlaps the release, that app waits until you choose Keep mine or Take new.
+It checks the signed release list, then pulls the images and checks each one against its signed digest. It reads every pending database change, and refuses anything that drops, renames, retypes, deletes or overwrites. Then it stops the services, takes its own backup, and reads it back. It rehearses the migration on a copy and compares it with your live data. Only then does it migrate, start, and check health.
 
-### Last: the checklist
+### What is kept
 
-Last, work the checklist. The doctor shows the sources you expect as live, and its Harness section has no stale line. Health reports the new version on the API, worker, MCP and console. The upgrade said verification passed, a snapshot exists, and your row counts match. Preview the rescan before the first one, because scores can move once. Propose one send to an internal address, and confirm a different person must approve it. Then run gtm init with refresh in each project. Or ask your agent: "Run the post upgrade checklist and tell me what is not green".
+What's kept? All your data. Every migration in this release passes the updater's additive rules: it adds tables, columns, indexes, checks and access rules, and at most loosens a rule. The updater refuses any release whose migrations would drop, rename, retype, delete or overwrite data. The images are built for both A M D sixty four and A R M sixty four.
+
+### When it fails
+
+If an upgrade fails part way, it swaps the images back by itself, and the services restart on them. The database is never restored, dropped or recreated. It is built that way: nothing was removed, so the old images start again on the same database.
+
+### Check it worked
+
+Check it worked. G T M upgrade with check shows the release you run, and G T M doctor shows which of your sources are live. Make sure the worker runs the new version, because bigger enrichment runs are background jobs. Ask your agent for the rescan preview before the first rescan, because scores can move once. Then reconnect your coding agent with slash M C P, and run G T M init with refresh in each project.
+
+### Going back
+
+Going back after a good upgrade. First, G T M upgrade, rollback check, zero point three point one. It's read only, and tells you if anything blocks going back. Then G T M upgrade, rollback, zero point three point one, yes. It swaps the images back and waits for the A P I.
+
+### What going back guarantees
+
+What is guaranteed? Going back changes no row in your database. What is not? The old images must still be there. Edits you made to the env file since are lost from it, though your current file is kept under a new name.
+
+### Restoring a backup
+
+Restoring a backup is a different job, the last resort for damaged data. G T M restore, then the file. It never restores over the live database. It renames yours and keeps it, restores into a new one, and puts yours back if anything fails.
+
+### When it refuses
+
+When it refuses, read the message. It names the check that failed, and nothing was changed. Too old a C L I: run the install line. Left off yes: add it. Ended with re verified, not upgraded: you were pinned, so name the target.
 
 ### Recap and close
 
-Run it back: CLI first, then check and dry run. Backup, rehearsal, migrate. An upgrade only adds, and a failure swaps images back, never touching your data.
-
-You get a signed path, a rehearsal on a copy, and a rollback that never touches your data. Keep your master key somewhere separate. Coming next, Tutorial: when something looks wrong, where the cheapest check comes first.
+Run it back. Update the C L I. Back up. Check, dry run, then upgrade with to and yes. A failure swaps the images back. Take a backup first, and keep your master key somewhere separate. Next, Tutorial: when something looks wrong, where the cheapest check comes first.
 
 ## Ask your agent
 
-- "Check whether an upgrade is available and what it would change."
-- "Which engine apps have updates?"
-- "Run the post-upgrade checklist and tell me what is not green."
+- "Show me which sources are live and which are not configured."
+- Ask your agent for the rescan preview before the first rescan.
 
-The agent runs checks and reads. Upgrading itself needs the yes flag and a person at the terminal. apps.update is owner or admin only, and a second person approves.
+GTM OS gives agents no update operation. Run the upgrade yourself, at the terminal, with the yes flag.
 
 Next clip: Tutorial: when something looks wrong.

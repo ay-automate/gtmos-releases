@@ -1,349 +1,330 @@
 WEBVTT
 
-00:00:00.267 --> 00:00:02.933
+00:00:00.267 --> 00:00:03.167
 Last clip your instance
 went behind its own proxy.
 
-00:00:02.933 --> 00:00:05.533
-Now keep it current without
-risking what's inside.
+00:00:03.167 --> 00:00:05.267
+Now you keep it current,
+in the right order,
 
-00:00:05.533 --> 00:00:08.933
-Upgrade without losing a thing,
-and know exactly what happened.
+00:00:05.267 --> 00:00:08.367
+with an upgrade that is built
+never to remove what you stored.
 
-00:00:09.000 --> 00:00:12.600
-By the end you'll upgrade in the right
-order, know what gets checked first,
+00:00:08.433 --> 00:00:11.267
+By the end you'll check your
+version, back up, upgrade,
 
-00:00:12.600 --> 00:00:14.567
-and know what happens if it fails.
+00:00:11.267 --> 00:00:12.600
+and know how to go back.
 
-00:00:14.600 --> 00:00:18.133
+00:00:12.633 --> 00:00:14.300
 Leo upgrades late one evening,
-a migration fails halfway,
 
-00:00:18.133 --> 00:00:21.467
-and nobody knows which version is
-running or what state the data is in.
+00:00:14.300 --> 00:00:17.200
+with no backup of his own
+and no idea how to go back.
 
-00:00:21.467 --> 00:00:24.200
-These steps exist so
-that story never happens.
+00:00:17.200 --> 00:00:18.800
+These steps give you both.
 
-00:00:24.233 --> 00:00:25.833
-First, who runs what.
+00:00:18.867 --> 00:00:21.067
+First, when. Run G T M version.
 
-00:00:25.833 --> 00:00:30.300
-Before this release, the public
-images were only 0.2.2 and stable.
+00:00:21.067 --> 00:00:23.167
+It shows your C L I, your
+instance, and what's available,
 
-00:00:30.300 --> 00:00:33.333
-CLI versions 0.2.3 and
-0.2.4 shipped no images.
+00:00:23.167 --> 00:00:26.300
+and those are separate things.
+Then read the release notes.
 
-00:00:33.333 --> 00:00:37.533
-If you installed either, your
-instance still runs the 0.2.2 images.
+00:00:26.300 --> 00:00:29.433
+This release refuses input keys
+that operations don't know,
 
-00:00:37.533 --> 00:00:41.433
-The CLI version and the instance
-version are separate things.
+00:00:29.433 --> 00:00:30.500
+so check your scripts.
 
-00:00:41.433 --> 00:00:46.867
-In the console: Settings, Updates, for
-instance admins. Or ask your agent:
-
-00:00:46.867 --> 00:00:50.933
-"Check whether an upgrade is
-available and what it would change".
-
-00:00:51.000 --> 00:00:54.167
-Then the CLI, always first.
+00:00:30.567 --> 00:00:33.167
+Update the C L I first.
 Install it globally at latest.
 
-00:00:54.167 --> 00:00:57.067
-The CLI renders the compose
-file your instance runs on.
+00:00:33.167 --> 00:00:35.167
+It writes the compose file
+your instance runs on,
 
-00:00:57.067 --> 00:00:59.900
-So it must be at least as new
+00:00:35.167 --> 00:00:38.433
+so it must be at least as new
 as the release you're moving to.
 
-00:00:59.900 --> 00:01:04.333
-If it's too old, gtm upgrade stops and
-tells you which version to install.
+00:00:38.433 --> 00:00:41.467
+If it's too old, G T M upgrade
+stops before changing anything,
 
-00:01:04.367 --> 00:01:06.133
-Second, look before you leap.
+00:00:41.467 --> 00:00:43.100
+and prints the exact install line.
 
-00:01:06.133 --> 00:01:09.000
-Run gtm upgrade with check,
-which shows both versions.
+00:00:43.133 --> 00:00:45.767
+Then back up. G T M backup takes a
+checked copy of your whole database,
 
-00:01:09.000 --> 00:01:12.833
-Then run gtm upgrade with dry
-run from the instance folder.
+00:00:45.767 --> 00:00:48.567
+every organization included,
+and changes nothing.
 
-00:01:12.833 --> 00:01:16.133
-It prints every command the upgrade
-would run. Both change nothing.
+00:00:48.567 --> 00:00:49.867
+The file never holds your master key,
 
-00:01:16.133 --> 00:01:20.300
-One habit worth copying: run the
-dry run every time, and read it.
+00:00:49.867 --> 00:00:52.833
+and your stored credentials
+are sealed with it.
 
-00:01:20.367 --> 00:01:23.200
-Third, the real run: gtm upgrade with yes.
+00:00:52.833 --> 00:00:55.167
+Keep the key apart, in
+your own password manager,
 
-00:01:23.200 --> 00:01:26.500
-Yes is required, because it
-migrates your live database.
+00:00:55.167 --> 00:00:58.167
+because without it a restore brings
+your data back but not your connections.
 
-00:01:26.500 --> 00:01:27.900
-Before anything changes,
+00:00:58.167 --> 00:01:01.567
+The file is not encrypted and holds
+personal data, so keep it private.
 
-00:01:27.900 --> 00:01:31.400
-the signed release list is
-fetched and its signature checked.
+00:01:01.633 --> 00:01:04.200
+G T M upgrade with check changes nothing.
 
-00:01:31.400 --> 00:01:35.100
-The path is planned by rules: no
-downgrade, no skipped required stop,
+00:01:04.200 --> 00:01:07.200
+Then run the dry run from your
+instance folder: G T M upgrade,
 
-00:01:35.100 --> 00:01:37.367
-additive only, and a minimum CLI.
+00:01:07.200 --> 00:01:09.600
+to zero point three point two, dry run.
 
-00:01:37.367 --> 00:01:42.133
-Then the images are pulled, and each
-digest must match the signed one.
+00:01:09.600 --> 00:01:12.533
+It prints the path and the
+commands of the first step.
 
-00:01:42.133 --> 00:01:46.200
-Every pending database change is read,
-and anything that drops, renames,
+00:01:12.600 --> 00:01:15.967
+Now the real run. G T M upgrade,
+to zero point three point two, yes.
 
-00:01:46.200 --> 00:01:48.500
-retypes, deletes or overwrites is refused.
+00:01:15.967 --> 00:01:17.733
+Channel stable picks the
+latest stable for you.
 
-00:01:48.567 --> 00:01:52.167
-Now the order that matters:
-backup, rehearsal, migrate.
+00:01:17.733 --> 00:01:21.933
+Yes is required, because the
+upgrade migrates your live database.
 
-00:01:52.167 --> 00:01:55.867
-The services stop gracefully, and
-a backup is taken and verified.
+00:01:21.933 --> 00:01:23.067
+From zero point three point zero,
 
-00:01:55.867 --> 00:01:57.733
-A rehearsal restores that backup into
+00:01:23.067 --> 00:01:25.400
+the path goes through zero
+point three point one first.
 
-00:01:57.733 --> 00:01:59.833
-a scratch database and migrates it there.
+00:01:25.400 --> 00:01:27.400
+That route hasn't been tested.
 
-00:01:59.833 --> 00:02:01.933
-Then it compares tables, columns,
+00:01:27.400 --> 00:01:30.567
+Upgrades are guarded and rehearsed,
+but take your own backup first.
 
-00:02:01.933 --> 00:02:04.300
-row counts and checksums
-with your live data.
+00:01:30.600 --> 00:01:33.633
+One trap. If your env file
+names an exact version,
 
-00:02:04.300 --> 00:02:06.200
-Any difference refuses the upgrade.
+00:01:33.633 --> 00:01:36.667
+a plain G T M upgrade only
+re checks it, with a restart.
 
-00:02:06.200 --> 00:02:09.367
-Only then does the real
-migration run, followed by start,
+00:01:36.667 --> 00:01:40.767
+It ends with re verified, not upgraded.
+So name the target every time.
 
-00:02:09.367 --> 00:02:13.200
-health check and verification. A
-flag to skip the rehearsal exists.
+00:01:40.800 --> 00:01:42.300
+It checks the signed release list,
 
-00:02:13.200 --> 00:02:14.233
-Don't use it.
+00:01:42.300 --> 00:01:45.700
+then pulls the images and checks
+each one against its signed digest.
 
-00:02:14.267 --> 00:02:15.500
-Fourth, what's kept.
+00:01:45.700 --> 00:01:49.300
+It reads every pending database change,
+and refuses anything that drops,
 
-00:02:15.500 --> 00:02:19.833
-All of it: records, history, definitions,
-approvals, connections and keys.
+00:01:49.300 --> 00:01:51.300
+renames, retypes, deletes or overwrites.
 
-00:02:19.833 --> 00:02:24.200
-Nothing is dropped, recreated or
-rewritten. Your data stays yours.
+00:01:51.300 --> 00:01:54.900
+Then it stops the services, takes
+its own backup, and reads it back.
 
-00:02:24.200 --> 00:02:28.800
-Your master key isn't in any
-backup, so keep it somewhere safe,
+00:01:54.900 --> 00:01:58.467
+It rehearses the migration on a copy
+and compares it with your live data.
 
-00:02:28.800 --> 00:02:30.200
-separate from the dump.
+00:01:58.467 --> 00:02:01.100
+Only then does it migrate,
+start, and check health.
 
-00:02:30.233 --> 00:02:33.833
+00:02:01.133 --> 00:02:02.600
+What's kept? All your data.
+
+00:02:02.600 --> 00:02:06.067
+Every migration in this release
+passes the updater's additive rules:
+
+00:02:06.067 --> 00:02:09.433
+it adds tables, columns,
+indexes, checks and access rules,
+
+00:02:09.433 --> 00:02:11.033
+and at most loosens a rule.
+
+00:02:11.033 --> 00:02:15.033
+The updater refuses any release whose
+migrations would drop, rename, retype,
+
+00:02:15.033 --> 00:02:16.433
+delete or overwrite data.
+
+00:02:16.433 --> 00:02:20.100
+The images are built for both A M
+D sixty four and A R M sixty four.
+
+00:02:20.167 --> 00:02:23.700
 If an upgrade fails part way, it
-rolls back by swapping images.
+swaps the images back by itself,
 
-00:02:33.833 --> 00:02:37.500
-The previous compose and env files
-and the previous images come back,
-
-00:02:37.500 --> 00:02:39.267
+00:02:23.700 --> 00:02:25.033
 and the services restart on them.
 
-00:02:39.267 --> 00:02:43.167
-The database is never restored,
-dropped or recreated by an upgrade.
+00:02:25.033 --> 00:02:27.867
+The database is never
+restored, dropped or recreated.
 
-00:02:43.167 --> 00:02:45.900
-Restoring a backup is
-a manual last resort,
+00:02:27.867 --> 00:02:29.767
+It is built that way: nothing was removed,
 
-00:02:45.900 --> 00:02:49.700
-for damage something else caused.
-Never restore over the live database.
+00:02:29.767 --> 00:02:32.433
+so the old images start
+again on the same database.
 
-00:02:49.700 --> 00:02:52.467
-Rename it first, then
-restore into a new one.
+00:02:32.467 --> 00:02:36.000
+Check it worked. G T M upgrade with
+check shows the release you run,
 
-00:02:52.467 --> 00:02:55.333
-gtm upgrade with help
-prints the exact commands.
+00:02:36.000 --> 00:02:38.633
+and G T M doctor shows which
+of your sources are live.
 
-00:02:55.400 --> 00:02:58.967
-The worry: a rollback that never
-restores the database sounds risky.
+00:02:38.633 --> 00:02:40.400
+Make sure the worker runs the new version,
 
-00:02:58.967 --> 00:03:01.733
-It's the safe part. Every
-migration only adds,
+00:02:40.400 --> 00:02:42.600
+because bigger enrichment
+runs are background jobs.
 
-00:03:01.733 --> 00:03:04.867
-so the previous code runs
-fine on the migrated database.
+00:02:42.600 --> 00:02:45.567
+Ask your agent for the rescan
+preview before the first rescan,
 
-00:03:04.867 --> 00:03:07.700
-Nothing was dropped, so
-nothing needs restoring.
+00:02:45.567 --> 00:02:47.433
+because scores can move once.
 
-00:03:07.767 --> 00:03:09.733
-Fifth, two things to expect.
+00:02:47.433 --> 00:02:49.533
+Then reconnect your coding
+agent with slash M C P,
 
-00:03:09.733 --> 00:03:13.500
-Coming from the older images,
-expect local only ports.
+00:02:49.533 --> 00:02:52.400
+and run G T M init with
+refresh in each project.
 
-00:03:13.500 --> 00:03:17.400
-The console, API and MCP
-bind to 127.0.0.1 by default.
+00:02:52.467 --> 00:02:54.167
+Going back after a good upgrade.
 
-00:03:17.400 --> 00:03:22.467
-Only your machine reaches them. Both
-gtm up and gtm upgrade warn you first,
+00:02:54.167 --> 00:02:58.067
+First, G T M upgrade, rollback
+check, zero point three point one.
 
-00:03:22.467 --> 00:03:27.367
-and the setting lands in your .env.
-If people reach the server by address,
+00:02:58.067 --> 00:03:01.233
+It's read only, and tells you
+if anything blocks going back.
 
-00:03:27.367 --> 00:03:30.633
-set GTMOS_BIND_ADDRESS
-or run gtm up with bind.
+00:03:01.233 --> 00:03:04.967
+Then G T M upgrade, rollback,
+zero point three point one, yes.
 
-00:03:30.633 --> 00:03:33.767
-Better still, put a
-reverse proxy in front.
+00:03:04.967 --> 00:03:07.667
+It swaps the images back
+and waits for the A P I.
 
-00:03:33.833 --> 00:03:36.933
-Then the apps. An upgrade
-changes no installed engine app.
+00:03:07.700 --> 00:03:11.633
+What is guaranteed? Going back changes
+no row in your database. What is not?
 
-00:03:36.933 --> 00:03:41.267
-New versions arrive through apps
-update, which is owner or admin only.
+00:03:11.633 --> 00:03:13.300
+The old images must still be there.
 
-00:03:41.267 --> 00:03:45.367
-In the console: Settings, Packages,
-Engine app updates, Propose update.
+00:03:13.300 --> 00:03:15.600
+Edits you made to the env
+file since are lost from it,
 
-00:03:45.367 --> 00:03:47.900
-Or ask your agent: "Which
-engine apps have updates".
+00:03:15.600 --> 00:03:17.700
+though your current file
+is kept under a new name.
 
-00:03:47.900 --> 00:03:49.733
-A second person approves,
+00:03:17.767 --> 00:03:21.467
+Restoring a backup is a different
+job, the last resort for damaged data.
 
-00:03:49.733 --> 00:03:52.633
-and your edits are merged
-in with a three way merge.
+00:03:21.467 --> 00:03:25.733
+G T M restore, then the file. It
+never restores over the live database.
 
-00:03:52.633 --> 00:03:54.433
-If an edit overlaps the release,
+00:03:25.733 --> 00:03:28.567
+It renames yours and keeps
+it, restores into a new one,
 
-00:03:54.433 --> 00:03:57.433
-that app waits until you
-choose Keep mine or Take new.
+00:03:28.567 --> 00:03:30.633
+and puts yours back if anything fails.
 
-00:03:57.467 --> 00:04:01.367
-Last, work the checklist. The doctor
-shows the sources you expect as live,
+00:03:30.667 --> 00:03:32.433
+When it refuses, read the message.
 
-00:04:01.367 --> 00:04:03.533
-and its Harness section has no stale line.
+00:03:32.433 --> 00:03:34.767
+It names the check that failed,
+and nothing was changed.
 
-00:04:03.533 --> 00:04:07.833
-Health reports the new version on
-the API, worker, MCP and console.
+00:03:34.767 --> 00:03:38.200
+Too old a C L I: run the install
+line. Left off yes: add it.
 
-00:04:07.833 --> 00:04:11.100
-The upgrade said verification
-passed, a snapshot exists,
+00:03:38.200 --> 00:03:42.133
+Ended with re verified, not upgraded:
+you were pinned, so name the target.
 
-00:04:11.100 --> 00:04:12.467
-and your row counts match.
+00:03:42.200 --> 00:03:44.367
+Run it back. Update the C L I. Back up.
 
-00:04:12.467 --> 00:04:16.600
-Preview the rescan before the first
-one, because scores can move once.
+00:03:44.367 --> 00:03:46.900
+Check, dry run, then
+upgrade with to and yes.
 
-00:04:16.600 --> 00:04:18.867
-Propose one send to an internal address,
+00:03:46.900 --> 00:03:48.033
+A failure swaps the images back.
 
-00:04:18.867 --> 00:04:21.233
-and confirm a different
-person must approve it.
+00:03:48.033 --> 00:03:52.467
+Take a backup first, and keep your
+master key somewhere separate.
 
-00:04:21.233 --> 00:04:25.233
-Then run gtm init with refresh in
-each project. Or ask your agent:
+00:03:52.467 --> 00:03:54.833
+Next, Tutorial: when
+something looks wrong,
 
-00:04:25.233 --> 00:04:28.567
-"Run the post upgrade checklist
-and tell me what is not green".
-
-00:04:28.633 --> 00:04:33.900
-Run it back: CLI first, then check and
-dry run. Backup, rehearsal, migrate.
-
-00:04:33.900 --> 00:04:36.933
-An upgrade only adds, and a
-failure swaps images back,
-
-00:04:36.933 --> 00:04:38.733
-never touching your data.
-
-00:04:38.767 --> 00:04:41.267
-You get a signed path,
-a rehearsal on a copy,
-
-00:04:41.267 --> 00:04:43.367
-and a rollback that
-never touches your data.
-
-00:04:43.367 --> 00:04:45.967
-Keep your master key somewhere separate.
-
-00:04:45.967 --> 00:04:48.633
-Coming next, Tutorial:
-when something looks wrong,
-
-00:04:48.633 --> 00:04:50.833
+00:03:54.833 --> 00:03:56.700
 where the cheapest check comes first.
