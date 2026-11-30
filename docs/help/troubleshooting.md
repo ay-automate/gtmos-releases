@@ -85,11 +85,11 @@ Also: `Cannot sign: your own agent proposed this version for signing -- a differ
 
 **Fix it**
 
-- **Console:** another owner or admin signs in Environments > Go live. If you work alone, choose "I can approve my own changes" in Settings > Safety.
+- **Console:** another person signs in Environments > Go live. If you work alone, choose "I can approve my own changes" in Settings > Safety.
 - **Ask your agent:** "Ask the owners to let me approve my own changes." The agent can only record the request (`org.approval_policy.request_change`).
 - **MCP or CLI:** a second person runs `gtm definition sign <ref> --env <env>`.
 
-**Who can do it:** a different owner or admin, or the same person once an owner or admin allows self-approval.
+**Who can do it:** any human member who did not propose the version and whose agent did not propose it, or the same person once an owner or admin allows self-approval.
 
 ### definition.sign is human-only {#definition-sign-is-human-only}
 
@@ -103,7 +103,7 @@ Also: `Cannot sign: your own agent proposed this version for signing -- a differ
 - **Ask your agent:** "List what needs a signature."
 - **MCP or CLI:** a person runs `gtm definition sign <ref> --env <env>` from their own signed-in session.
 
-**Who can do it:** a person. In a one-person organization, the owner can let one named agent sign some reviewed definition kinds (`approval.solo_grant.create` with `signKinds`).
+**Who can do it:** a person. In a solo organization, the owner can let one named agent sign some reviewed definition kinds (`approval.solo_grant.create` with `signKinds`). That agent signs with `definition.agent_sign`, never with `definition.sign`.
 
 ## Dry Mode and engine modes {#dry-mode-and-engine-modes}
 
@@ -113,7 +113,7 @@ Two switches hold outward actions, and one setting holds AI calls. Turning one o
 |---|---|---|---|---|
 | Organization Dry Mode | Settings > Safety > Dry Mode | `policy.set_dry_mode` | Owner or admin, signed in as a person. An agent can only turn it on: its "off" becomes a proposal. | "Held by organization-wide Dry Mode (the org switch, currently on)." A banner on every page. |
 | Each engine's own mode | Settings > Safety > Engines | `policy.engine_modes.set` | Owner or admin. An agent can set an engine dry at once: "live" from an agent becomes a proposal. | "Held by the `<Engine>` engine's own mode (`<key>` = dry), not by organization Dry Mode." |
-| Plays engine mode | Settings > Safety > Engines | `policy.engine_modes.set` with engine `plays` | Owner or admin. | "Held by the Plays engine's own mode (plays = dry), which applies to every action a play takes." |
+| Plays engine mode | Settings > Safety > Engines | `policy.engine_modes.set` with engine `plays` | Owner or admin. | "Held by the Lifecycle plays engine's own mode (plays = dry), which applies to every action a play takes; organization Dry Mode is not what holds it." |
 | Hold AI calls under Dry Mode | Settings > Safety > AI calls under Dry Mode | `policy.dry_mode.ai_hold.set` | Owner or admin, signed in as a person. Never an agent. | "`<what>` did not use the model: AI calls are held while Dry Mode is on (the AI hold). Nothing was sent to a provider." |
 
 Read the state at any time with `policy.dry_status`: one line per engine, which switch holds it, and how to change it.
@@ -152,7 +152,7 @@ Often after `Drafted, nothing was done:` or `Held as a draft.`
 **Who can do it:** owner or admin. Setting an engine live is always a person's decision.
 
 > [!CHANGED] From 0.3.2
-> The message says which switch holds the action. In 0.3.1 every hold read as "Dry Mode is on", even when only the engine's own mode held it.
+> The message says which switch holds the action. In 0.3.1 many console and approval messages said "Dry Mode is on" even when only the engine's own mode held the action.
 
 ### The engine follows the organization's engine default, which is dry {#engine-follows-the-default-which-is-dry}
 
@@ -181,7 +181,7 @@ Also: the Mission Control chip `Live, N engines dry`.
 **Who can do it:** owner or admin.
 
 > [!CHANGED] From 0.3.2
-> This banner and the chip are new. In 0.3.1 the console showed "Live" while engines were still dry.
+> This banner and the Mission Control chip are new. In 0.3.1 nothing warned that engines stayed dry after organization Dry Mode was turned off: check Settings > Safety > Engines.
 
 ## AI calls under Dry Mode {#ai-calls-under-dry-mode}
 
@@ -205,13 +205,13 @@ Examples of `<what>`: "The stage map AI suggestion", "The studio draft", "The ad
 > Releasing the hold lets prompts and the data they refer to reach your AI provider. Spend caps and privacy rules still apply, and external sends stay held. Embeddings and search indexing are outside the hold.
 
 > [!CHANGED] From 0.3.2
-> The AI hold is new. In 0.3.1, Dry Mode did not hold AI calls.
+> The setting is new. In 0.3.1, Dry Mode already held AI calls made through the model gateway (AI drafts), with no way to let them run while Dry Mode stayed on. AI field fill, Studio drafting, the stage map AI suggestion and the adapter mapping called the model directly and ran under Dry Mode.
 
 ### field.backfill did not run: AI calls are held {#field-backfill-did-not-run}
 
 **Message:** `field.backfill did not run: AI calls are held while Dry Mode is on (the AI hold). Nothing was sent to a provider.`
 
-Also: `field.backfill for "<field>" on <type> did not run: ...`, with code `POLICY_DENIED` and reason `ai_hold`.
+Also: `field.backfill for "<field>" on <type> did not run: AI calls are held while Dry Mode is on (the AI hold). Nothing was sent to a provider.`, with code `POLICY_DENIED` and reason `ai_hold`.
 
 **Why:** AI field fill has no plain fallback, so it is refused before anything is queued.
 
@@ -220,7 +220,7 @@ Also: `field.backfill for "<field>" on <type> did not run: ...`, with code `POLI
 **Who can do it:** owner or admin, signed in as a person.
 
 > [!CHANGED] From 0.3.2
-> New. In 0.3.1 AI field fill ran under Dry Mode.
+> New. In 0.3.1 AI field fill called the model directly and ran under Dry Mode.
 
 ### Dry Mode is on, so the AI call was held {#dry-mode-on-ai-call-held}
 
@@ -245,7 +245,9 @@ Who approves depends on one setting, **Who can approve changes** in Settings > S
 - **A second person must approve** (`second_person_required`, the default): the person who proposed a change, or whose agent proposed it, cannot approve or run it.
 - **I can approve my own changes** (`self_approval_allowed`): an owner or admin signed in as a person approves, signs and runs their own changes and their agents' proposals.
 
-Only an owner or admin signed in as a person changes it. An agent never approves on its own. In a one-person organization the owner can give one named agent a limited, revocable right to approve internal changes (`approval.solo_grant.create`): internal effects only, never a send, never its own proposals, never safety, access or money settings.
+Only an owner or admin signed in as a person changes it. An agent never approves on its own authority.
+
+In a solo organization ("I can approve my own changes" and one owner who can approve), the owner, signed in as a person, can give one named agent a limited, time-limited, revocable right (`approval.solo_grant.create`). By default it covers internal effects up to risk tier T2, never a send, never the agent's own proposals, never policy, safety, access or money settings. The owner can opt in to more: definition kinds the agent may sign (`signKinds`), promotions (`promote`), and a broad grant up to T3 that also lets the agent approve its own work (flagged in the audit) and take some human-only operations such as `signals.verify`. Sends are never covered.
 
 ### An action proposed by your own agent must be approved by a different person {#own-agent-different-person}
 
@@ -309,7 +311,7 @@ Also: `Operation "<operation>" can only be performed by a human`
 
 ### Role does not hold action.approve {#role-does-not-hold-action-approve}
 
-**Message:** `Role "member" does not hold action.approve`
+**Message:** `Role "<role>" does not hold action.approve`
 
 **Why:** only owners and admins approve.
 
@@ -343,7 +345,7 @@ Over MCP or REST: `ActionApproval has expired` (code `CONFLICT`).
 
 | Reason | What to do |
 |---|---|
-| `needs_person_to_execute` | A person opens the approval and clicks Execute. |
+| `needs_person_to_execute` | A person opens the approval and clicks "Run it now". |
 | `blocked_by_dry_mode` | A dry switch holds it. Read `policy.dry_status` and change the switch it names. |
 | `distinct_executor_required` | Under "A second person must approve", the approver or another owner or admin runs it, not the proposer. |
 | `self_approval_needs_signed_in_person` | Run it while signed in as yourself, not with an API key or a flow. |
@@ -351,7 +353,7 @@ Over MCP or REST: `ActionApproval has expired` (code `CONFLICT`).
 
 **Fix it**
 
-- **Console:** Approvals > open the approval > Execute, while signed in as yourself.
+- **Console:** Approvals > open the approval > "Run it now", while signed in as yourself.
 - **Ask your agent:** "Why did approval `<id>` not run? Read runtime.get_approval."
 - **MCP or CLI:** a person runs `runtime.execute_approval`.
 
@@ -384,7 +386,7 @@ Code `VALIDATION_FAILED`, with `blocked_draft_hygiene` in the details.
 
 **Fix it**
 
-- **Console:** Outreach > held drafts. Open the draft, read the reasons, edit it, or regenerate it. Owners and admins can discard flagged drafts in bulk from the Approve lane ("Drafts that need a fix").
+- **Console:** Outreach > held drafts. Open the draft, read the reasons, edit it, or regenerate it. Owners and admins can discard flagged drafts in bulk from Outreach > Approve lane ("Drafts that need a fix").
 - **Ask your agent:** "Fix the held drafts that need a fix." The agent can edit a draft (`outreach.edit_draft`) or write it again (`outreach.draft_personalized_message`). It cannot approve the send.
 - **MCP or CLI:** `outreach.lint_drafts` lists held drafts with their problems. Then `outreach.edit_draft`, and propose the send again.
 
@@ -461,7 +463,7 @@ Code `FORBIDDEN`, check `lane_required`.
 
 - **Console:** set a lane on the sequence, then propose the send again.
 - **Ask your agent:** "Bind this send to the primary email lane." The agent passes `laneKey` and `environmentId` to `outreach.send_message`, or sets the lane on the sequence.
-- **MCP or CLI:** activate the lane first with `gtm lane activate <laneKey> --env <env>`. It proposes the activation. A different person approves it.
+- **MCP or CLI:** activate the lane first with `gtm lane activate <laneKey> --env <environment id>` (the environment's id from `env.list`, not its key such as prod). It proposes the activation. A different person approves it.
 
 **Who can do it:** anyone with the build scope proposes the activation. A person approves.
 
@@ -509,8 +511,8 @@ Code `FORBIDDEN`, check `sender_address_required`.
 **Fix it**
 
 - **Console:** fix the DNS records at your domain host, then activate the lane again.
-- **Ask your agent:** "Activate the lane again and show me the domainAuth result."
-- **MCP or CLI:** `gtm lane activate <laneKey> --env <env> --json` shows each leg. Pass `dkimSelector` on `lane.activate` when your provider uses its own selector (Resend uses `resend`).
+- **Ask your agent:** "Activate the lane again and show me which leg fails."
+- **MCP or CLI:** `gtm lane activate <laneKey> --env <environment id>` (the environment's id, not its key such as prod). In prod the refusal message itself lists each leg (`spf=`, `dkim=`, `dmarc=`); the CLI prints only `FORBIDDEN: <message>`. `--json` shows `domainAuth` only when the activation is proposed. Pass `dkimSelector` on `lane.activate` when your provider uses its own selector (Resend uses `resend`).
 
 **Who can do it:** whoever manages the domain's DNS fixes the records. Anyone with the build scope proposes the activation. A person approves it.
 
@@ -520,7 +522,9 @@ Code `FORBIDDEN`, check `sender_address_required`.
 
 **Why:** quiet hours or the step's send window apply in the recipient's local time. The send waits. It is not dropped.
 
-**Fix it:** wait, or change the step's send window or the quiet hours in the guardrails. If the message says the window "never overlaps the quiet hours", the step can never be sent until you change one of them.
+**Fix it:** wait, or change the step's send window or the quiet hours in the guardrails.
+
+When the two windows never overlap, the send is refused instead of held: `The sequence step's send window (<start>-<end>) never overlaps the quiet hours (<start>-<end>), so this step can never be sent. Change the step's window in the sequence or the quiet hours.`
 
 **Who can do it:** an owner or admin changes guardrails.
 
@@ -565,7 +569,7 @@ Also: the "Held" column in Data health, and `<n> record(s) are held because thei
 
 ### Archived in GTM OS {#archived-in-gtm-os}
 
-**Message:** `<object>: <n> read, <m> mirrored (<a> new, <b> updated, <c> already up to date), <k> not mirrored (<x> archived in GTM OS, so hidden and not counted in Data health; ...)`
+**Message:** `<object>: <n> read, <m> mirrored (<a> new, <b> updated, <c> already up to date), <k> not mirrored (<x> archived in GTM OS, so hidden and not counted in Data health; <other reasons>)`
 
 Also: `Last sync <time>: <status>, <n> rows read (<x> archived in GTM OS), <w> warnings.`
 
@@ -665,7 +669,7 @@ Also: `Only a human can verify or dispute a signal.`
 
 **Fix it:** a person verifies in Signals > Review. Ask your agent for the list and the evidence, then decide yourself.
 
-**Who can do it:** a person. In a one-person organization the owner can give one named agent a broad, limited right that covers verifying (`approval.solo_grant.create`).
+**Who can do it:** a person. In a solo organization the owner can give one named agent a broad grant (`approval.solo_grant.create`), which also covers `signals.verify`.
 
 ### Record a signal: the date is refused {#record-a-signal-date-refused}
 
@@ -695,8 +699,8 @@ Also: `Only a human can verify or dispute a signal.`
 **Fix it**
 
 - **Console:** Integrations > Other > Looot card: paste your organization's looot key and click Test. The message names an older page: the key goes on Integrations > Other.
-- **Ask your agent:** "Test the looot connection and tell me which key real calls use." From 0.3.2 the agent can run `connections.test` itself when its key holds connection.manage.
-- **MCP or CLI:** `connections.test` returns `resolver`: which key a real call uses (console connection, instance .env or missing) and whether it is usable.
+- **Ask your agent:** "Test the looot connection and tell me which key real calls use." From 0.3.2 the agent can run `connections.test` itself when its key holds connection.manage, and it reads which key real calls use from `instance.readiness` (`credentials`).
+- **MCP or CLI:** a person's `connections.test` result carries `resolver`: which key a real call uses (console connection, instance .env or missing) and whether it is usable.
 
 **Who can do it:** owner or admin adds the key.
 
@@ -781,7 +785,7 @@ In the console: "Run queued", then Recent runs shows "`<n>` of `<N>`".
 
 ### An enrichment run for this record type is already running {#enrichment-already-running}
 
-**Message:** `An enrichment run for this record type is already running (run <id>), so nothing new was queued or spent.`
+**Message:** `An enrichment run for this record type is already <status> (run <id>), so nothing new was queued or spent.` (`<status>` is queued or running.)
 
 **Why:** one run per record type at a time.
 
@@ -841,18 +845,18 @@ In the console: "Run queued", then Recent runs shows "`<n>` of `<N>`".
 
 Code `FORBIDDEN`, reason `agent_denied_tool`.
 
-**Why:** some connected-app tools are closed to agents. An agent key is refused write, destructive and unclassified tools of an app whose category is restricted, tools that can reach any web address, and every tool of an app in the people or contact data, enrichment, lead generation, prospecting, web search, scraping or crawling, browser, raw HTTP or webhook, or AI model categories.
+**Why:** agent keys are closed to some app categories. For a granted app labelled automation or developer tools (or with no category), only proven read-only tools are open; its write, destructive and unclassified tools stay closed. Apps in people or contact data, enrichment, lead generation, prospecting, web search, scraping or crawling, browser, HTTP, webhook, proxy or AI model categories stay closed to agents, reads included.
 
 **Fix it**
 
-- **Console:** a person runs the action, or an owner or admin allows that tool for agents in the tool's policy (Integrations, the app page).
+- **Console:** a person runs the action. There is no console control to allow a tool for agents.
 - **Ask your agent:** "Search the tools and tell me why this one is blocked." `integrations.search_tools` returns `agentBlockedReason`.
-- **MCP or CLI:** a person runs `integrations.tool_policy.set`. Loosening a policy becomes a proposal that a different person approves.
+- **MCP or CLI:** a person runs `integrations.tool_policy.set` with `{"appSlug", "toolSlug", "allowAgents": true}`. It becomes a proposal that a different person approves.
 
 **Who can do it:** owner or admin, signed in as a person.
 
 > [!CHANGED] From 0.3.2
-> An agent key that holds an app's grant can read that app's proven read-only tools whatever the category label says (for example a CRM's pipeline stages). In 0.3.1 such reads were refused for apps labelled as marketing automation.
+> An agent key that holds an app's grant can read that app's proven read-only tools even when it is labelled automation or developer tools (for example a CRM's pipeline stages). The people-data, enrichment, lead generation, prospecting, search, scraping, browser, HTTP and AI model categories stay closed. In 0.3.1 such reads were refused for apps labelled as marketing automation.
 
 ### Google Search Console is required for SEO & GEO {#gsc-required-for-seo-geo}
 
@@ -888,7 +892,7 @@ Also on SEO & GEO: `Ahrefs not connected`.
 
 **Message:** `upgrading to <version> needs gtm CLI <need> or newer (you have <cli>) -- first run: npm i -g @gtmos/cli@<need>`
 
-Printed as `[gtm upgrade] ... Nothing was changed.`
+Printed as `[gtm upgrade] upgrading to <version> needs gtm CLI <need> or newer (you have <cli>) -- first run: npm i -g @gtmos/cli@<need>. Nothing was changed.`
 
 **Why:** the CLI writes the compose file your instance runs with, so it must be at least as new as the release you move to.
 
@@ -950,7 +954,7 @@ Members see: `Background work is off. Some tasks will wait until it is started.`
 
 ### The console cannot start or stop the worker on this install {#console-cannot-start-worker}
 
-**Message:** `The console cannot start or stop the worker on this install. Start it yourself with gtm worker start (or run the worker service of your install; gtm up starts it).`
+**Message:** ``The console cannot start or stop the worker on this install. Start it yourself with `gtm worker start` (or run the worker service of your install; `gtm up` starts it).``
 
 **Why:** the Start and Stop buttons work only where the API runs the opt-in supervisor. A Docker install shows the start command instead.
 
@@ -1043,7 +1047,7 @@ In `gtm doctor`: `STEP ONE  AI model not connected.`
 
 **Message:** `The model subscription runner is on, but no runner has been seen in the last 60 seconds.`
 
-Also, from "Check it now": `No runner has been seen in the last minute. Start gtm runner run on the computer where the CLI is signed in, then check again.`
+Also, from "Check it now": ``No runner has been seen in the last minute. Start `gtm runner run` on the computer where the CLI is signed in, then check again.``
 
 **Why:** the subscription runner sends AI work to a vendor CLI on a person's own computer. That computer must run `gtm runner run`.
 

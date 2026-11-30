@@ -3,6 +3,7 @@
     "message": "My change is not used (no error)",
     "anchor": "my-change-is-not-used",
     "page": "help/troubleshooting.html",
+    "type": "symptom",
     "title": "My change is not used (no error)",
     "area": "Definitions and going live"
   },
@@ -10,6 +11,7 @@
     "message": "N definitions are in dev, not live (prod).",
     "anchor": "definitions-are-in-dev-not-live",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "N definitions are in dev, not live",
     "area": "Definitions and going live"
   },
@@ -17,6 +19,7 @@
     "message": "Cannot promote \"<kind>/<key>\" to prod-class environment \"prod\" -- the source version (v<N>) is \"draft\", not \"signed\"",
     "anchor": "cannot-promote-not-signed",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Cannot promote to prod-class environment: not signed",
     "area": "Definitions and going live"
   },
@@ -24,6 +27,7 @@
     "message": "Definitions cannot be published directly into a prod-class environment (\"prod\") -- publish to a lower environment, sign it, then promote",
     "anchor": "definitions-cannot-be-published-into-prod",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Definitions cannot be published directly into a prod-class environment",
     "area": "Definitions and going live"
   },
@@ -31,6 +35,7 @@
     "message": "Cannot sign: you proposed this version for signing -- a different person must sign it (four-eyes)",
     "anchor": "cannot-sign-different-person",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Cannot sign: a different person must sign it",
     "area": "Definitions and going live"
   },
@@ -38,6 +43,7 @@
     "message": "Cannot sign: your own agent proposed this version for signing -- a different person must sign it (four-eyes)",
     "anchor": "cannot-sign-different-person",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Cannot sign: a different person must sign it",
     "area": "Definitions and going live"
   },
@@ -45,6 +51,7 @@
     "message": "definition.sign is human-only -- an agent principal can never sign a definition",
     "anchor": "definition-sign-is-human-only",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "definition.sign is human-only",
     "area": "Definitions and going live"
   },
@@ -52,6 +59,7 @@
     "message": "Held by organization-wide Dry Mode (the org switch, currently on). Turn it off in Settings > Safety > Dry Mode (policy.set_dry_mode: an owner or admin, signed in as a person; an agent can only turn it on). Engines that are still dry stay held after that until each is set live too (policy.dry_status lists which).",
     "anchor": "held-by-organization-wide-dry-mode",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Held by organization-wide Dry Mode",
     "area": "Dry Mode and engine modes"
   },
@@ -59,6 +67,7 @@
     "message": "Drafted, nothing was done:",
     "anchor": "held-by-organization-wide-dry-mode",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Held by organization-wide Dry Mode",
     "area": "Dry Mode and engine modes"
   },
@@ -66,6 +75,7 @@
     "message": "Held as a draft.",
     "anchor": "held-by-organization-wide-dry-mode",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Held by organization-wide Dry Mode",
     "area": "Dry Mode and engine modes"
   },
@@ -73,6 +83,7 @@
     "message": "Held by the <Engine> engine's own mode (<key> = dry), not by organization Dry Mode. Set the <key> engine live in Settings > Safety > Engines (policy.engine_modes.set with engine \"<key>\" and mode \"live\": an owner or admin; an agent can only propose it). Turning organization Dry Mode off does not change this.",
     "anchor": "held-by-the-engine-own-mode",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Held by the engine's own mode, not by organization Dry Mode",
     "area": "Dry Mode and engine modes"
   },
@@ -80,6 +91,7 @@
     "message": "Held by the <Engine> engine's mode (<key>): it has no mode of its own yet, so it follows the organization's engine default, which is dry; organization Dry Mode is not what holds it.",
     "anchor": "engine-follows-the-default-which-is-dry",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "The engine follows the organization's engine default, which is dry",
     "area": "Dry Mode and engine modes"
   },
@@ -87,6 +99,7 @@
     "message": "Organization Dry Mode is off, but N engines are still in its own dry mode and only draft: <names>. Turning organization Dry Mode off does not set an engine live. Set them live in Settings > Safety > Engines.",
     "anchor": "org-dry-mode-off-engines-still-dry",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Organization Dry Mode is off, but engines are still dry",
     "area": "Dry Mode and engine modes"
   },
@@ -94,6 +107,7 @@
     "message": "Live, N engines dry",
     "anchor": "org-dry-mode-off-engines-still-dry",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Organization Dry Mode is off, but engines are still dry",
     "area": "Dry Mode and engine modes"
   },
@@ -101,6 +115,7 @@
     "message": "<what> did not use the model: AI calls are held while Dry Mode is on (the AI hold). Nothing was sent to a provider.",
     "anchor": "did-not-use-the-model-ai-hold",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Did not use the model: AI calls are held while Dry Mode is on",
     "area": "AI calls under Dry Mode"
   },
@@ -108,13 +123,15 @@
     "message": "field.backfill did not run: AI calls are held while Dry Mode is on (the AI hold). Nothing was sent to a provider.",
     "anchor": "field-backfill-did-not-run",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "field.backfill did not run: AI calls are held",
     "area": "AI calls under Dry Mode"
   },
   {
-    "message": "field.backfill for \"<field>\" on <type> did not run: ...",
+    "message": "field.backfill for \"<field>\" on <type> did not run: AI calls are held while Dry Mode is on (the AI hold). Nothing was sent to a provider.",
     "anchor": "field-backfill-did-not-run",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "field.backfill did not run: AI calls are held",
     "area": "AI calls under Dry Mode"
   },
@@ -122,6 +139,7 @@
     "message": "Dry Mode is on, so the AI call was held and nothing was spent. An owner or admin can turn Dry Mode off, or let AI calls run under Dry Mode, in Settings > Safety.",
     "anchor": "dry-mode-on-ai-call-held",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Dry Mode is on, so the AI call was held",
     "area": "AI calls under Dry Mode"
   },
@@ -129,6 +147,7 @@
     "message": "This engine is still in dry mode, so the AI call was held and nothing was spent. An owner or admin can set the engine live in Settings > Safety.",
     "anchor": "dry-mode-on-ai-call-held",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Dry Mode is on, so the AI call was held",
     "area": "AI calls under Dry Mode"
   },
@@ -136,6 +155,7 @@
     "message": "An action proposed by your own agent must be approved by a different person",
     "anchor": "own-agent-different-person",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "An action proposed by your own agent must be approved by a different person",
     "area": "Approvals"
   },
@@ -143,6 +163,7 @@
     "message": "An action cannot be approved by the identity that proposed it",
     "anchor": "own-agent-different-person",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "An action proposed by your own agent must be approved by a different person",
     "area": "Approvals"
   },
@@ -150,6 +171,7 @@
     "message": "You are the only member and a second person must approve every change, so your own changes cannot be approved. Choose \"I can approve my own changes\" in Settings > Safety, or add a second owner or admin (gtm member add).",
     "anchor": "only-member-second-person",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "You are the only member and a second person must approve every change",
     "area": "Approvals"
   },
@@ -157,6 +179,7 @@
     "message": "Only an owner or admin signed in as a person can change who approves changes. An agent, a service, an API key or an automation cannot.",
     "anchor": "only-owner-admin-person-approval-policy",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Only an owner or admin signed in as a person can change who approves changes",
     "area": "Approvals"
   },
@@ -164,6 +187,7 @@
     "message": "An agent principal cannot approve or reject an action approval -- only a human can",
     "anchor": "agent-cannot-approve",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "An agent principal cannot approve or reject an action approval",
     "area": "Approvals"
   },
@@ -171,13 +195,15 @@
     "message": "Operation \"<operation>\" can only be performed by a human",
     "anchor": "agent-cannot-approve",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "An agent principal cannot approve or reject an action approval",
     "area": "Approvals"
   },
   {
-    "message": "Role \"member\" does not hold action.approve",
+    "message": "Role \"<role>\" does not hold action.approve",
     "anchor": "role-does-not-hold-action-approve",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Role does not hold action.approve",
     "area": "Approvals"
   },
@@ -185,6 +211,7 @@
     "message": "This approval expired. Archive it, or ask the proposer to propose again.",
     "anchor": "approval-expired",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "This approval expired",
     "area": "Approvals"
   },
@@ -192,6 +219,7 @@
     "message": "ActionApproval has expired",
     "anchor": "approval-expired",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "This approval expired",
     "area": "Approvals"
   },
@@ -199,6 +227,7 @@
     "message": "Approved, but <cause>, so running it now would only make a draft and nothing would be done.",
     "anchor": "approved-but-nothing-ran",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Approved, but nothing ran",
     "area": "Approvals"
   },
@@ -206,6 +235,7 @@
     "message": "this draft is not fit to send -- <reason>; <reason>",
     "anchor": "draft-not-fit-to-send",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "This draft is not fit to send",
     "area": "Outreach and sending"
   },
@@ -213,6 +243,7 @@
     "message": "this draft breaks the brand's safety rules -- <violations>",
     "anchor": "draft-breaks-brand-safety",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "This draft breaks the brand's safety rules",
     "area": "Outreach and sending"
   },
@@ -220,6 +251,7 @@
     "message": "\"<contact>\" already has an open draft email message in this sequence (<message id>) -- cancel or send that one before drafting another",
     "anchor": "contact-already-has-open-draft",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "The contact already has an open draft",
     "area": "Outreach and sending"
   },
@@ -227,6 +259,7 @@
     "message": "No AI model is connected, so this draft cannot be written: a message is never built from the goal text.",
     "anchor": "no-ai-model-draft-cannot-be-written",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "No AI model is connected, so this draft cannot be written",
     "area": "Outreach and sending"
   },
@@ -234,6 +267,7 @@
     "message": "refusing an un-laned email send: no sending lane is bound to message \"<id>\", so consent, suppression, caps, open-deal, reply-stop and unsubscribe would not run.",
     "anchor": "refusing-an-un-laned-send",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Refusing an un-laned send",
     "area": "Outreach and sending"
   },
@@ -241,6 +275,7 @@
     "message": "email sends require a bound mailbox so warm-up and per-mailbox daily caps can be enforced",
     "anchor": "email-sends-require-a-bound-mailbox",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Email sends require a bound mailbox",
     "area": "Outreach and sending"
   },
@@ -248,6 +283,7 @@
     "message": "mailbox \"<mailbox>\" has reached its warm-up daily send cap",
     "anchor": "email-sends-require-a-bound-mailbox",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Email sends require a bound mailbox",
     "area": "Outreach and sending"
   },
@@ -255,6 +291,7 @@
     "message": "email lane \"<laneKey>\" has no sender postal address: a live email send must carry one in its footer (anti-spam law), so this send is refused",
     "anchor": "lane-has-no-sender-postal-address",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "The email lane has no sender postal address",
     "area": "Outreach and sending"
   },
@@ -262,6 +299,7 @@
     "message": "lane activation refused: sending domain \"<domain>\" does not pass SPF/DKIM/DMARC -- spf=<result> (<reason>); dkim=<result>; dmarc=<result>; a prod-class env requires an explicit pass",
     "anchor": "lane-activation-refused-spf-dkim-dmarc",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Lane activation refused: the sending domain does not pass SPF/DKIM/DMARC",
     "area": "Outreach and sending"
   },
@@ -269,6 +307,7 @@
     "message": "Held, nothing was done yet: The sequence step's send window for the recipient (<time zone>) is <window>. Held until it opens. It runs when the hold ends (<time>).",
     "anchor": "held-until-send-window-opens",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Held, nothing was done yet: held until the send window opens",
     "area": "Outreach and sending"
   },
@@ -276,6 +315,7 @@
     "message": "<n> record(s) held on <v> unmapped stage value(s) -- map them in Settings > Journeys",
     "anchor": "records-held-on-unmapped-stage-values",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Records held on unmapped stage values",
     "area": "CRM sync and stage maps"
   },
@@ -283,6 +323,7 @@
     "message": "<n> record(s) are held because their stage value is not mapped yet.",
     "anchor": "records-held-on-unmapped-stage-values",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Records held on unmapped stage values",
     "area": "CRM sync and stage maps"
   },
@@ -290,13 +331,15 @@
     "message": "Preview what the first CRM sync will do",
     "anchor": "preview-first-crm-sync",
     "page": "help/troubleshooting.html",
+    "type": "symptom",
     "title": "Preview what the first CRM sync will do",
     "area": "CRM sync and stage maps"
   },
   {
-    "message": "<object>: <n> read, <m> mirrored (<a> new, <b> updated, <c> already up to date), <k> not mirrored (<x> archived in GTM OS, so hidden and not counted in Data health; ...)",
+    "message": "<object>: <n> read, <m> mirrored (<a> new, <b> updated, <c> already up to date), <k> not mirrored (<x> archived in GTM OS, so hidden and not counted in Data health; <other reasons>)",
     "anchor": "archived-in-gtm-os",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Archived in GTM OS",
     "area": "CRM sync and stage maps"
   },
@@ -304,6 +347,7 @@
     "message": "Last sync <time>: <status>, <n> rows read (<x> archived in GTM OS), <w> warnings.",
     "anchor": "archived-in-gtm-os",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Archived in GTM OS",
     "area": "CRM sync and stage maps"
   },
@@ -311,6 +355,7 @@
     "message": "Change how often the CRM syncs",
     "anchor": "change-crm-sync-schedule",
     "page": "help/troubleshooting.html",
+    "type": "symptom",
     "title": "Change how often the CRM syncs",
     "area": "CRM sync and stage maps"
   },
@@ -318,6 +363,7 @@
     "message": "Accounts created from mailbox senders",
     "anchor": "accounts-from-mailbox-senders",
     "page": "help/troubleshooting.html",
+    "type": "symptom",
     "title": "Accounts created from mailbox senders",
     "area": "CRM sync and stage maps"
   },
@@ -325,6 +371,7 @@
     "message": "No data source has been connected yet.",
     "anchor": "no-data-source-connected-yet",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "No data source has been connected yet",
     "area": "CRM sync and stage maps"
   },
@@ -332,6 +379,7 @@
     "message": "Held for review: it does not count toward scores and sellers do not see it until it is verified.",
     "anchor": "new-signals-do-not-count",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "My new signals do not count",
     "area": "Signals"
   },
@@ -339,6 +387,7 @@
     "message": "Operation \"signals.verify\" can only be performed by a human",
     "anchor": "signals-verify-human-only",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Operation signals.verify can only be performed by a human",
     "area": "Signals"
   },
@@ -346,6 +395,7 @@
     "message": "Only a human can verify or dispute a signal.",
     "anchor": "signals-verify-human-only",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Operation signals.verify can only be performed by a human",
     "area": "Signals"
   },
@@ -353,6 +403,7 @@
     "message": "That is not a real date. Pick a day from the calendar.",
     "anchor": "record-a-signal-date-refused",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Record a signal: the date is refused",
     "area": "Signals"
   },
@@ -360,6 +411,7 @@
     "message": "That date is before 1990. Give the day it happened.",
     "anchor": "record-a-signal-date-refused",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Record a signal: the date is refused",
     "area": "Signals"
   },
@@ -367,6 +419,7 @@
     "message": "That date is in the future. Give the day it happened, not a day to come.",
     "anchor": "record-a-signal-date-refused",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Record a signal: the date is refused",
     "area": "Signals"
   },
@@ -374,6 +427,7 @@
     "message": "signal.occurredAt is not a valid date: <value>",
     "anchor": "record-a-signal-date-refused",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Record a signal: the date is refused",
     "area": "Signals"
   },
@@ -381,6 +435,7 @@
     "message": "signal.occurredAt is before 1990-01-01 (<date>); give the date the event happened",
     "anchor": "record-a-signal-date-refused",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Record a signal: the date is refused",
     "area": "Signals"
   },
@@ -388,6 +443,7 @@
     "message": "signal.occurredAt is in the future (<date>); give the date the event happened",
     "anchor": "record-a-signal-date-refused",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Record a signal: the date is refused",
     "area": "Signals"
   },
@@ -395,6 +451,7 @@
     "message": "Web research is not connected, so nothing was scanned and no sample data was saved. Connect looot in Settings > Connections to scan for signals.",
     "anchor": "web-research-not-connected",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Web research is not connected, so nothing was scanned",
     "area": "Signals"
   },
@@ -402,6 +459,7 @@
     "message": "signal scan: <a>/<b> accounts, <n> new signals, $<spent> of $<cap>; <x> of <N> accounts scanned, <k> skipped as scanned within the last 7 days",
     "anchor": "signal-scan-accounts-and-cap",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Signal scan: accounts scanned, cost and the spend cap",
     "area": "Signals"
   },
@@ -409,6 +467,7 @@
     "message": "signal scan STOPPED at the spend cap after <a>/<b> accounts",
     "anchor": "signal-scan-accounts-and-cap",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Signal scan: accounts scanned, cost and the spend cap",
     "area": "Signals"
   },
@@ -416,6 +475,7 @@
     "message": "Raise signals.scan.perRunCapUsd or the org looot budget to scan the remaining accounts.",
     "anchor": "signal-scan-accounts-and-cap",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Signal scan: accounts scanned, cost and the spend cap",
     "area": "Signals"
   },
@@ -423,6 +483,7 @@
     "message": "Marked <relationship>",
     "anchor": "not-scored",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Not scored: Score only considers prospect and customer accounts",
     "area": "Qualification (Score)"
   },
@@ -430,6 +491,7 @@
     "message": "The account is marked other, and Score only considers prospect and customer accounts. Mark it prospect or customer to score it.",
     "anchor": "not-scored",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Not scored: Score only considers prospect and customer accounts",
     "area": "Qualification (Score)"
   },
@@ -437,6 +499,7 @@
     "message": "<n> accounts are marked other and not scored.",
     "anchor": "not-scored",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Not scored: Score only considers prospect and customer accounts",
     "area": "Qualification (Score)"
   },
@@ -444,6 +507,7 @@
     "message": "Nothing is recorded on this account for it. It earns nothing, and the real value is never guessed.",
     "anchor": "no-data-why-this-score",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "No data in Why this score",
     "area": "Qualification (Score)"
   },
@@ -451,13 +515,15 @@
     "message": "Queued as run <id>. It runs in the background, one record at a time; the fills of each record are stored as soon as its lookups come back. Read progress with enrichment.list_runs { \"runId\": \"<id>\" }.",
     "anchor": "enrichment-queued-as-run",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Queued as a background run",
     "area": "Enrichment and the data provider"
   },
   {
-    "message": "An enrichment run for this record type is already running (run <id>), so nothing new was queued or spent.",
+    "message": "An enrichment run for this record type is already <status> (run <id>), so nothing new was queued or spent.",
     "anchor": "enrichment-already-running",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "An enrichment run for this record type is already running",
     "area": "Enrichment and the data provider"
   },
@@ -465,6 +531,7 @@
     "message": "Headcount was not filled",
     "anchor": "headcount-not-filled",
     "page": "help/troubleshooting.html",
+    "type": "symptom",
     "title": "Headcount was not filled",
     "area": "Enrichment and the data provider"
   },
@@ -472,6 +539,7 @@
     "message": "limit and maxEntities are the same cap and differ here",
     "anchor": "limit-and-maxentities-differ",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Limit and maxEntities differ",
     "area": "Enrichment and the data provider"
   },
@@ -479,6 +547,7 @@
     "message": "Test says OK, but the scan or quote says not connected",
     "anchor": "test-ok-but-not-connected",
     "page": "help/troubleshooting.html",
+    "type": "symptom",
     "title": "Test says OK, but the scan or quote says not connected",
     "area": "Keys, connections and agent access"
   },
@@ -486,6 +555,7 @@
     "message": "Agents cannot use the tool \"<tool>\": its app is in the category \"<category>\". A person can run it, or allow it for agents in the tool's policy.",
     "anchor": "agents-cannot-use-the-tool",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Agents cannot use the tool: its app is in the category",
     "area": "Keys, connections and agent access"
   },
@@ -493,6 +563,7 @@
     "message": "Google Search Console is required for SEO & GEO -- no Search Console property is connected for this organization.",
     "anchor": "gsc-required-for-seo-geo",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Google Search Console is required for SEO & GEO",
     "area": "Keys, connections and agent access"
   },
@@ -500,6 +571,7 @@
     "message": "No Ahrefs keywords recorded: connect Ahrefs through your integrations account, then open the Visibility tab and choose Run visibility now.",
     "anchor": "ahrefs-not-connected",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Ahrefs not connected",
     "area": "Keys, connections and agent access"
   },
@@ -507,6 +579,7 @@
     "message": "Ahrefs not connected",
     "anchor": "ahrefs-not-connected",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Ahrefs not connected",
     "area": "Keys, connections and agent access"
   },
@@ -514,13 +587,15 @@
     "message": "upgrading to <version> needs gtm CLI <need> or newer (you have <cli>) -- first run: npm i -g @gtmos/cli@<need>",
     "anchor": "upgrade-needs-newer-cli",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Upgrading needs a newer gtm CLI",
     "area": "Install, upgrade, worker and backups"
   },
   {
-    "message": "[gtm upgrade] ... Nothing was changed.",
+    "message": "[gtm upgrade] upgrading to <version> needs gtm CLI <need> or newer (you have <cli>) -- first run: npm i -g @gtmos/cli@<need>. Nothing was changed.",
     "anchor": "upgrade-needs-newer-cli",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Upgrading needs a newer gtm CLI",
     "area": "Install, upgrade, worker and backups"
   },
@@ -528,6 +603,7 @@
     "message": "port <port> is already in use on this machine (<service>). Set <VARIABLE> in .env, or pass <--flag> <free-port>.",
     "anchor": "port-already-in-use",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Port is already in use on this machine",
     "area": "Install, upgrade, worker and backups"
   },
@@ -535,6 +611,7 @@
     "message": "[gtm up] could not run Docker: <error>",
     "anchor": "could-not-run-docker",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Could not run Docker, or docker compose exited",
     "area": "Install, upgrade, worker and backups"
   },
@@ -542,6 +619,7 @@
     "message": "[gtm up] docker compose exited <code>. Check the output above",
     "anchor": "could-not-run-docker",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Could not run Docker, or docker compose exited",
     "area": "Install, upgrade, worker and backups"
   },
@@ -549,6 +627,7 @@
     "message": "No worker is running. The last one reported <time> ago. <N> jobs are waiting for one.",
     "anchor": "no-worker-is-running",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "No worker is running",
     "area": "Install, upgrade, worker and backups"
   },
@@ -556,13 +635,15 @@
     "message": "Background work is off. Some tasks will wait until it is started.",
     "anchor": "no-worker-is-running",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "No worker is running",
     "area": "Install, upgrade, worker and backups"
   },
   {
-    "message": "The console cannot start or stop the worker on this install. Start it yourself with gtm worker start (or run the worker service of your install; gtm up starts it).",
+    "message": "The console cannot start or stop the worker on this install. Start it yourself with `gtm worker start` (or run the worker service of your install; `gtm up` starts it).",
     "anchor": "console-cannot-start-worker",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "The console cannot start or stop the worker on this install",
     "area": "Install, upgrade, worker and backups"
   },
@@ -570,6 +651,7 @@
     "message": "Paid and outward kinds of background work are off. They wait in the queue until you switch them on.",
     "anchor": "paid-outward-work-off",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Paid and outward kinds of background work are off",
     "area": "Install, upgrade, worker and backups"
   },
@@ -577,6 +659,7 @@
     "message": "refusing an unattended (--yes) restore with a mismatched master key; nothing was changed.",
     "anchor": "restore-mismatched-master-key",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Refusing an unattended restore with a mismatched master key",
     "area": "Install, upgrade, worker and backups"
   },
@@ -584,6 +667,7 @@
     "message": "GTMOS_MASTER_KEY is required to wrap/unwrap per-org data keys (envelope encryption) -- refusing an insecure default. This installation has no encryption key set, so it cannot store a key or a sign-in safely.",
     "anchor": "master-key-required",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "GTMOS_MASTER_KEY is required",
     "area": "Install, upgrade, worker and backups"
   },
@@ -591,6 +675,7 @@
     "message": "GTMOS_MASTER_KEY must decode (base64) to exactly 32 bytes for AES-256-GCM -- got <n> byte(s)",
     "anchor": "master-key-required",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "GTMOS_MASTER_KEY is required",
     "area": "Install, upgrade, worker and backups"
   },
@@ -598,6 +683,7 @@
     "message": "<subject> is not configured, and GTMOS_LIVE=true forbids the fixture fallback (no fake data on a live instance)",
     "anchor": "not-configured-live-mode",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Is not configured, and GTMOS_LIVE=true forbids the fixture fallback",
     "area": "Install, upgrade, worker and backups"
   },
@@ -605,6 +691,7 @@
     "message": "No model provider is configured for this workspace",
     "anchor": "no-model-provider-configured",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "No model provider is configured for this workspace",
     "area": "Install, upgrade, worker and backups"
   },
@@ -612,6 +699,7 @@
     "message": "STEP ONE  AI model not connected.",
     "anchor": "no-model-provider-configured",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "No model provider is configured for this workspace",
     "area": "Install, upgrade, worker and backups"
   },
@@ -619,13 +707,15 @@
     "message": "The model subscription runner is on, but no runner has been seen in the last 60 seconds.",
     "anchor": "subscription-runner-not-seen",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "The model subscription runner is on, but no runner has been seen",
     "area": "Install, upgrade, worker and backups"
   },
   {
-    "message": "No runner has been seen in the last minute. Start gtm runner run on the computer where the CLI is signed in, then check again.",
+    "message": "No runner has been seen in the last minute. Start `gtm runner run` on the computer where the CLI is signed in, then check again.",
     "anchor": "subscription-runner-not-seen",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "The model subscription runner is on, but no runner has been seen",
     "area": "Install, upgrade, worker and backups"
   },
@@ -633,6 +723,7 @@
     "message": "GTM OS is starting or restarting, or its database is not reachable yet.",
     "anchor": "gtmos-tools-vanished-after-restart",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "The gtmos tools vanished after a restart",
     "area": "MCP, REST and your coding agent"
   },
@@ -640,6 +731,7 @@
     "message": "No valid session or agent token (send Authorization: Bearer <session-token-or-agent-token>): <reason>",
     "anchor": "no-valid-session-or-agent-token",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "No valid session or agent token",
     "area": "MCP, REST and your coding agent"
   },
@@ -647,6 +739,7 @@
     "message": "Agent key created for \"<name>\". Copy it now -- it is shown once.",
     "anchor": "key-shown-once",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Copy it now: it is shown once",
     "area": "MCP, REST and your coding agent"
   },
@@ -654,6 +747,7 @@
     "message": "Keys are stored sealed and never shown again.",
     "anchor": "key-shown-once",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Copy it now: it is shown once",
     "area": "MCP, REST and your coding agent"
   },
@@ -661,6 +755,7 @@
     "message": "Invalid input for \"<operation>\": unknown key \"input\". Nothing ran.",
     "anchor": "unknown-key-input-nothing-ran",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Unknown key \"input\". Nothing ran.",
     "area": "MCP, REST and your coding agent"
   },
@@ -668,6 +763,7 @@
     "message": "Invalid input for \"<operation>\": unknown key \"<key>\". Nothing ran.",
     "anchor": "unknown-key-nothing-ran",
     "page": "help/troubleshooting.html",
+    "type": "message",
     "title": "Invalid input: unknown key. Nothing ran.",
     "area": "MCP, REST and your coding agent"
   }

@@ -17,7 +17,7 @@ Organization Dry Mode and each engine's own mode are separate switches. Turning 
 
 ### What does "Hold AI calls under Dry Mode" do? {#what-does-hold-ai-calls-do}
 
-While organization Dry Mode is on, AI calls are held by default: AI field fill, Studio drafting, the stage map AI suggestion, the adapter AI mapping and direct model calls. An owner or admin can let AI calls run while Dry Mode stays on for everything external: Settings > Safety > AI calls under Dry Mode (`policy.dry_mode.ai_hold.set`). Embeddings and search indexing are outside the hold. From 0.3.2.
+While organization Dry Mode is on, AI calls are held by default: AI field fill, Studio drafting, the stage map AI suggestion, the adapter AI mapping and direct model calls. An owner or admin can let AI calls run while Dry Mode stays on for everything external: Settings > Safety > AI calls under Dry Mode (`policy.dry_mode.ai_hold.set`). Embeddings and search indexing are outside the hold. The setting is new in 0.3.2. In 0.3.1, Dry Mode already held AI calls made through the model gateway (AI drafts), with no way to let them run, while AI field fill, Studio drafting, the stage map AI suggestion and the adapter mapping ran under Dry Mode.
 
 ### Who can turn Dry Mode off or set an engine live? {#who-can-turn-dry-mode-off}
 
@@ -35,21 +35,21 @@ No. A send (`outreach.send_message`) is always a proposal. A person approves it,
 
 ### Can my agent approve or sign anything? {#can-my-agent-approve-or-sign}
 
-Not on its own authority. Approving, signing, executing and loosening safety settings are a person's steps. One exception: in a one-person organization, the owner can give one named agent a limited, time-boxed right to approve internal changes and sign some reviewed definition kinds (`approval.solo_grant.create`). It never covers sends, its own proposals, or safety, access and money settings, and the owner can revoke it at any time.
+Not on its own authority. One exception: in a solo organization the sole owner can give one named agent a limited, time-limited right (`approval.solo_grant.create`). By default it approves internal changes up to T2, never its own proposals. Opt-ins add signing of listed definition kinds, promotions, and a broad grant up to T3 that includes its own work, flagged in the audit. It never covers sends or safety, access and money settings, and the owner can revoke it at any time.
 
 ### Which reads can an agent do by default? {#which-reads-can-an-agent-do}
 
-An agent key reads GTM OS data allowed by its scopes. For connected apps, from 0.3.2 an agent key that holds an app's grant can read that app's proven read-only tools, whatever the app's category label says. It is still refused write, destructive and unclassified tools, tools that reach any web address, and tools in people or contact data, enrichment, lead generation, web search, scraping, browser and AI model categories. A person can allow one tool for agents in its tool policy (`integrations.tool_policy.set`). On 0.3.1, reads of apps labelled marketing automation (for example a CRM's pipeline stages) also needed that tool policy.
+An agent key reads GTM OS data allowed by its scopes. For connected apps, from 0.3.2 an agent key that holds an app's grant can read that app's proven read-only tools, even when the app is labelled automation or developer tools. The category-label lift covers proven read-only tools only: write, destructive and unclassified tools of such an app stay refused, as do tools that reach any web address and every tool of an app in the people or contact data, enrichment, lead generation, prospecting, web search, scraping, browser, HTTP or AI model categories. A person can allow one tool for agents with `integrations.tool_policy.set` (`allowAgents: true`), which a different person approves. There is no console control for it. On 0.3.1, reads of apps labelled marketing automation (for example a CRM's pipeline stages) also needed that tool policy.
 
 ## Signals and scores {#signals-and-scores}
 
 ### Why do my new signals not count? {#why-do-my-new-signals-not-count}
 
-A new organization starts with the verification gate on Strict: only verified signals count toward scores and reach sellers. A scan creates unverified signals. A person verifies them on Signals > Review. Agents cannot verify. See [My new signals do not count](https://ay-automate.github.io/gtmos-releases/help/troubleshooting.html#new-signals-do-not-count).
+A new organization starts with the verification gate on Strict: only verified signals count toward scores and reach sellers. A scan creates unverified signals. A person verifies them on Signals > Review. Agents cannot verify. One exception: in a solo organization the owner can give one named agent a broad grant (`approval.solo_grant.create`) that also covers verifying. See [My new signals do not count](https://ay-automate.github.io/gtmos-releases/help/troubleshooting.html#new-signals-do-not-count).
 
 ### What does "verified" mean, and where do I do it? {#what-does-verified-mean}
 
-A verified signal is one a person checked and marked as supported. Open Signals > Review, read the evidence beside each signal, then Verify or Dispute (a dispute needs a reason). Verifying rescores the account. There is no `gtm` CLI command to verify, and an MCP agent cannot verify.
+A verified signal is one a person checked and marked as supported. Open Signals > Review, read the evidence beside each signal, then Verify or Dispute (a dispute needs a reason). Verifying rescores the account. There is no `gtm` CLI command to verify, and an MCP agent cannot verify. One exception: in a solo organization the owner can give one named agent a broad grant (`approval.solo_grant.create`) that also covers verifying.
 
 ### How much does a signal scan cost, and how many accounts does it cover? {#how-much-does-a-signal-scan-cost}
 
@@ -75,7 +75,7 @@ Check these in order:
 
 ### What must be in place before the first live email? {#what-before-the-first-live-email}
 
-A sending lane that a person activated, a connected mailbox bound to it, a sender postal address (the consent card in Setup), a sending domain with SPF, DKIM and DMARC passing (checked when the lane is activated in `prod`), organization Dry Mode off, the Outreach engine live, and an approver: a second person, or "I can approve my own changes" if you work alone.
+A sending lane that a person activated, a connected mailbox bound to it, a sender postal address (the consent card in Setup), when the lane names a sending domain (`sendingDomain`), SPF, DKIM and DMARC passing for it (checked when the lane is activated in `prod`), organization Dry Mode off, the Outreach engine live, and an approver: a second person, or "I can approve my own changes" if you work alone.
 
 ## Keys, connections and agents {#keys-connections-and-agents}
 

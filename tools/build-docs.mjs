@@ -602,7 +602,7 @@ if (existsSync(messagesFile)) {
       const tp = bySrc.get(target);
       if (!tp) { problem("docs-src/help/messages.json", `page not found: ${m.page}`); continue; }
       if (m.anchor && !tp.ids.has(m.anchor)) problem("docs-src/help/messages.json", `anchor #${m.anchor} not found in ${tp.rel}`);
-      search.push({ t: tp.title, h: m.message || m.text, u: `${tp.out}${m.anchor ? "#" + m.anchor : ""}`, s: "Help", x: m.fix || m.summary || "", k: "message" });
+      search.push({ t: tp.title, h: m.message || m.text, u: `${tp.out}${m.anchor ? "#" + m.anchor : ""}`, s: "Help", x: m.fix || m.summary || m.title || "", k: m.type === "symptom" ? "symptom" : "message" });
     }
   } catch (e) { problem("docs-src/help/messages.json", "not valid JSON: " + e.message); }
 }
