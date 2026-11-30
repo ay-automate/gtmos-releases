@@ -86,15 +86,3 @@ You run this in minutes, and you can explain every line of spend. Open Mission C
 Reads answer directly. Anything that approves, executes or turns on an email preference is human only: the agent reports the approval id or the screen to open, and a different person decides in the console.
 
 Next clip: Environments: dev, staging and production.
-
-## To verify before recording
-
-- Ad sync idempotence (spend and conversions do not double count on re-sync) comes only from plan 12b; confirm against the release build.
-- Exact page name for the nudge email opt-in (Notification preferences) is unverified, and what triggers a nudge is unverified; the narration says only: in app first for owners and admins, email opt in, at most once a week, unsubscribe in every mail, honest when email is not configured, an agent cannot turn it on.
-- Where the per call data cap is set is unclear; the narration only says going over it needs a person's approval.
-- Exact KPI tiles on engine overview pages are unchecked; confirm at capture.
-- Mission Control: today's one move is the oldest pending approval with one click Approve; tiles qualified coverage, open pipeline, reply rate and spend from metric.evaluate; a tile with no published metric shows a dash; ranked risks from monitors; overnight engine log; role aware seat dashboards (Exec cannot change configuration, journeys or sends) that only narrow.
-- Cost ledger is double entry (reserve, settle, release; released is not spend); budgets by organization, environment, agent or play turn BUDGET_EXCEEDED into an approval proposal; enrichment monthly cap with best accounts first when money is short; ad spend per day guardrail above which a person approves. Read from the inventory; confirm wording on Operate > Cost.
-- Daily update: done yesterday, waiting on a human, numbered open questions, sync health; per user opt in, owners and admins set the hour, optional labelled AI summary, Generate now.
-- First win card: eight milestones computed from real facts; unknown shows its reason (0.2.6 on main, confirm it is in the published build).
-- All agent response shapes are invented for the mockups.

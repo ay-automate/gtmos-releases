@@ -58,14 +58,6 @@ In one pass: Define who you sell to and the weights that decide fit. Add the com
 
 You now have a fit model you can read, test and improve, with two people on every change. Test it on one real account today. After this comes journeys, pipelines and revenue truth.
 
-## Where to click
-
-- Setup > Your definitions: the ICP and weights sheet card, the Pilot scope card (segments), the Customer types card; edit, skip or approve each
-- Settings > Brand and compliance: buying roles
-- Engines > Score: qualify an account, read the explanation, flag a score, Rescan, Learning section (Run learning now)
-- CRM > Hot list: the why drawer
-- Personas and the buying committee model arrive with your blueprint and change through a ChangeSet (agent or command line)
-
 ## Ask your agent
 
 Prompt:

@@ -66,10 +66,3 @@ Every gap is now filled at a price you set, with a date on every value. Quote on
 The agent proposes and reports an approval id. A different person approves in the console.
 
 Next clip: Signals and intent.
-
-## To verify before recording
-
-- Enrichment policy and cap editing: the Freshness windows and monthly cap editors are on Engines > Enrichment in the code; confirm labels in the live console.
-- Provider waterfall stops at the first answer, and fallback on outage, timeout or 5xx: confirm against the attempt log in the live console.
-- The depth claims (a refresh re-checks only stale values Enrichment wrote itself and nobody edited; best accounts are enriched first when money is limited; a person-typed value needs an explicit confirm and only a person approves) come from FEATURE-INVENTORY 12.2. Confirm the wording in the live console before recording.
-- Plan 12b: looot lookups run with the workspace key, so connecting looot once in the workspace is enough; the narration says a timeout fallback is never free and that the attempt log shows it.

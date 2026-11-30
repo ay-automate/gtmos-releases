@@ -67,17 +67,3 @@ Your instance now sits on your own domain over HTTPS. It's closed to everything 
 This clip is a command line tutorial; the agent path is a readiness check over MCP. Everything else here runs in a terminal on the server. The console has no server-install path: the CLI and docs/SELF-HOST.md are the real path for this clip.
 
 Next clip: Upgrading.
-
-## To verify before recording
-
-- Exact warning text printed by gtm up and gtm upgrade: the guide says gtm up prints a warning when .env has no GTMOS_BIND_ADDRESS and adds the line with 127.0.0.1; plan 12b says both gtm up and gtm upgrade print it before changing anything. Capture the real output from the release build before recording, and confirm gtm upgrade prints it.
-- Flag spelling gtm up --bind <addr> and the behaviour that a flag on an existing instance is reported and ignored (docs/SELF-HOST.md, SERVER section): confirm on the build.
-- Default ports 3000 console, 3001 API, 3004 MCP, 5432 database on 127.0.0.1; host port variables CONSOLE_HOST_PORT, API_HOST_PORT, MCP_HOST_PORT. The narration names no port numbers except 80 and 443.
-- Caddy and nginx examples are copied from docs/SELF-HOST.md (acme.com is the guide's fake domain). Test both on a real host before recording; the nginx example uses certbot certificates and shows blocks for the console and API, the MCP block is left as an exercise in the guide.
-- The objection says the proxy is the only thing facing the internet and that a firewall mistake does not expose the application: this follows from the 127.0.0.1 default bind; confirm on a real host with the socket listing before recording.
-- GTMOS_COOKIE_DOMAIN is required for subdomains of one parent (otherwise CRM screens fail with 401, per the guide). Confirm it is still set by gtm up or must be added by hand.
-- GTMOS_LIVE must be true or false for production images (inventory): confirm the error text when it is missing.
-- Backup script path is node infra/scripts/backup.mjs and the --include-master-key flag: the guide describes the repo path; confirm what a no clone gtm up install has available, and whether there is a CLI wrapper before showing the command.
-- The updater is optional: gtm updater install behind Settings > Updates 'Update now', instance admins only. Confirm gtm upgrade from the CLI works without it.
-- Unsupported or unverified deployment targets named as not covered: byoc live apply (unverified) and Google Cloud and Azure self-hosting (next release). The clip does not demonstrate them.
-- The narration carries no version numbers, so nothing in the clip goes stale.

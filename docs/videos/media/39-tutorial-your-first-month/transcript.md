@@ -68,13 +68,3 @@ Mia's first win card is green, and she can say why. Keep the weekly review on th
 Reads and simulations answer directly. Changes to scoring or a new blueprint are proposals: the agent reports the approval id, and a different person approves, then signs, then promotes.
 
 Next clip: Apps, packages and extending GTM OS.
-
-## To verify before recording
-
-- Agent response shapes are invented; confirm real outputs at capture.
-- Confirm the Score Learning section and the play Scoring tab names against the release build.
-- Learning loop guard rails (enough outcomes on both sides, a limited weight step per run, rep flags count and agent flags do not): FEATURE-INVENTORY section 12.1. The narration states no numbers; keep it that way.
-- Signal verification gate: new organizations start on Strict; verify, dispute and retract rescore the account (section 12.3).
-- Event plays never fire on bulk writes such as imports and syncs (section 12.11): confirm on the build before showing.
-- Rates with too small a denominator show a reason instead of a number (plays.kpis, outreach learning report groups need enough sends): confirm the on screen wording.
-- First win card: eight milestones computed from real facts, shown on the organization home and Setup. This is a 0.2.6 on main item in the inventory: confirm it is in the published build before recording.

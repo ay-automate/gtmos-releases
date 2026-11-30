@@ -62,14 +62,6 @@ To recap: Pick the record and let it sync, then gate every write back. Audit bef
 
 Your CRM stays the record, and you can prove the mirror is complete. Open CRM, then Data health, and run an audit today. The next clip is the CRM workspace, where every account explains itself.
 
-## Where to click
-
-- Integrations > Connections > Composio card: Connect Composio, connect your CRM, set it as the CRM of record, Sync now
-- Settings > CRM settings: the CRM of record section, with Manage, sync now
-- Operate > Actions: every write back, with Undo
-- CRM > Adapters: New adapter, Run audit, Propose mapping, Questions, Publish, Propose for signing, Sign, Activate
-- CRM > Data health: Run audit, Check parity, Audit settings
-
 ## Ask your agent
 
 Prompt:
@@ -111,22 +103,5 @@ What you should see, in shape:
 - Say sync now and I will start a full read for deals.
 
 Example responses are simplified and use fake data. Sign-in to your CRM through Composio is always a person clicking; the agent hands you the link. Write-back proposals and adapter signing always wait for a person other than the proposer.
-
-## To verify before recording
-
-- Salesforce: described only as one of the CRMs reachable through Composio; every scene uses HubSpot as the demo CRM. The native Salesforce adapter is unverified and is never shown. Confirm the plan's sample prompt (Salesforce mirror) is deliberately replaced by HubSpot.
-- Six-hourly CRM sync: confirmed in the shipped guide 04-connections.md and reference engines.md (crm.sync every 6 hours once a CRM of record is set). Confirm on the recording build that Sync now and the schedule behave that way.
-- Per-run record cap: crm.sync_status reports truncated runs (the guide says a cap per object). The narration says a cap exists without a number. Confirm the number before anyone quotes it.
-- Write back is update only: no create-in-CRM action exists (crm.update_record takes a record type, a record id and fields). High-risk Composio writes need one approval per record. Confirm the approval wording on the real approval card.
-- Undo of a CRM update: crm.undo_update_record is the compensator and the Actions ledger shows Undo. Confirm whether the undo itself needs an approval, and match the response line in the agent scene.
-- Dry Mode and the CRM write backs engine: the narration deliberately does not say what Dry Mode does to a write back. The plan says Dry Mode turns every external effect into a logged draft, and the adapter sheet says incremental runs skip while the CRM write backs engine is Dry. Check this on the Safety page in the build you record before adding any line about Dry Mode to the write-back scene (coordinator ruling: leave it out until checked).
-- Adapter steps and button names come from adapter-detail-sheet.tsx on origin/main (Run audit, Propose mapping, Publish, Propose for signing, Sign, Activate, Save schedule). The mapping sheet says confidence under sixty percent is flagged. Confirm the New adapter button label in adapters-shell.tsx.
-- Cadences: full read manual, every 6h, every 12h, nightly, weekly; incremental off, every 15 min, hourly, every 4h. Incremental needs a changed-since argument on the source tool.
-- Signing: confirm that the person who proposed a mapping cannot sign it (the sheet says a human signs before it runs; the four-eyes rule is the plan's anchored term).
-- Data health: threshold, parity sample size (one to one hundred), auto backfill and nightly audit are on the Audit settings card. A flagged object opens a decision item, alerts the owner and makes agents caveat answers. Confirm the default threshold before saying one.
-- Fake numbers in mockups and agent responses are invented; none is a product default.
-- Rewrite note: the narration says the approval holds the exact change, so what is approved is what runs (frozen payload shown on the approval card, inventory section 13). Confirm the card shows the payload.
-- Rewrite note: the narration says a flagged object raises a decision for the owner and agents caveat their answers about it (from the Data health description in the previous script). Confirm both on the recording build.
-- Rewrite note: the narration says the sync reads only the signed mapping (signed definition.source_mapping, inventory section 10). Confirm an unsigned mapping does not run.
 
 Next clip: The CRM workspace.

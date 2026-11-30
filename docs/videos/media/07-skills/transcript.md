@@ -67,11 +67,4 @@ Your agent now knows the product, the engines and your tools, and you can teach 
 
 The agent reads, drafts and proposes. What it may actually do is decided by its key.
 
-## Console paths
-
-- Terminal: gtm init. Skills are files in your project, not a console page.
-- Claude Code: type the slash command in the project folder
-- Terminal: gtm doctor, then gtm init --refresh
-- Create a folder under .claude/skills with a skill file; copy it to .codex/skills or .agents/skills for Codex
-
 Next clip: Predefined agents.

@@ -62,16 +62,3 @@ Now you can extend GTM OS with screens and packages that are signed, readable an
 The agent can read packages and check whether updates exist. Proposing an engine app update is owner or admin only and a different person approves it; agent keys are refused for that operation.
 
 Next clip: Self-hosting on a server.
-
-## To verify before recording
-
-- View type names (record page, queue, table, dashboard, form, wizard, approval card, list, spotlight) and 'every button is a registry operation': from the inventory; confirm the exact spelling in the app definition reference.
-- Apps > All apps in the console (route /org/<orgId>/apps exists on main) and BrandKit tokens re-theming: confirm the label and where tokens are edited.
-- gtm app generate <objectType> [--kind record_page|queue|table|dashboard]: confirm the object type spelling (the storyboard uses gtm.account) and that the output is a definition applied through a change set.
-- Agent op for 'Create a queue screen': config.apply assumed through a change set; confirm the agent path and the approval wording.
-- Package tiers: declarative (no code), trusted (in process, signature required), sandboxed (isolated, signature required); an unsigned trusted or sandboxed package is refused at install. Confirmed in guide 06; confirm the console shows the tier.
-- Signed publishers: first party key plus GTMOS_TRUSTED_PUBLISHER_KEYS; permission envelope; writes limited to permissions.write (inventory section 11); per package egress guard. The narration says the guard 'controls what it can reach outside GTM OS'. Confirm before claiming more.
-- Trust ladder (community, verified, certified) is deliberately not mentioned: it is not verified in the code.
-- Agency packages and provenance: gtm pkg provenance; which op backs 'Which agency package and version do we run' (packages.get assumed).
-- Engine app updates card in Settings > Packages ('N engine apps have updates'), Propose update, one approval, Keep mine on overlaps, config.rollback to restore. apps.update is owner or admin only and humans only (agent keys refused); apps.update_available is readable by an agent. Confirm labels.
-- Studio can ship an app into dev behind approval (CRM > Studio): confirm before showing.

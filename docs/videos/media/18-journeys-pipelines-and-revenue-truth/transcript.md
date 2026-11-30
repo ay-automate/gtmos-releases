@@ -56,16 +56,6 @@ Replay: Map stages, and hold what's undecided. Pick one revenue source and recon
 
 You now have stages that mean what you say, revenue that reconciles, and attribution you can inspect. Open Settings, then Money, and pick your revenue source today. Next: voice, proof and claims.
 
-## Where to click
-
-- Settings > Journeys: journeys, stages (open, won, lost), pipeline links, stage maps (map, ignore, Guess for me)
-- Operate > Needs a human: one decision per unmapped value
-- Settings > Money > Where does revenue truth live?
-- Settings > Money > Reconciliation: accounts that drift most
-- Settings > Money > Attribution: window, model, Compare models
-- Settings > Money > Currency and FX rates: reporting currency, convention, finance rate sheet
-- Settings > Money > Your words for deals
-
 ## Ask your agent
 
 Prompt:
@@ -99,20 +89,5 @@ What you should see, in shape:
 - To change the convention, an owner or admin does it in Settings > Money.
 
 Example responses are simplified and use fake data. Changing money settings, the finance rate sheet and deal types is for owners and admins and is done by a person; the agent reads, explains and proposes.
-
-## To verify before recording
-
-- Journeys page: saving proposes a new version in dev and a different person approves; it goes live once signed and promoted to prod (journeys/page.tsx). Confirm the stage category names open, won, lost and the Ignore and Guess for me labels on the Stage maps view.
-- Unmapped values: held, never defaulted. A new record is held, not created, and one decision item is raised per value (m04-journeys spec). Confirm the decision shows in Needs a human and the Held count shows on Data health.
-- Guess for me: deterministic suggestions (names, synonyms, won and lost wording, funnel order) re-ranked by the org's model when one is configured (stage_map.suggest and stage_map.ai_suggest). Confirm the model re-rank is described correctly when no model key is set.
-- Who may apply a stage map: stage_map.set is a data write; money.settings.set, money.rate_sheet.set and deal_type.set are owner or admin and human only. Confirm which of these an agent key can run before keeping the agent scenes as written.
-- Revenue truth options on screen: CRM deal amounts, Warehouse orders, Billing records (revenue-truth-card.tsx). Confirm that a warehouse or billing source needs a mapped adapter or object, and say so on screen if it does.
-- Attribution models in the console: Equal split, Position-based, First touch, Last touch, Time decay (attribution-card.tsx). The inventory also lists per channel. Windows: seven, thirty, ninety days, custom. Equal split is the default until a model is chosen. Confirm the default label on a fresh org.
-- AI assistant visits classified as AI answer and credited to SEO and GEO; ad click ids opt in with ninety day expiry, blocked by Global Privacy Control, never shown to agents (inventory section 10, X0). Confirm before this sentence is voiced.
-- FX: convention choices are Your finance team's dated rates and Daily market rates; the page shows revenue at market rates and at finance rates with the drift, and stored deal values are never rewritten (currency-card.tsx). Confirm the six month window on the tiles.
-- Deal words: deal types in your words with the CRM values listed for each, so synced deals are typed automatically (deal-words-card.tsx).
-- No exact totals: all counts, percentages and money amounts in mockups and responses are invented and must stay visibly fake.
-- Rewrite note: the narration says the revenue KPI, the dashboard, attribution and agents all read revenue from the one chosen source, and that attribution recomputes reports and rewrites nothing stored (inventory 10, Money definitions). Confirm on the Money page.
-- Rewrite note: the stakes scene says a tool that guesses would file Closed Renewed as open. This describes a hypothetical other tool, not GTM OS; keep it as an illustration and do not name a competitor.
 
 Next clip: Voice, proof and claims.

@@ -66,16 +66,6 @@ The short version: Ask in plain words, and ask for the sources. Search by meanin
 
 You can ask in plain words, trace a value, and trust what your organization remembers. Open AI chat and ask your first question, with its sources. Up next, definitions as code, where your rules become signed config.
 
-## Where to click
-
-- CRM > AI chat: ask, attach a file, rate a reply, share read only (Share, Revoke)
-- /shared/chat/<token>: the public read only view of a shared chat
-- Settings > Search index: records indexed and with vectors, embedding model, Reindex now
-- Any field > Why this value, then Lineage trace
-- CRM > Conversations: tabs Replies, Calls, Coverage, Labels
-- Conversations > Replies: relabel a reply, see its effect log
-- Conversations > Calls: Add transcript, Sync calls
-
 ## Ask your agent
 
 Prompt:
@@ -146,22 +136,5 @@ What you should see, in shape:
 - Mailbox covers the most: 62 percent.
 
 Example responses are simplified and use fake data. Anything the assistant or the agent proposes to change waits for a person other than the proposer. Lineage for derived and metric values is partial today, and the agent will say so.
-
-## To verify before recording
-
-- Lineage honesty: the lineage.trace description says derived and metric values are stubbed honestly, and the release notes list real lineage for derived and metric values as next release. The narration says the trace is partial today and names no future date. Re-check docs/release-notes/0.2.5.md wording before recording.
-- Chat sharing: chat.share.create gives a read only link and chat.share.revoke ends every link; deleting a chat revokes its links (operations.md). The narration says anyone with the link can read it. Confirm the public page /shared/chat/<token> does not require sign-in on the recorded build, and confirm the button labels (the page shows a Share icon and a toast Read only share link copied).
-- Whether an agent over MCP may call chat.share.create on the user's own conversation (class D, caller's own conversations). The agent scene for sharing is written that way; if an agent key cannot, cut that sentence and its prompt.
-- AI chat attachments: text, CSV and TSV, JSON, PDF, Word, Excel and images, up to ten megabytes each (chat.attachment.upload). The narration names the kinds, not the size.
-- Search index page: per type indexed and with vectors, embedding model, Reindex now, and without an embedding provider search is full text only with no vectors. Which providers can embed: OpenAI native; the inventory says docs disagree on Gemini embeddings and it is UNVERIFIED, so no provider is named on screen or in speech.
-- Reply labels shipped as defaults when no signed definition exists: interested, not now (follow up task in thirty days), objection (open ask), referral (open ask plus a signal), wrong person, unsubscribe, out of office, bounce. Confirm on the Labels tab that these are the labels shown, and that thirty days is still the default.
-- Classification: rules first, then the model through the model gateway only when rules are under the minimum confidence and model assist is on; a person's label always wins; suppressing effects chosen by a model or agent wait for a person (m10-memory spec). Confirm the held wording in the effect log.
-- Out of office stops sequences like every reply (no pause mechanism): not stated in narration; do not imply a pause.
-- Call transcripts: recorder sync through Composio on a six hour pull (transcripts.sync description). No recorder is named in the narration or on screen because Fireflies, Gong, Zoom and Fathom depth differs and Gong is listed as not yet a native catalog card. Confirm the Add transcript and Sync calls buttons on the Calls tab.
-- Redaction text comes from the m10 spec for a person erase: participant becomes erased, speaker lines and email addresses in the text are redacted, the transcript is re-chunked, unattributed lines stay. Confirm the exact participant placeholder before showing it on screen.
-- Coverage tab: per source connected or not, records synced, last sync, share of accounts covered, default window ninety days, members count only accounts they can see (m10 spec). Confirm the tab names Replies, Calls, Coverage, Labels and which nav group holds Conversations Coordinator ruling: Conversations stays under CRM (inventory and nav); the m10 spec says Operate, so confirm in the recorded build.
-- Fake replies, counts, chunk numbers and job ids in mockups and responses are invented.
-- Rewrite note: the sample prompt now says organization instead of workspace (How much of our organization can be searched by meaning? If vectors are missing, reindex).
-- Rewrite note: the narration says the assistant can name the records behind each answer and reads with the caller's permissions. Confirm the sources line appears in the chat answer on the recording build.
 
 Next clip: Definitions as code.

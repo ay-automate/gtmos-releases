@@ -72,17 +72,3 @@ Any account can have a sourced brief that stays fresh. Open one account and requ
 The agent requests and reads research. Accepting or dismissing a suggested fact is human only: the agent answers "do this in the console" with the screen and button, and it cannot switch on automatic acceptance of verified facts.
 
 Next clip: Plays and Studio.
-
-## To verify before recording
-
-- Console path: CRM > Research (queue, settings) and the Research action in the Account Workspace. Route /org/<orgId>/research exists on main; the tab names and the suggestions screen are not confirmed.
-- Workspace profile ("who we are") read from the company site: confirm the label in the console, that refresh is available to a member, and whether research.workspace_profile.refresh needs approval.
-- Sources: bindings research.web_search, research.extract_page, research.news, enrich.person and enrich.company. Confirm the user can see which are bound and that every brief line carries its source link.
-- Queue states: running, queued, failed and scheduled re-checks. Confirm retry and cancel buttons and the next re-check date beside each account.
-- Re-check defaults quoted in the narration (champions fourteen days, named contacts ninety, not found a year), the meeting refresh of a brief older than a week, and the daily budget behaviour (queued tasks wait when it is spent): read from kernel/data-plane/src/research and kernel/db/src/research-store.ts on origin/main; confirm they are the shipped defaults and the settings labels.
-- Evidence model quoted in the narration (observations with fixed weights that combine, a search result alone stays weak, verified needs a primary source and no contradicting value, a dismissed value is never offered again, research never overwrites a typed value, an employer change never applies on its own): from evidence.ts and apply.ts on main; confirm how the console words the bands before showing them.
-- Auto accept: autoApplyVerified is a setting that defaults to on in code on main (it fills an empty field only); an agent cannot turn it on. Confirm the default and the console wording before saying more than the narration does.
-- Suggestions screen where a person accepts or dismisses (research.fact.decide is human only). Accepted writes resolve to the record that exists (link resolution rule in the inventory); confirm wording before showing.
-- Research spend booked to the cost ledger (Operate > Cost) and who can change settings (research.settings.set): not confirmed.
-- Whether web search results are checked as being about the account: the signals scan has a known limit here (plan 12b). The narration only says read the source before you accept; confirm before saying more.
-- Accepted facts feeding Score: the inventory purpose line says research feeds scoring; confirm the mechanism before showing it.

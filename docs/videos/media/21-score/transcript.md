@@ -74,11 +74,3 @@ You can now rank accounts, read the reason for every verdict, and let outcomes t
 The agent proposes and reports an approval id. A different person approves in the console.
 
 Next clip: Enrichment.
-
-## To verify before recording
-
-- Scoring model editing: no console editor page was found; the clip says changes go through a change set, with the plan on Environments. Confirm the real console path.
-- Rescan preview: score.rescan_preview exists, but no console button was found; the clip shows it as an agent path only. Confirm.
-- Shadow accuracy under Settings > Safety (CRM write-back engine card). Confirm the page and wording.
-- Learning thresholds named in the narration (plenty of accounts with and without a criterion, ninety five percent confidence, weights move at most thirty percent a run) come from FEATURE-INVENTORY 12.1 and stdlib/qualification/src/learning.ts on origin/main (LEARNING_MIN_CONFIDENCE 0.95, LEARNING_FDR 0.05). Confirm the minimum sample (thirty with and thirty without) against the build before quoting it on screen.
-- Buying roles feed committee coverage (the callback to the previous clip): committee coverage reads the roles on the largest open deal (score.committee_coverage).

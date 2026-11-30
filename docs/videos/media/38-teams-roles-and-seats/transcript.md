@@ -67,18 +67,3 @@ Your team has the reach it needs and no more, your agents inherit it, and the or
 Reading the team, seats and delegations works over MCP. Assigning seats, creating keys and setting up single sign on are human only: the agent answers with the screen and the button to use in the console.
 
 Next clip: Tutorial: your first month.
-
-## To verify before recording
-
-- Settings > Members: invite by email with owner, admin or member, pending invitations, the Profile column and the role profiles editor, and the last steward guard messages. Capture the labels from a live build.
-- The builder and service roles: the inventory lists them (builder for a delegated agency, service for system accounts); confirm they are not offered in the invite dropdown (the page offers member, admin, owner).
-- Built in profile names Operator, Ops lead, Exec and Engineer and their base roles (member, admin, admin minus config, journey and send operations, builder): confirm against roles.list on the build.
-- Custom profile editor: base role, denied operations, seat dashboard KPIs and actions. The pro move (Exec profile for executives) relies on the built in Exec profile denying configuration, journey and send operations; confirm against roles.list.
-- Seat dashboard on Mission Control follows the profile; a member's agents inherit the seat.
-- SSO setup path: no console page was found in the members, packages or safety routes; sso.* is human only. The narration says only that setting it up is human only.
-- Sign in layers: closed signup, invitations, allow list, Google and Microsoft sign in, OIDC SSO. Confirm which are on by default for a new organization; the clip says 'can be'.
-- Agent keys: presets (Full GTM engineer, read write, read only), expiry default ninety days, shown once, never given the approve permission, a key cannot create a key. agent.create_key may propose an approval that a distinct human approves; confirm whether the console flow shows that before saying created.
-- Key reach is the overlap of key scopes, agent scopes and the creating human's CURRENT role (FEATURE-INVENTORY section 4a). 'Demote that person and their keys shrink too' is the direct consequence of 'current role': confirm on a live build before recording.
-- The person who creates an agent key cannot approve its proposals (M15): confirm the approval card wording.
-- Delegations: grant is created pending and a client owner or admin approves it, role defaults to builder and never owner, revoke takes effect on the next request. Confirm the console flow (the inventory lists only the Delegations page with a two click revoke).
-- Last steward protection: refusal code LAST_OWNER_NARROWING and the console guard for removal and role change; confirm message wording.

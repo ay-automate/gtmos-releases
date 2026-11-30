@@ -69,18 +69,3 @@ Your pages are audited daily, your AI visibility is tracked, and every publish i
 The agent drafts and proposes, and reports an approval id for any publish or undo. A different person approves in the console. Webflow and WordPress.com publishing is not demonstrated live in this clip.
 
 Next clip: Performance ads.
-
-## To verify before recording
-
-- Tab names on the engine page (Overview, Visibility, GEO, Keywords, Fix queue, Publish queue, Refresh calendar, Settings, Pages) come from the inventory; confirm against the build before a product capture.
-- Console route /org/<orgId>/seo-geo exists on main; the content factory screen and its route are not confirmed.
-- Search Console is connected under Settings > Connected accounts and flagged by gtm doctor as a required check for this engine: confirm both lines and that orgs without the SEO engine are not asked for it.
-- Answer engines tracked: the inventory names ChatGPT, Perplexity, Gemini, Copilot and Google AI Overview; the narration says "the main answer engines" to avoid a list that goes stale.
-- Which op backs "How visible are we in AI answers" (seo_geo.get_visibility assumed) and "Which keywords are close to page one" (seo_geo.keyword_opportunities assumed): confirm the wording of their results.
-- Publish path wording: "a signed webhook or a connected content system". The Webflow and WordPress.com paths are unverified against real accounts and must not be shown live. Confirm the signed webhook path is described the same way in the product docs.
-- Per engine Dry or Live for SEO and GEO publishing: confirm the label in Settings > Safety.
-- Refresh due thresholds (clicks, rank, lost citation, age) are org settings: confirm where they live (Settings tab on the engine page assumed).
-- GEO gap fixes and the link graph are deferred, so the clip lists them as not built yet.
-- Depth claims used: the publish approval is bound to the exact body (hash) of the approved draft; the claims gate and brand safety run again at execute; the undo is itself a proposal; clusters group keywords by shared search results (FEATURE-INVENTORY 12.5).
-- The objection says that if proof expires between approval and publish the publish fails. The inventory states the claims gate re-runs at execute; confirm the failure behaviour on a publish (it is documented for sends in the proof library) before recording.
-- Pro move (brief per cluster, not per keyword) is a sequencing tip derived from cannibalization detection; it makes no product claim beyond that.

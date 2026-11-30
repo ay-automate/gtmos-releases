@@ -54,14 +54,6 @@ Say it back: Consent is recorded per channel and checked twice. Suppression rule
 
 Compliance now runs without anyone remembering it. Open one contact and read its Consent tab. Next is Score: the engine that ranks every account and shows its reasons.
 
-## Where to click
-
-- CRM > Contacts > a contact > Consent: per channel status, legal basis, source, expiry, Consent history
-- Settings > Brand & compliance: GDPR mode, buying roles, brand safety
-- Setup > Rules and who approves what: setup drafts the suppression rules; later changes are a ChangeSet in Approvals that a second person approves
-- Erase and retention: operations privacy.erase, privacy.list_erasures, retention.set_policy (console path to confirm)
-- Settings > CRM settings: archive retention
-
 ## Ask your agent
 
 Prompt:
@@ -112,23 +104,5 @@ What you should see, in shape:
 - Champion on the Northwind renewal: Priya Shah. Economic buyer: not identified yet.
 
 Example responses are simplified and use fake data. An agent can tighten consent (record a withdrawal or a refusal) but never grant it. Erase has no undo, so always ask for the dry run first.
-
-## To verify before recording
-
-- Erase has no console button that I could find on origin/main (no privacy.erase reference under apps/console). The scenes show it through the agent and the operation. Coordinator ruling: the erase scenes stay agent-only. If a console path for erase exists in the build you record, add it to the erase scene and to Where to click.
-- Erase approval: the operations reference says Approval no, but the descriptor advertises destructive policy facts so an organization's gate policy can force an approval, and the call is human initiated. The narration does not claim an approval step. Confirm what actually happens for an agent key (it lists agent keys with record write and engine configure as allowed).
-- Erase scope text (record, provenance, identity and blocking keys, search index, acquired field cache, employment, deal links, signals, opt outs, messages, timeline, observation redaction, re-ingest guard, no PII in the erasure log) comes from operations.md and privacy-erase.ts. Confirm the full list before reading it on screen.
-- Unsuppress removes only the re-ingest guard and restores nothing (privacy-operations.ts). It is mentioned once; confirm it is worth the seconds.
-- Retention: retention.set_policy takes class ephemeral, standard or sensitive and a maximum age in days; zero keeps forever; the sweep redacts the payload and keeps the hash and the source locator. Confirm the console location, if any (the inventory says Settings > Brand & compliance or CRM settings; only the archive retention days field is confirmed in CRM settings).
-- GDPR mode: on for new organizations, off for organizations that existed before, human only switch for owners and admins (gdpr-card.tsx and the m09 spec). Enrichment skips a contact with no lawful basis while it is on.
-- Consent rules: withdrawn, denied, expired or a past expiry always block; in GDPR mode a missing lawful basis also blocks; the check runs at propose and at execute for sequences, LinkedIn, plays and agents (m09 spec). Agents may only tighten consent (consent.set).
-- Consent sources in the UI: form, double opt in, import, CRM sync, manual, inbound reply, event, contract (consent-panel.tsx). A grant on the consent basis needs a proof reference.
-- Suppression rules: definition.suppression_rule; setup publishes competitors, existing customers and do not contact lists in one ChangeSet; owners and admins see the list, others see counts (m19 spec). Unsubscribes and bounces create suppressions through reply label effects. There is no Definitions page in the console: confirm where, outside setup, a rule is reviewed (the Approvals ChangeSet, the Environments page, the agent or gtm plan and gtm apply).
-- Retention example values in the mockup and agent response (thirty, three hundred sixty five and ninety days) are invented. No default is claimed.
-- Buying roles: champion, economic buyer, decision maker, influencer, user, blocker, unknown; alias normalization; extending needs an owner or admin human (buying_roles.set). Confirm the Buying roles card in Settings > Brand & compliance.
-- Fake contact names, dates, counts and approval ids in mockups and responses are invented.
-- Depth claims re-verified on origin/main: the consent verdict (kernel/core/src/consent.ts, evaluateConsent) refuses on any withdrawn, denied or expired record from any source, and a withdrawal for all purposes stops a purpose scoped grant; the erase (kernel/data-plane/src/privacy/privacy-erase.ts) derives the suppression hash from the authoritative keys before the cascade deletes them, and the cascade, the erasure record and the re-ingest guard commit in one org scoped transaction.
-- The erase scenes say only "run it through your agent" and make no claim about a console control, following the coordinator ruling that erase stays agent only unless a console path exists in the recorded build.
-- The objection says the gate reads the stored record when the send executes, so a claim in a chat changes nothing; this follows from the check running at propose and execute against stored consent records.
 
 Next clip: Score.

@@ -68,14 +68,6 @@ Run it back: Prepare, map, preview, commit. Then model your business. Preview wr
 
 Your records are in, linked to their companies and shaped to your business. Next: your CRM, kept in sync, so the tool you already use stays the record.
 
-## Where to click
-
-- CRM > Import: Choose, Map, Preview, Commit
-- CRM > Model: define a custom object, validate, publish
-- Settings > Custom fields: fields on companies, contacts and deals
-- Settings > Pipelines: deal pipelines and stages
-- Approvals: approve a published model change (a different owner or admin)
-
 ## Ask your agent
 
 Prompt:

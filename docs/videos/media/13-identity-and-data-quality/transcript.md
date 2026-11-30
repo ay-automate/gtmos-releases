@@ -58,16 +58,6 @@ Checkpoint: A signed rule decides who is the same. A second person approves ever
 
 One customer, one record, every merge reversible, and corrections that stay. Run Rescan on Duplicate candidates and read the first pair. Coming next: ask your data anything, and what it remembers.
 
-## Where to click
-
-- Engines > Merges > Merge rules: the identity rule per object (companies on domain, contacts on primary email) is proposed from here and signed like any definition
-- Operate > Needs a human: resolution reviews (link, new record, reject)
-- Engines > Merges: Duplicate candidates, Rescan, pick the survivor, Merge
-- Engines > Merges > Recent merges: Unmerge
-- Engines > Merges > Merge rules: per field strategy, default, propose a new identity rule version
-- Engines > Merges > Data quality: quality score, duplicates, stale, field fill rate
-- Operate > Monitors: bounce and complaint rates, freshness
-
 ## Ask your agent
 
 Prompt:
@@ -91,21 +81,5 @@ What you should see, in shape:
 - 3 new duplicate pairs came from the import. Want me to preview the merges?
 
 Example responses are simplified and use fake data. A merge is always proposed and approved by a different person; merges are proposed one pair at a time, with one approval each.
-
-## To verify before recording
-
-- Merge batches are NOT shipped: the narration says merges are proposed one pair at a time and promises nothing else. Do not show a bulk merge control. Learning from rulings and a trust ledger are also deferred; neither is mentioned.
-- Identity rules: definition.identity_rule per object, built in values when unsigned (inventory 12.8 and the merge rules card text: edit them in Definitions). There is no Definitions page in the console, so the console path is the Merge rules card (it proposes a new identity rule version). Confirm that the card says built in values when no signed rule exists.
-- Review queue: resolve.review.list and resolve.review.decide (link, new_entity, reject) surface in Operate > Needs a human. Confirm the labels on the review card.
-- Strategies on the approval card: keep survivor, most recent, most trusted source, most complete, first written, highest confidence, person picks (inventory 12.8). Confirm the exact labels in merge-rules.tsx before showing the table.
-- Revised pick: the inventory says a THIRD person approves the revision. The narration says someone who did not propose or revise it. Confirm against the identity_dq.revise_merge description before quoting a number of people.
-- Stale survivor refuses to run, and unmerge restores only fields still holding the merged value (inventory 12.8). Confirm in a recorded run.
-- The duplicate is archived, not deleted (UI text: it will set fields on the survivor, then archive the duplicate).
-- Manual overrides surviving re-projection: field history keeps merge picks so a later CRM sync does not overwrite them; survivorship never overwrites a human value. Confirm with a live run that edits a field after a sync.
-- Data quality tab tiles: Quality score, Duplicates, Stale, Scanned, Field fill rate (duplicates.tsx). Nightly identity_dq.scan job from the inventory; the data hygiene agent at 02:00 is not mentioned because it depends on the agent pack being on.
-- Merges are available for accounts, contacts and deals in the operation (identity_dq.merge_records); the console page shows companies and contacts. The narration says companies and contacts.
-- Fake pairs, counts and approval ids in mockups and responses are invented.
-- Rewrite note: the narration says the same identity rule drives the duplicate scan and the resolver that runs when data arrives (inventory 10 and 12.8). Confirm in definition.identity_rule docs.
-- Rewrite note: the narration says merges are proposed one pair at a time today and the agent proposes only the pairs it is confident about, leaving doubtful pairs for a person. No bulk merge control is shown or implied.
 
 Next clip: Ask your data anything, and what it remembers.

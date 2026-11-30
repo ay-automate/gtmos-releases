@@ -74,10 +74,4 @@ You now have a team that proposes work, inside limits it can't raise, with a per
 
 The agent proposes and reports an approval id. A different owner or admin approves in the console.
 
-## Console paths
-
-- Settings > Agents: pack card (Not installed, Off, On, Waiting for approval), Install pack or Turn on in your default environment; a second admin approves
-- Settings > Agents: per agent, triggers, limits, scopes (edit), Stop and Revive
-- Settings > Agents: 30 day activity per agent; Operate > Runs for the step by step trace
-
 Next clip: Tutorial: your first week.

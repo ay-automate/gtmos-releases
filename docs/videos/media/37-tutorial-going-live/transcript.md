@@ -68,13 +68,3 @@ One lane, one engine, one real send, and a second person who approved it. Keep t
 The agent proposes and reports the approval id. Turning Dry Mode off, setting an engine to Live, approving and executing are human only: a different person does them in the console.
 
 Next clip: Teams, roles and seats.
-
-## To verify before recording
-
-- Org Dry Mode versus per-engine Dry or Live: the stricter of the two applies; engines in an upgraded organization inherit the org switch, so confirm that still holds (the stakes line relies on it).
-- Mailbox must be bound to the lane (from the troubleshooting guide, not seen in the console).
-- Lane activation refuses until SPF, DKIM and DMARC verify when the lane has a sending domain (carried over from the earlier verified script; confirm on the build).
-- Claims checked at propose and again at execute; Backed, Close, No proof; block by default (FEATURE-INVENTORY section 13). Net-new rule: first message to a never-contacted person always needs a human (section 13).
-- Shadow report before widening: the earlier script said it shows whether past drafts would have landed; confirm the wording against policy.shadow_report.
-- Unverified integrations (mailbox bounce reports, some provider delivery events, LinkedIn, site publishing) must stay undemonstrated; the clip says plainly they are not yet checked against real accounts.
-- All agent response shapes are invented for the mockups. Every screen stays a marked mockup (example, simplified) until the capture script exists.

@@ -63,13 +63,3 @@ You get a signed path, a rehearsal on a copy, and a rollback that never touches 
 The agent runs checks and reads. Upgrading itself needs the yes flag and a person at the terminal. apps.update is owner or admin only, and a second person approves.
 
 Next clip: Tutorial: when something looks wrong.
-
-## To verify before recording
-
-- Record only after the release is published and the signed release list exists; re-check every version statement against docs/guides/upgrading.md at that moment. This is the only source for the clip.
-- The guide says images exist only as 0.2.2 and stable until publication; the narration says 'Before this release' so it stays true, but update the scene wording once the new images exist.
-- Do not state min-cli or min-from values. The narration says only 'a minimum CLI' as one of the rules, and 'the CLI must be at least as new as the release', both from the guide.
-- The 'Fifth' scene uses 'Coming from the older images' instead of 'now' so it does not depend on the release number; confirm that is still the right framing for the published release.
-- The preview scene says check 'shows both versions' (the guide: the CLI you run, the release your instance runs, and what the release list offers).
-- The guide's checklist also lists the Proof library check and the snapshot comparison; the narration keeps the doctor, health, verification, snapshot, row counts, rescan preview, Dry Mode send check and gtm init refresh, and drops the Proof library item for length. Add it back if the clip is allowed to run longer.
-- Console path Settings > Updates (instance admins, needs the updater service) and Settings > Packages > Engine app updates > Propose update: confirm labels.

@@ -54,13 +54,6 @@ Keep these: Draft and preview the impact. A different person approves. A person 
 
 You can now take any rule from idea to signed config, with every step on the record. Run gtm check on your own organization today. Next up: your ICP and scoring model, the first definition worth drafting.
 
-## Where to click
-
-- CRM > Environments: drift banner, plan diffs, propose for signing, Sign
-- Settings pages that edit definitions: Journeys, Money, Proof library, Brand and compliance
-- Approvals: the approval card with the impact preview (a different person approves)
-- Settings > Audit log: every step is on the record
-
 ## Commands
 
 ```

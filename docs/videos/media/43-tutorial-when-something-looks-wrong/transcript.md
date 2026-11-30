@@ -63,15 +63,3 @@ That ends the series. You started with an empty folder and agents that move fast
 Reads answer directly. Resuming a paused lane, reviving an agent and restoring a backup are human steps: the agent names the screen or command and stops.
 
 Series close: this is the last clip. There is no next clip.
-
-## To verify before recording
-
-- Name the support route once the operator provides it; the narration says 'your team or us' until then.
-- The series page location is not final; the close says 'start over from the first clip of your path' without naming a URL. Confirm the on screen close once the releases site is live.
-- Agent response shapes are invented for the mockups. Run ids and approval ids appear on screen only, never in the narration.
-- gtm init stamps the CLI version, the skills release and the operation list into a file in the .claude folder, and gtm doctor compares them (0.2.6 on main in the inventory; confirm it is in the published build). A workspace set up before the check reports as unstamped, informational only.
-- Audit log is hash chained (inventory section 13); 'each entry tied to the one before' is the plain wording of that. Confirm the approval timeline shows the frozen payload, proposer, agent and decider.
-- Agent keys expire after ninety days by default; exchanged tokens last about fifteen minutes (inventory section 13, secrets and keys); the narration says 'minutes'.
-- 'Why are my sends staying drafts' is a new prompt in the Ask block; the answer reads policy.get_dry_mode. The storyboard 'lines' scene already carries the same prompt shape.
-- The pro move (doctor with strict as a gate) matches 'gtm doctor --strict' exit code one from the inventory.
-- The series close names the build order plan, build, operate, automate, optimize, scale, which clip one says opens the series; confirm that wording in clip one's final script.

@@ -56,16 +56,6 @@ Boiled down: Work from lists and saved views. Read the company page top to botto
 
 You can open any account and trust what you read, because it shows its sources. Pick one company and open Why this value on three fields. Next is identity and data quality, where one customer becomes one record.
 
-## Where to click
-
-- CRM > Companies, Contacts, Deals, Tasks: lists, saved views, detail pages
-- Company page tabs: Overview, Contacts, Deals, Tasks, Activity, Actions, Research, Evidence, Agent
-- Any field > Why this value: the provenance panel, with Lineage trace
-- CRM > Records: every object type, including custom objects
-- Contact page > Consent tab: per channel consent and its history
-- Settings > Money > Your words for deals: deal types in your words
-- CRM > AI chat: the assistant, briefly
-
 ## Ask your agent
 
 Prompt:
@@ -88,22 +78,5 @@ What you should see, in shape:
 - Each reason links to its evidence on the Evidence tab.
 
 Example responses are simplified and use fake data. The agent reads with your permissions; any change it proposes to a saved view or a record waits for a person.
-
-## To verify before recording
-
-- Tab names on a company page come from company-detail.tsx on origin/main: Overview, Contacts, Deals, Tasks, Activity, Actions, Research, Evidence, Agent. A contact page has Overview, Company, Consent, Tasks, Activity, Actions, Research. A deal page has Overview, Contacts, Tasks, Activity, Evidence, Agent. The timeline is the Activity tab; confirm the word on screen.
-- The provenance panel opens from a control titled Why this value (provenance-panel.tsx); the Lineage trace section appears where withLineage is set (contact page confirmed). Confirm it is also on the company page before showing it there.
-- Saved views: the inventory says agent changes go through approval. Confirm the console control that saves a view (the views route exists) and its label before recording; the narration does not name a button.
-- Marking a deal lost asks for a reason (loss-reason-dialog.tsx exists). Confirm on the live board.
-- The relationship line on a company page (account.relationship, we know them) comes from the inventory; confirm the wording on the page.
-- Deal types in your words: Settings > Money > Your words for deals (deal-words-card.tsx confirmed). The deal page buying committee is from the inventory; confirm it is visible on the deal Overview or Contacts tab.
-- Records and relationships: contacts link to companies through employment and deals link to contacts with a buying role (deal_contact.buyingRole, employment.buyingRole in the 0.2.5 data model spec). Confirm the Records page shows links.
-- Consent tab: channels email, phone, SMS, WhatsApp, LinkedIn; statuses granted, denied, withdrawn, expired, unknown; the history sheet is titled Consent history (consent-panel.tsx).
-- Replies and plays creating tasks: a not now reply makes a follow up task thirty days later by default, plays such as renewal runway create tasks. The narration only says plays and replies create tasks.
-- Actions, Research and Evidence tab contents: the Actions tab is the per record view of the Actions ledger (Operate > Actions); Research shows briefs from the research agent. The narration also says you can log a note or a call from the page: confirm the composer (activity-composer.tsx) is on the company page in the build you record, or cut that sentence.
-- Conversations and AI chat sit in the CRM group (inventory and nav, coordinator ruling); confirm the group in the recorded build, since the m10 spec places Conversations under Operate.
-- Mockup data is fake. The hot list reasons in the agent response are invented.
-- Rewrite note: the narration says a lineage trace goes down to the contributing records for a stored field value, and a value a person set beats any automatic source. Derived values and metrics are covered honestly in the Ask your data anything clip (partial lineage today).
-- Rewrite note: the narration says the agent reads with the caller's permissions and cannot see what the person cannot open. Confirm in the permissions model before voicing.
 
 Next clip: Identity and data quality.

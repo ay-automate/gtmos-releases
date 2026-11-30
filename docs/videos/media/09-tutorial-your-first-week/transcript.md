@@ -82,16 +82,4 @@ You now have a week you can run, and a scoreboard that can't be faked. Up next, 
 
 The agent proposes and reports an approval id. A different person approves in the console.
 
-## Console paths
-
-- Organization home and the Setup page: the first win card
-- Setup: finish the required items. Integrations > Connections: connect your CRM
-- Connections: Sync now on your connected CRM, wait for it to finish
-- Setup > Your definitions: review the drafted cards with their evidence, edit, propose; a different person signs
-- Settings > Safety: Dry Mode on. Engines: run one engine once
-- Engines > Score: signed ICP and scoring definitions, then score your accounts
-- Approvals: open the first proposed action as the approver and decide
-- Safety > Engines: turn Outreach live for one engine, then approve the first send
-- Notifications: Setup reminders by email switch; owners and admins see the in-app reminder first
-
 Next clip: Bring your data in.

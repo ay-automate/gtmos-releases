@@ -64,21 +64,3 @@ Spend follows the payback, every move waits for a person, and a re-sync never in
 The agent proposes budget and status changes and reports an approval id. A different person approves in the console before any money moves.
 
 Next clip: Research agent.
-
-## To verify before recording
-
-- Engine page tabs Pacing, Campaigns, Open moves and Platforms, and the Campaign workbench: from the inventory, not a live capture. Console route /org/<orgId>/perf-ads exists on main.
-- Idempotent sync (plan 12b): confirm the exact console wording, if any, and that existing duplicate rows count once after the release; the clip says only that a re-sync does not double count.
-- Platforms: Google and Meta live, LinkedIn and TikTok read only through Composio. Confirm "live" for Google and Meta is acceptable on camera (not on the unverified list).
-- Unit economics definition: confirm the console path for editing it (definition.unit_economics, change set) and the field names targetCac, targetRoas or maxPaybackMonths with grossMargin and monthlyRevenuePerCustomer. The clip names them in words.
-- Allocator runs nightly: the inventory says 02:00 UTC; the narration says "each night" only. perf_ads.reallocate is a data write that proposes moves; moves execute through perf_ads.update_campaign, which needs a different approver. Confirm the double budget cap per move wording.
-- Tile names: MER and CAC payback are confirmed; aMER and ACoS also exist but are left out of the narration.
-- Untagged campaigns show a dash with the reason (credit by utm_campaign): confirm the wording.
-- The ad spend per day guardrail: confirm "above it a person approves" in Settings > Safety, Guardrails and Usage.
-- Per engine Dry or Live for Performance ads: confirm label in Settings > Safety.
-- Op for "How much did we spend yesterday against the cap": policy.guardrails.usage assumed; confirm.
-- Op for the untagged campaigns question: perf_ads.get_campaign_performance assumed; confirm it exposes tag status, or drop the agent path from that scene.
-- The ads creative loop, audience sync and offline conversions are not shipped and are said so.
-- Depth claims used: the nightly allocator only proposes; each move needs a different approver; one move can at most double a budget; in Dry Mode the plan is a draft; a re-sync of the same window updates rows and never double counts; an untagged campaign shows a dash with the reason (FEATURE-INVENTORY 12.6 and plan 12b).
-- The campaign tag is utm_campaign; the narration says "campaign tag" only. Confirm the console wording for the tag status before recording.
-- The pro move (stay in Dry for a few weeks and read each night's plan) follows from the Dry Mode behaviour of the allocator and the per engine Dry or Live switch; confirm the Performance ads switch label in Settings, Safety.

@@ -54,14 +54,6 @@ Quick pass: Set your voice and forbidden claims. Build proof with a permission a
 
 Your voice, your proof, and a gate that reads both, with a person on every exception. Add one real case study to the library today. The next clip is consent, suppression and privacy.
 
-## Where to click
-
-- Settings > Brand and compliance > Brand safety: voice name, tone words, forbidden claims with a reason, words to avoid, voice samples, the draft checker
-- Settings > Proof library > Proof: upload or paste, review claims, permission, expiry, propose activation
-- Settings > Proof library > Claims check: Block unbacked claims or Route to the approver, close match threshold
-- Settings > Proof library > Customer language: Find phrases, approve or reject each phrase
-- Approvals > the approval card > Claims panel (the approver acknowledges each claim in route mode)
-
 ## Ask your agent
 
 Prompt:

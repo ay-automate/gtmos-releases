@@ -18,6 +18,10 @@
  *   node tools/sync-videos.mjs --dry-run       show what would change, write nothing
  *   node tools/sync-videos.mjs --check         verify the repo state and exit non-zero on a problem
  *   node tools/sync-videos.mjs --check --src <dir>   also verify the local MP4 files and their sizes
+ *   node tools/sync-videos.mjs --strip-notes   remove production notes from the committed transcripts
+ *
+ * Transcripts are always copied without their production notes ("To verify before recording",
+ * "Where to click", "Console paths"); --check fails if a published transcript still has them.
  *
  * The source directory can also be set with GTMOS_VIDEOS_OUT.
  */
@@ -65,6 +69,26 @@ let problems = 0;
 const bad = (m) => { problems++; console.error("PROBLEM  " + m); };
 const note = (m) => console.log(m);
 
+/* Storyboard transcripts end with production notes for the people who make the clips ("To verify before
+ * recording", "Where to click", "Console paths"). They are not for viewers and must never be published.
+ * stripInternalNotes removes those sections and keeps the closing "Next clip:" line. */
+const INTERNAL_SECTION = /^##\s+(to verify before recording|where to click|console paths)\s*$/i;
+function stripInternalNotes(text) {
+  const lines = text.replace(/\r/g, "").split("\n");
+  const out = [];
+  const tail = [];
+  let skipping = false;
+  for (const line of lines) {
+    if (/^#{1,2}\s/.test(line)) skipping = INTERNAL_SECTION.test(line);
+    if (skipping) { if (/^Next clip:/.test(line)) tail.push(line); continue; }
+    out.push(line);
+  }
+  while (out.length && !out[out.length - 1].trim()) out.pop();
+  if (tail.length) out.push("", ...tail);
+  return out.join("\n") + "\n";
+}
+const hasInternalNotes = (text) => text.split(/\r?\n/).some((l) => INTERNAL_SECTION.test(l));
+
 /* ------------------------------------------------------------------ check */
 function check() {
   const data = readJson(JSON_PATH);
@@ -97,6 +121,8 @@ function check() {
       else if (k !== "vtt" && statSync(join(VIDEOS_DIR, c[k])).size === 0) bad(`${label}: ${k} file is empty`);
       if (c[k] && !c[k].startsWith(`media/${expected.replace(/\.mp4$/, "")}/`)) bad(`${label}: ${k} is not under media/${expected.replace(/\.mp4$/, "")}/: ${c[k]}`);
     }
+    if (c.transcript && existsSync(join(VIDEOS_DIR, c.transcript)) && hasInternalNotes(readFileSync(join(VIDEOS_DIR, c.transcript), "utf8")))
+      bad(`${label}: the transcript still carries production notes; run: node tools/sync-videos.mjs --strip-notes`);
     if (!c.poster) bad(`${label}: no poster`);
     if (!(c.bytes > 0)) bad(`${label}: bytes is missing`);
     if (!(c.durationSeconds > 0)) bad(`${label}: durationSeconds is missing`);
@@ -161,7 +187,9 @@ function sync() {
     if (!dry) mkdirSync(dir, { recursive: true });
     for (const [key, from, to] of copies) {
       next[key] = `media/${name}/${to}`;
-      if (!dry) copyFileSync(from, join(dir, to));
+      if (dry) continue;
+      if (key === "transcript") writeFileSync(join(dir, to), stripInternalNotes(readFileSync(from, "utf8")));
+      else copyFileSync(from, join(dir, to));
     }
     if (!s.poster || !existsSync(fromSrc(s.poster))) next.poster = "";
     if (!copies.some((c) => c[0] === "transcript")) next.transcript = "";
@@ -214,4 +242,19 @@ so copy or rename each file before you upload it (the asset name on GitHub is th
 `);
 }
 
-if (flag("--check")) check(); else sync();
+/* ------------------------------------------------------------ strip-notes */
+function stripNotes() {
+  const data = readJson(JSON_PATH);
+  let n = 0;
+  for (const c of data.clips) {
+    if (!c.transcript) continue;
+    const f = join(VIDEOS_DIR, c.transcript);
+    if (!existsSync(f)) continue;
+    const before = readFileSync(f, "utf8");
+    const after = stripInternalNotes(before);
+    if (after !== before.replace(/\r/g, "")) { if (!flag("--dry-run")) writeFileSync(f, after); n++; note(`${flag("--dry-run") ? "[dry run] would clean" : "cleaned"} ${c.transcript}`); }
+  }
+  note(`${n} transcript(s) ${flag("--dry-run") ? "would be " : ""}cleaned of production notes.`);
+}
+
+if (flag("--check")) check(); else if (flag("--strip-notes")) stripNotes(); else sync();

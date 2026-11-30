@@ -83,15 +83,3 @@ So you change anything without touching production, and you can say exactly when
 Reads answer directly. Applying, signing, promoting and rolling back are proposals or human steps: the agent reports the approval id, and a different person approves in the console. The agent never signs.
 
 Next clip: Tutorial: going live.
-
-## To verify before recording
-
-- Org Dry Mode versus per engine Dry or Live: the stricter of the two applies; keep wording consistent with the inventory.
-- Console rollback flow is only named as Environments in the inventory; confirm the exact control.
-- Studio and staging stage props are requested and not delivered (see the storyboard assetNote); compose from prop_toolbox, prop_dry_mode_dome plus prop_levels_ladder, and prop_control_room.
-- Config changes (config.apply, config.promote, config.rollback) apply in the environment they were proposed for, whatever environment you are viewing; anything sunk in dev or staging reads Not applied (dev) (plan 12b, re-check against the release build).
-- You cannot apply a definition straight to prod (the system refuses); promotion only moves upward; a promotion walks hop by hop dev, staging, prod, re-checking each item, and anything that changed after approval is skipped.
-- CLI forms: `gtm plan --from <blueprint>`, `gtm apply --from <blueprint> --env dev`, `gtm definition sign-all --env dev`, `gtm promote --all dev prod --preview`, `gtm rollback <kind> <key> --to-version <n>`, `gtm check`. In narration these are spoken without dashes (sign all, promote all, to version).
-- Console: Environments page (drift banner, Go live, Review and sign all proposed, Promote dev to prod, plan diff and impact preview), header environment switcher. The plan lists version and top level diff per resource and skips with reasons (unsigned definition bound for prod, deprecated version, per environment package default, already live).
-- Named environments (env.create) are a proposal needing an approval; Studio ships into the studio environment, dev by default.
-- Exact message wording (Cannot promote, the source version is draft, not signed; Cannot sign, you proposed this version; Illegal promotion from prod to dev) taken from the earlier verified script; confirm at capture.

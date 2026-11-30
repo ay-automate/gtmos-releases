@@ -74,13 +74,4 @@ You now have a CRM, a data provider and search data connected, and a line by lin
 
 The agent reads and prepares. Entering a key and clicking an OAuth consent stay human clicks.
 
-## Console paths
-
-- Integrations > Connections: logo grid, search box (press / to focus), sort menu (Relevance to my setup, A to Z, Connected first), Needed strip
-- Connections > looot: paste the API key
-- Connections > Composio > Connect Composio, then connect each app until it shows ACTIVE; pick the CRM of record
-- Settings > Connected accounts (Google sign in, feature ticks, Use for org), or Composio for Ahrefs, Search Console and GA4
-- Settings > Connected accounts (send feature) for Gmail or Microsoft; Connections for Resend; Composio for Smartlead, Instantly, lemlist
-- Connections: Test now or Test again (owner or admin). Terminal: gtm doctor, gtm doctor --strict
-
 Next clip: Skills.
