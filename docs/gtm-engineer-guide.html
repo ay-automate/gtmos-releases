@@ -977,7 +977,7 @@ version steps, use the oldest stamp from that run.</p>
 cp .env.pre-upgrade-&lt;stamp&gt; .env
 cp docker-compose.yml.pre-upgrade-&lt;stamp&gt; docker-compose.yml
 docker compose --env-file .env -f docker-compose.yml up -d</code><button class="copy" type="button" data-copy="docker compose --env-file .env -f docker-compose.yml stop api worker mcp console&#10;cp .env.pre-upgrade-&lt;stamp&gt; .env&#10;cp docker-compose.yml.pre-upgrade-&lt;stamp&gt; docker-compose.yml&#10;docker compose --env-file .env -f docker-compose.yml up -d" aria-label="Copy code">Copy</button></pre>
-<p>Your data is not touched: every release migration only adds things, so the previous release runs on the migrated
+<p>Your data is not touched: every release migration is additive, so the previous release runs on the migrated
 database. The previous images must still be available (in the local cache, or pulled again with a matching digest),
 so do not remove them until you are sure. Use <code>docker compose</code> as above, not <code>gtm up</code>, which writes the compose file
 again from the installed CLI. Then run <code>gtm upgrade --check</code> to confirm which release your instance runs. Restoring a

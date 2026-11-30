@@ -33,7 +33,7 @@ This repository holds **releases and documentation only**. The source code is no
 | **People approve** | By default, every customer-facing action waits for a person's approval. On a team a second person approves; working alone, you can approve your own changes. Agents never approve their own work by default. |
 | **Dry Mode first** | A new organization starts in Dry Mode. Engines draft until a person sets each one live. |
 | **Engines that act** | Signals, Qualification, Outreach, Performance Ads, SEO & GEO, Enrichment, Merges, Plays and Routing, on your own data. |
-| **Upgrades that keep your data** | Every upgrade takes a verified backup first and only adds. If a step fails, the images roll back. |
+| **Upgrades that keep your data** | Every upgrade takes a verified backup first, and its migrations are additive. If a step fails, the images roll back. |
 
 ## Latest release
 
@@ -88,7 +88,7 @@ gtm upgrade --channel stable --yes
 gtm init --refresh        # in each project folder
 ```
 
-A real upgrade needs `--yes`. A plain `gtm upgrade` never moves an install that is pinned to a version: choose the target with `--channel stable` or `--to <version>`. Upgrades only add to your data, take a verified backup first, and roll back by swapping the images if a step fails. Your live database is never restored over. Full steps: [Upgrade and roll back](https://ay-automate.github.io/gtmos-releases/operate/upgrade-and-rollback.html).
+A real upgrade needs `--yes`. A plain `gtm upgrade` never moves an install that is pinned to a version: choose the target with `--channel stable` or `--to <version>`. Upgrades never remove or rewrite your data, take a verified backup first, and roll back by swapping the images if a step fails. Your live database is never restored over. Full steps: [Upgrade and roll back](https://ay-automate.github.io/gtmos-releases/operate/upgrade-and-rollback.html).
 
 Coming from an older release? Read the "Before you upgrade" part of each release you skip: [0.3.1](https://ay-automate.github.io/gtmos-releases/release-0.3.1.html), [0.3.0](https://ay-automate.github.io/gtmos-releases/release-0.3.0.html), [0.2.6](https://ay-automate.github.io/gtmos-releases/release-0.2.6.html), [0.2.5](https://ay-automate.github.io/gtmos-releases/release-0.2.5.html) (from 0.2.5 the ports bind to `127.0.0.1` only).
 

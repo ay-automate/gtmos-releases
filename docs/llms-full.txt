@@ -5821,7 +5821,7 @@ cp docker-compose.yml.pre-upgrade-<stamp> docker-compose.yml
 docker compose --env-file .env -f docker-compose.yml up -d
 ```
 
-Your data is not touched: every release migration only adds things, so the previous release runs on the migrated
+Your data is not touched: every release migration is additive, so the previous release runs on the migrated
 database. The previous images must still be available (in the local cache, or pulled again with a matching digest),
 so do not remove them until you are sure. Use `docker compose` as above, not `gtm up`, which writes the compose file
 again from the installed CLI. Then run `gtm upgrade --check` to confirm which release your instance runs. Restoring a
