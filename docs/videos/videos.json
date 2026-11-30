@@ -665,8 +665,8 @@
       "number": 32,
       "part": 5,
       "title": "Approvals and the human queue",
-      "outcome": "Nothing leaves without a second pair of eyes.",
-      "durationSeconds": 224,
+      "outcome": "Read an approval, know who can decide it, and know what to do when nobody can.",
+      "durationSeconds": 239,
       "type": "Mixed",
       "tier": "Core",
       "mp4": "https://github.com/ay-automate/gtmos-releases/releases/download/videos-v1/32-approvals-and-the-human-queue.mp4",
@@ -674,12 +674,13 @@
       "poster": "media/32-approvals-and-the-human-queue/poster.jpg",
       "transcript": "media/32-approvals-and-the-human-queue/transcript.md",
       "prompts": [
-        "What is waiting for approval, and what changed in each request?"
+        "What is waiting for approval, and what is the oldest one?",
+        "Show me what you left for a person to do."
       ],
       "slug": "approvals-and-the-human-queue",
       "status": "published",
-      "bytes": 19825555,
-      "sha256": "a3d560a0ffa2a8158d584738091072feb26514130b8893cda116069e7f766bab"
+      "bytes": 19995865,
+      "sha256": "6f6d06ad14f0bcd2b41b1b57af30ac2ee42e9e9cfe256b5ff234d772d97fb5ce"
     },
     {
       "id": "c33",

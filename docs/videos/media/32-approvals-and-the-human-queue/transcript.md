@@ -1,77 +1,85 @@
-Through-line: What you approve is what runs, and nobody approves their own work.
+Through-line: An agent proposes, a person decides, and approving is not the same as running.
 
 # Clip 32: Approvals and the human queue
 
 ## Transcript
 
-### Hook and promise
+### The gate
 
-Last clip, the loop stopped at one gate. Now you're standing at it. Nothing leaves without a second pair of eyes: every message, every budget move and every live change waits for a person who didn't propose it.
+Last clip you followed one account through the loop. Now you stand at the gate. An agent or a flow proposes an action, and it waits for a person. Nothing goes out before someone decides.
 
-In this clip you'll read an approval, work the queue, and know exactly who can approve and why.
+### The promise
 
-### The stakes
+By the end you'll read one approval, know who may decide it, and know what to do when nobody can.
 
-Sophia approves a send on Monday. By Tuesday the draft has changed, and the message that went out isn't the one she read. Here, that can't happen.
+### Why it waits
 
-### What an approval is
+Orbit proposes a change to your set-up. It would change how your organization runs, so it waits here, and Sophia reads it first. A send waits here too once outreach is live. In a new organization Dry Mode is on, so a send stays a draft until then.
 
-An approval is the record of a proposal waiting for a person. Any external effect, like a send, and any live configuration change becomes one. The rule is four eyes: the proposer, or the human an agent acts for, can never approve, sign or execute.
+### Proposed, approved, executed
 
-### First: the states
+Three words carry the whole flow. Proposed means someone or something asked, and nobody has decided. Approved means a person said yes, but nothing has run yet. Executed means it ran. The console says Waiting for a decision, Approved not run yet, and Done. A proposal nobody decides expires after seven days. Rejected, withdrawn, revoked, expired and failed are the other endings.
 
-First, the states, so you know what's waiting and for how long. An approval moves from proposed to approved, then executing, then executed. It can also be rejected, withdrawn by its proposer, revoked, or fail. A proposal nobody decides expires after seven days. In the console: Approvals, and open any approval to see its timeline. Or ask your agent: "What is waiting for approval, and what is the oldest one".
+### Where the queue lives
 
-### Second: read the payload
+In the console, open Approvals. The Waiting tab is your queue. Ready to run holds what's approved but not run. Or ask your agent: "What is waiting for approval, and what is the oldest one". Everything waiting on a person also shows in Operate, Needs a human.
 
-Second, read the payload. It's frozen the moment it's proposed, and you see a diff of what would change. Configuration changes add an impact preview. The approval is bound to the exact payload, so what you approve is what runs. In the console: Approvals, open the approval, and read the diff.
+### Read one request
 
-### Third: the claims panel
+Open one request. The top says in plain words what is asked and by whom. Then your decision: what happens if you approve, what happens if you reject, whether it goes outside the company, and whether it can be undone. Below that is the exact change.
 
-Third, the claims panel, for outbound content. Every factual claim, like a statistic or a named customer, is checked against proof you've approved. Each one shows as backed, close, or no proof. Close is never treated as backed. By default an unbacked claim blocks the send. In the other mode it routes to the approver, who acknowledges each claim. The proposer and the agent can't. The check runs when the message is proposed, and again when it's sent. If the proof is archived or expires in between, the run fails.
+### Read the risk
 
-### Fourth: the receipt
+Open More details for the risk block. The tier says how careful to be. Tier two is outward facing or hard to undo, one record. Bulk, configuration and destructive changes are tier three. Under the default setting they need a named person other than the proposer. Tier four is never for agents. Why this risk level gives the reasons, and the agent's own justification sits next to them.
 
-Fourth, the receipt. If the approval ran in dev or staging, a real customer facing effect is recorded, not sent, and the receipt says not applied, dev. Configuration changes do apply in the environment they were proposed for, whatever environment you're viewing. Read the receipt before you tell anyone it went out.
+### Claims check
 
-### Last: decide
+Outbound content gets a claims check. Each claim reads Backed by proof, Close to proof, or No proof. By default, a claim with no proof stops the proposal before it reaches anyone. If your claims policy routes it to the approver instead, the approver must check every flagged claim before Approve works. A customer you may not name always blocks. The check runs again right before the send.
 
-Last, decide. In the console: Mission Control shows today's one move, the oldest pending approval, with one click to approve. Or open Approvals, read the payload, the claims and the impact, and approve or reject. Each decision is attributed to you and kept in the history.
+### Decide
 
-Every approval records who proposed it, which agent was involved, which human that agent acted for, and who approved. Months later, you can answer who let this happen, and why, without guessing.
+Now decide. Approve records your yes. Reject asks for a reason, and the person who proposed it reads that reason. The proposer can withdraw their own request. Every step lands in the history.
 
-### The human queue and open asks
+### Run it now
 
-Not everything waiting is a send. Needs a human is the queue for exactly what waits on a person right now: effect approvals, configuration decisions with an impact preview, and entity resolution reviews. In the console: Operate, Needs a human. Or ask your agent: "Show me everything that needs a human". Advanced move: clear it once in the morning and once before you leave, so the seven day expiry never catches anything.
+Here is the step people miss. Approving does not run it. The page then shows Next step, with a button, Run it now. Press it and the change is made. If it ran in dev or staging, the receipt says Not applied, because nothing real was sent. If Dry Mode holds it, the Next step panel says Held by a dry switch. Then there is no Run it now button until the hold is lifted. The Dry Mode clip covers that.
 
-Open asks cover the rest: questions, document requests, access requests and data gaps. Each is numbered, with an owner and a due date, and GTM OS chases the owner every day until it's answered. In the console: Operate, Open asks. Or ask your agent: "Which open asks are mine, and which are overdue". Agents open asks too, so a missing answer becomes a visible item, not a silent guess.
+### Who can decide
 
-### Who can approve, and why
+Who can decide? Owners and admins. Anyone else sees, Only an owner or an admin can decide this. Unless your organization chose otherwise, a second person must approve. The proposer, or the person whose agent proposed it, can't approve it or run it. Once it's approved, the approver or any other signed in person can run it.
 
-So who can approve? Agents never can. The person needs a role with the approve permission, which is owner or admin. And they can't be the proposer, or the human an agent acts for.
+### Team of one
 
-One rule closes a loophole. The person who created an agent key can't approve, reject or execute that agent's proposals. Executing an approved action is human only too, and it needs a second person.
+On a team of one, that default would lock you out. So open Settings, Safety, Who can approve changes, and choose I can approve my own changes, then Save. Signed in as yourself, you can then approve and run what you and your agents propose. Setup asks Just me or A team, if nobody has chosen yet. A key, a flow step or a job can't use this, and Dry Mode, consent and claims still apply.
 
-So when you ask an agent to approve something, it stops and names the screen and the button. That's the system working, not failing. On a one person team, name a second identity as approver. That's by design.
+### Agents never approve
+
+Without the owner's grant, an agent never approves anything, its own proposals included. Ask Orbit, "Approve that request for me". It stops, and names the screen. Turning Dry Mode off or changing who approves stays a person's act, even in solo mode.
+
+### The solo grant
+
+One narrow exception exists. A sole owner, with solo mode on, can give one named agent a time limited right to approve and run small internal changes. It is off until granted. By default it lasts twenty four hours, stops at tier two, and allows no spend. An owner can widen it, carefully. There is no console button for it yet.
+
+### When nobody can approve
+
+What if nobody can approve? The page tells you. If you're the only member, it says so, and offers two ways out. Choose I can approve my own changes, or add a second owner or admin. If you do nothing, the proposal expires after seven days. Then the proposer asks again.
 
 ### The objection
 
-The worry: a second approver on everything will slow us down. Three things keep it fast. Mission Control puts the oldest approval one click away. A person can grant an agent an envelope for a narrow scope, with a budget and an expiry. And the queue shows only what needs a person.
+You may think a gate slows you down. Alone, on a change you proposed yourself, Approve and run this one does both steps in one click. For an agent's proposals, the Waiting list offers Approve and run selected.
 
 ### Recap and close
 
-Run it back: The payload is frozen, the claims are checked twice, and the person who approves is never the person who proposed.
-
-You always know what you're approving, and why nobody approves their own work. Read one approval timeline today. After this comes Dry Mode and guardrails, which sets how fast you go live.
+Run it back. A proposal waits. A person approves. Then someone presses Run it now. Open one approval today and read it top to bottom. Next, Dry Mode and guardrails, which decide how fast you go live.
 
 ## Ask your agent
 
 - "What is waiting for approval, and what is the oldest one?"
-- "Show me everything that needs a human."
+- "Show me what you left for a person to do." (an agent lists only the items it left itself; the full list is in Operate > Needs a human)
 - "Which open asks are mine, and which are overdue?"
-- "Approve apr_7f3a for me."
-- "Propose the send to this contact and tell me the approval id."
+- "Approve that request for me." (without a solo grant from the owner it stops and names the screen)
+- "Propose this set-up change and tell me the approval id." (a send becomes a draft while Dry Mode is on)
 
-The agent proposes and reports the approval id. It never approves, rejects or executes, and it never retries a proposal. A different person approves in the console.
+The agent proposes and reports the approval id. Unless the owner has given it a solo grant, it never approves, rejects or runs a request.
 
 Next clip: Dry Mode and guardrails.
