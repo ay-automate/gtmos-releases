@@ -845,7 +845,7 @@ In the console: "Run queued", then Recent runs shows "`<n>` of `<N>`".
 
 Code `FORBIDDEN`, reason `agent_denied_tool`.
 
-**Why:** some connected-app tools are closed to agents. An agent key always may not use write, destructive or unclassified tools of these categories, and never tools of people or contact data, enrichment, lead generation, prospecting, web search, scraping or crawling, browsers, raw HTTP or webhooks, or AI models.
+**Why:** some connected-app tools are closed to agents. An agent key is refused write, destructive and unclassified tools of an app whose category is restricted, tools that can reach any web address, and every tool of an app in the people or contact data, enrichment, lead generation, prospecting, web search, scraping or crawling, browser, raw HTTP or webhook, or AI model categories.
 
 **Fix it**
 
