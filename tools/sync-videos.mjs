@@ -94,6 +94,28 @@ function stripInternalNotes(text) {
 const hasInternalNotes = (text) => text.split(/\r?\n/).some((l) => INTERNAL_SECTION.test(l) || isInternalLine(l));
 
 /* ------------------------------------------------------------------ check */
+/* An optional page-level note, shown under the transcript by videos.js (never inside the transcript or captions):
+ * { title?, text, linkText?, href? }. text holds at most one {link}, which becomes a link to href, a relative link into
+ * the site whose file (and #anchor) must exist. */
+const NOTE_KEYS = new Set(["title", "text", "linkText", "href"]);
+function checkNote(c, label) {
+  const n = c.note;
+  if (!n || typeof n !== "object" || Array.isArray(n)) return bad(`${label}: note must be an object`);
+  for (const k of Object.keys(n)) if (!NOTE_KEYS.has(k)) bad(`${label}: note has an unknown key "${k}"`);
+  if (typeof n.text !== "string" || !n.text.trim()) return bad(`${label}: note.text is empty`);
+  if (/[\u2013\u2014]/.test(JSON.stringify(n))) bad(`${label}: note has an en or em dash`);
+  const links = n.text.split("{link}").length - 1;
+  if (links > 1) bad(`${label}: note.text has more than one {link}`);
+  if (links === 1 && !(n.href && n.linkText)) bad(`${label}: note.text has {link} but no href or linkText`);
+  if (links === 0 && n.href) bad(`${label}: note.href is set but note.text has no {link}`);
+  if (!n.href) return;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(n.href) || n.href.startsWith("/")) return bad(`${label}: note.href must be a relative link into the site: ${n.href}`);
+  const [path, anchor] = n.href.split("#");
+  const target = resolve(VIDEOS_DIR, path);
+  if (!target.startsWith(resolve(REPO, "docs")) || !existsSync(target)) return bad(`${label}: note.href does not resolve to a page of the site: ${n.href}`);
+  if (anchor && !readFileSync(target, "utf8").includes(`id="${anchor}"`)) bad(`${label}: note.href anchor #${anchor} is not on ${path}`);
+}
+
 function check() {
   const data = readJson(JSON_PATH);
   const seen = new Set();
@@ -130,6 +152,7 @@ function check() {
     if (!c.poster) bad(`${label}: no poster`);
     if (!(c.bytes > 0)) bad(`${label}: bytes is missing`);
     if (!(c.durationSeconds > 0)) bad(`${label}: durationSeconds is missing`);
+    if (c.note !== undefined) checkNote(c, label);
   }
   // Optional source verification: the local MP4 must exist and match its recorded size.
   if (existsSync(clipsJsonPath)) {

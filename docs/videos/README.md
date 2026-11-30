@@ -51,7 +51,7 @@ The tool never runs `gh` and never publishes. The release is always created as a
 
 ## Fields per clip
 
-`id`, `number`, `slug`, `part` (1 to 6), `title`, `outcome` (one line), `durationSeconds`, `type` (Concept, Tutorial or Mixed), `tier` (Core, Depth or Reference), `status`, `mp4`, `vtt`, `poster`, `transcript`, `bytes`, `prompts[]` (the "Ask your agent" block, one copy button each). Clip numbers 15 and 30 are retired and stay unused so numbers never move. The "start here" path is `startHere` (clips 1, 2, 3, 4, 6, 9).
+`id`, `number`, `slug`, `part` (1 to 6), `title`, `outcome` (one line), `durationSeconds`, `type` (Concept, Tutorial or Mixed), `tier` (Core, Depth or Reference), `status`, `mp4`, `vtt`, `poster`, `transcript`, `bytes`, `prompts[]` (the "Ask your agent" block, one copy button each), and an optional `note`: a short notice shown under the transcript, never inside it or the captions, as `{ "title", "text", "linkText", "href" }`. `text` may hold one `{link}`, which becomes a link to `href` (a relative link into the site). `node tools/sync-videos.mjs --check` verifies it, and a sync keeps it. Clip numbers 15 and 30 are retired and stay unused so numbers never move. The "start here" path is `startHere` (clips 1, 2, 3, 4, 6, 9).
 
 The no-JS fallback on the series page is a static list of titles; it needs a hand edit only if a clip title or part changes.
 

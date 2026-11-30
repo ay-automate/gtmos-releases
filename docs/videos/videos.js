@@ -286,6 +286,19 @@
     tr.appendChild(trBody);
     side.appendChild(tr);
 
+    /* page-level note (videos.json "note"): shown under the transcript, never part of it */
+    if (c.note && c.note.text) {
+      var bits = String(c.note.text).split("{link}");
+      var np = el("p", null, [bits[0]]);
+      if (bits.length > 1 && c.note.href) {
+        np.appendChild(el("a", { href: c.note.href, text: c.note.linkText || c.note.href }));
+        np.appendChild(document.createTextNode(bits.slice(1).join("")));
+      }
+      side.appendChild(el("aside", { "class": "callout callout-warning clip-note", role: "note", "aria-labelledby": "note-h" }, [
+        el("h2", { id: "note-h", text: c.note.title || "Note" }), np
+      ]));
+    }
+
     var grid = el("div", { "class": "watch" }, [left, side]);
     var prev, next;
     if (ready(c)) { /* from a published clip, step to the neighbouring published clips only */

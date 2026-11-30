@@ -892,7 +892,13 @@
       "slug": "upgrading",
       "status": "published",
       "bytes": 21746187,
-      "sha256": "01cc61455bb353119e4d40dd83d927327b60f90c3c3b4616b680c75c689be608"
+      "sha256": "01cc61455bb353119e4d40dd83d927327b60f90c3c3b4616b680c75c689be608",
+      "note": {
+        "title": "Note for 0.3.2",
+        "text": "Before going back on 0.3.2: wait until no enrichment run is queued or running. See {link}. From 0.3.3 this is fixed.",
+        "linkText": "Upgrade and roll back",
+        "href": "../operate/upgrade-and-rollback.html#when-an-upgrade-worked-but-you-want-the-old-release-back"
+      }
     },
     {
       "id": "c43",

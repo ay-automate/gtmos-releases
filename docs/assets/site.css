@@ -233,6 +233,9 @@ section.block{padding:64px 0}
 .transcript button.ts{all:unset;cursor:pointer;color:var(--link);font:500 .8rem var(--mono);margin-right:8px;text-decoration:underline;text-underline-offset:3px}
 .transcript button.ts:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .transcript pre{white-space:pre-wrap;font:400 .95rem/1.6 var(--sans);margin:0}
+.clip-note{margin:18px 0 0}
+.clip-note h2{font:600 .78rem var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--c);margin:0 0 6px}
+.clip-note p{margin:0;font-size:.98rem}
 .pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 0 64px}
 .pager a{display:block;border:1px solid var(--line);background:var(--card);border-radius:var(--radius-s);padding:16px 18px;text-decoration:none;color:var(--ink)}
 .pager a:hover{border-color:var(--ink)}
