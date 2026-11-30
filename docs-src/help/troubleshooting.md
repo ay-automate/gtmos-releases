@@ -983,6 +983,19 @@ Members see: `Background work is off. Some tasks will wait until it is started.`
 > [!CHANGED] From 0.3.2
 > New. Organizations created before 0.3.2 keep running what they ran.
 
+### No readable .meta.json next to a backup {#restore-no-meta}
+
+**Message:** `WARNING: No readable <dump>.meta.json next to this backup: make sure the instance's GTMOS_MASTER_KEY is the key the backed-up data was sealed with.`
+
+**Why:** the `.meta.json` file beside a backup records which master key sealed it. Without it, or when it cannot be read, `gtm restore` cannot compare keys. It warns and goes on, also with `--yes`.
+
+**Fix it**
+
+- **CLI:** on 0.3.2, run `gtm restore <file>` without `--yes`, and confirm only when you are sure `GTMOS_MASTER_KEY` in `.env` is the key the backed-up instance used. If the key then does not open the restored data, it exits with code 3 and the restored data stays in place: your previous database is kept as `gtmos_before_restore_<stamp>`, but it is not put back for you. From 0.3.3 it is put back in that case. If it happened, open an issue at https://github.com/ay-automate/gtmos-releases/issues with the message you see and the output of `gtm upgrade --check`.
+- Keep each backup's `.meta.json` with it when you copy it off the machine.
+
+**Who can do it:** the person who runs the instance.
+
 ### Refusing an unattended restore with a mismatched master key {#restore-mismatched-master-key}
 
 **Message:** `refusing an unattended (--yes) restore with a mismatched master key; nothing was changed.`

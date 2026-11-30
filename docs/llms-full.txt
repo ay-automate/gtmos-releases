@@ -740,6 +740,7 @@ Keep `GTMOS_MASTER_KEY` apart from the backups, in your own password manager. Wi
    What it does, in order:
 
    - Before it touches anything it checks that the file is readable and that the roles exist. If the master key in `.env` differs from the one recorded in the `.meta.json`, an unattended `--yes` restore is refused with exit code 3. Interactively you see a warning first.
+   - If there is no readable `.meta.json` next to the file, there is nothing to compare: it warns and goes on, also with `--yes`. On 0.3.2, restore such a file without `--yes`, and confirm only when you are sure of the key. If the key then does not open the restored data, it exits with code 3 and the restored data stays in place; your previous database is kept as `gtmos_before_restore_<stamp>` but not put back for you. From 0.3.3 it is put back.
    - It stops `api`, `worker`, `mcp` and `console`.
    - It never restores over the live database. The live `gtmos` is renamed to `gtmos_before_restore_<stamp>` and kept. A new empty `gtmos` is created and the backup is restored into it by section.
    - If any step fails, the new database is dropped, the old one is renamed back and the apps are started again. Your data is as it was.
@@ -7000,6 +7001,19 @@ Members see: `Background work is off. Some tasks will wait until it is started.`
 > [!CHANGED] From 0.3.2
 > New. Organizations created before 0.3.2 keep running what they ran.
 
+### No readable .meta.json next to a backup {#restore-no-meta}
+
+**Message:** `WARNING: No readable <dump>.meta.json next to this backup: make sure the instance's GTMOS_MASTER_KEY is the key the backed-up data was sealed with.`
+
+**Why:** the `.meta.json` file beside a backup records which master key sealed it. Without it, or when it cannot be read, `gtm restore` cannot compare keys. It warns and goes on, also with `--yes`.
+
+**Fix it**
+
+- **CLI:** on 0.3.2, run `gtm restore <file>` without `--yes`, and confirm only when you are sure `GTMOS_MASTER_KEY` in `.env` is the key the backed-up instance used. If the key then does not open the restored data, it exits with code 3 and the restored data stays in place: your previous database is kept as `gtmos_before_restore_<stamp>`, but it is not put back for you. From 0.3.3 it is put back in that case. If it happened, open an issue at https://github.com/ay-automate/gtmos-releases/issues with the message you see and the output of `gtm upgrade --check`.
+- Keep each backup's `.meta.json` with it when you copy it off the machine.
+
+**Who can do it:** the person who runs the instance.
+
 ### Refusing an unattended restore with a mismatched master key {#restore-mismatched-master-key}
 
 **Message:** `refusing an unattended (--yes) restore with a mismatched master key; nothing was changed.`
@@ -7377,6 +7391,10 @@ This page lists what 0.3.2 does not do yet, and what to do about it. Last checke
 21. **Rolling back while an enrichment run is unfinished breaks the run list on the older release.**
     In 0.3.2 an enrichment run that is queued or running is stored without a finish time. 0.3.1 and 0.3.0 cannot read such a run, so after `gtm upgrade --rollback 0.3.1` (or `0.3.0`) their enrichment run listing fails. `gtm upgrade --rollback-check` does not warn about this on 0.3.2. From 0.3.3 this is fixed.
     What to do: before you roll back, read the runs with `enrichment.list_runs` and wait until no run is `queued` or `running`. A run whose worker stopped can stay `queued` or `running` until the next run of that record type starts, which first marks it failed. So if a run's `updatedAt` is more than 20 minutes old, start a new run of that record type with the worker running, wait for it to finish, read the list again, then roll back. If you already rolled back and the enrichment run listing fails, open an issue at https://github.com/ay-automate/gtmos-releases/issues with the message you see and the output of `gtm upgrade --check`.
+
+22. **`gtm restore --yes` does not stop for a backup without a readable `.meta.json`.**
+    In 0.3.2, when the `.meta.json` file next to a backup is missing or cannot be read, `gtm restore` cannot compare master keys. It shows a warning and goes on, also with `--yes`. If the master key in `.env` then does not open the restored data, it exits with code 3 and the restored data stays in place: your previous database is kept as `gtmos_before_restore_<stamp>`, but it is not put back for you. From 0.3.3, `gtm restore` puts your previous database back in that case.
+    What to do: restore such a backup without `--yes`. Read the warning, and confirm only when you are sure `GTMOS_MASTER_KEY` in `.env` is the key the backed-up instance used. Keep each backup's `.meta.json` with it when you copy it. If the key check fails after such a restore, open an issue at https://github.com/ay-automate/gtmos-releases/issues with the message you see and the output of `gtm upgrade --check`.
 
 ## Problems of 0.3.1 that 0.3.2 fixes
 

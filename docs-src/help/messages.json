@@ -656,6 +656,14 @@
     "area": "Install, upgrade, worker and backups"
   },
   {
+    "message": "No readable <dump>.meta.json next to this backup: make sure the instance's GTMOS_MASTER_KEY is the key the backed-up data was sealed with.",
+    "anchor": "restore-no-meta",
+    "page": "help/troubleshooting.html",
+    "type": "message",
+    "title": "No readable .meta.json next to a backup",
+    "area": "Install, upgrade, worker and backups"
+  },
+  {
     "message": "refusing an unattended (--yes) restore with a mismatched master key; nothing was changed.",
     "anchor": "restore-mismatched-master-key",
     "page": "help/troubleshooting.html",

@@ -84,6 +84,10 @@ This page lists what 0.3.2 does not do yet, and what to do about it. Last checke
     In 0.3.2 an enrichment run that is queued or running is stored without a finish time. 0.3.1 and 0.3.0 cannot read such a run, so after `gtm upgrade --rollback 0.3.1` (or `0.3.0`) their enrichment run listing fails. `gtm upgrade --rollback-check` does not warn about this on 0.3.2. From 0.3.3 this is fixed.
     What to do: before you roll back, read the runs with `enrichment.list_runs` and wait until no run is `queued` or `running`. A run whose worker stopped can stay `queued` or `running` until the next run of that record type starts, which first marks it failed. So if a run's `updatedAt` is more than 20 minutes old, start a new run of that record type with the worker running, wait for it to finish, read the list again, then roll back. If you already rolled back and the enrichment run listing fails, open an issue at https://github.com/ay-automate/gtmos-releases/issues with the message you see and the output of `gtm upgrade --check`.
 
+22. **`gtm restore --yes` does not stop for a backup without a readable `.meta.json`.**
+    In 0.3.2, when the `.meta.json` file next to a backup is missing or cannot be read, `gtm restore` cannot compare master keys. It shows a warning and goes on, also with `--yes`. If the master key in `.env` then does not open the restored data, it exits with code 3 and the restored data stays in place: your previous database is kept as `gtmos_before_restore_<stamp>`, but it is not put back for you. From 0.3.3, `gtm restore` puts your previous database back in that case.
+    What to do: restore such a backup without `--yes`. Read the warning, and confirm only when you are sure `GTMOS_MASTER_KEY` in `.env` is the key the backed-up instance used. Keep each backup's `.meta.json` with it when you copy it. If the key check fails after such a restore, open an issue at https://github.com/ay-automate/gtmos-releases/issues with the message you see and the output of `gtm upgrade --check`.
+
 ## Problems of 0.3.1 that 0.3.2 fixes
 
 If you run 0.3.1, these still apply to you until you upgrade.

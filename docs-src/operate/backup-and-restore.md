@@ -79,6 +79,7 @@ Keep `GTMOS_MASTER_KEY` apart from the backups, in your own password manager. Wi
    What it does, in order:
 
    - Before it touches anything it checks that the file is readable and that the roles exist. If the master key in `.env` differs from the one recorded in the `.meta.json`, an unattended `--yes` restore is refused with exit code 3. Interactively you see a warning first.
+   - If there is no readable `.meta.json` next to the file, there is nothing to compare: it warns and goes on, also with `--yes`. On 0.3.2, restore such a file without `--yes`, and confirm only when you are sure of the key. If the key then does not open the restored data, it exits with code 3 and the restored data stays in place; your previous database is kept as `gtmos_before_restore_<stamp>` but not put back for you. From 0.3.3 it is put back.
    - It stops `api`, `worker`, `mcp` and `console`.
    - It never restores over the live database. The live `gtmos` is renamed to `gtmos_before_restore_<stamp>` and kept. A new empty `gtmos` is created and the backup is restored into it by section.
    - If any step fails, the new database is dropped, the old one is renamed back and the apps are started again. Your data is as it was.
