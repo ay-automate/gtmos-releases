@@ -9,7 +9,7 @@ The series page (`index.html`) and the clip page (`watch.html?clip=NN`) render f
 | MP4 video | A file of the GitHub release **`videos-v1`** (asset name `<NN>-<slug>.mp4`) | The whole series is too big for GitHub Pages (about 1 GB site limit, 100 MB per file). Release assets have no such limit for this use. |
 | Captions (`.vtt`) | In the repo, `docs/videos/media/<NN>-<slug>/captions.vtt` | Captions must be same-origin so the player can load them. Required for every clip. |
 | Poster image | In the repo, `docs/videos/media/<NN>-<slug>/poster.jpg` (or `.png`) | Small, same-origin, versioned with the page. |
-| Transcript | In the repo, `docs/videos/media/<NN>-<slug>/transcript.txt` | Same-origin. If it is missing, the page builds the transcript from the captions. |
+| Transcript | In the repo, `docs/videos/media/<NN>-<slug>/transcript.md` | Same-origin. If it is missing, the page builds the transcript from the captions. Production notes ("To verify before recording", "Where to click", "Console paths") are stripped when a clip is synced, and `tools/sync-videos.mjs --check` fails if one is published. |
 
 `videos.json` points `mp4` at the absolute release URL and everything else at relative repo paths (paths relative to `docs/videos/`, so the site works under the `/gtmos-releases/` Pages subpath):
 
@@ -19,7 +19,7 @@ The series page (`index.html`) and the clip page (`watch.html?clip=NN`) render f
 "mp4": "https://github.com/ay-automate/gtmos-releases/releases/download/videos-v1/01-what-is-gtm-os.mp4",
 "vtt": "media/01-what-is-gtm-os/captions.vtt",
 "poster": "media/01-what-is-gtm-os/poster.jpg",
-"transcript": "media/01-what-is-gtm-os/transcript.txt",
+"transcript": "media/01-what-is-gtm-os/transcript.md",
 "durationSeconds": 181,
 "bytes": 12345678
 ```
