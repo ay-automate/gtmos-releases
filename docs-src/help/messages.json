@@ -172,7 +172,15 @@
     "anchor": "only-member-second-person",
     "page": "help/troubleshooting.html",
     "type": "message",
-    "title": "You are the only member and a second person must approve every change",
+    "title": "Only one person here can approve changes, and a second person must approve each one",
+    "area": "Approvals"
+  },
+  {
+    "message": "Only one person here can approve changes, and a second person must approve each one, so that person's own changes and their agents' changes cannot be approved. Invite a second owner or admin, or turn on \"I can approve my own changes\" in Settings > Safety.",
+    "anchor": "only-member-second-person",
+    "page": "help/troubleshooting.html",
+    "type": "message",
+    "title": "Only one person here can approve changes, and a second person must approve each one",
     "area": "Approvals"
   },
   {
@@ -269,6 +277,78 @@
     "page": "help/troubleshooting.html",
     "type": "message",
     "title": "Refusing an un-laned send",
+    "area": "Outreach and sending"
+  },
+  {
+    "message": "This sequence needs a LinkedIn lane for steps <n>: give an activated lane of that channel (lanes.linkedin), then try again.",
+    "anchor": "sequence-needs-lane",
+    "page": "help/troubleshooting.html",
+    "type": "message",
+    "title": "This sequence needs a lane for some steps",
+    "area": "Outreach and sending"
+  },
+  {
+    "message": "Needs a LinkedIn lane for steps <n>. Those steps are held until one is set.",
+    "anchor": "sequence-needs-lane",
+    "page": "help/troubleshooting.html",
+    "type": "message",
+    "title": "This sequence needs a lane for some steps",
+    "area": "Outreach and sending"
+  },
+  {
+    "message": "lane \"<laneKey>\" sends on <channel>, not email: bind the message to an email lane",
+    "anchor": "lane-sends-on-another-channel",
+    "page": "help/troubleshooting.html",
+    "type": "message",
+    "title": "The lane sends on another channel",
+    "area": "Outreach and sending"
+  },
+  {
+    "message": "lane \"<laneKey>\" sends on <channel>, not LinkedIn -- bind the message to a LinkedIn lane",
+    "anchor": "lane-sends-on-another-channel",
+    "page": "help/troubleshooting.html",
+    "type": "message",
+    "title": "The lane sends on another channel",
+    "area": "Outreach and sending"
+  },
+  {
+    "message": "LinkedIn sending is high-risk (LinkedIn may restrict or ban automated accounts) and is off until an owner or admin accepts the risk for \"<capability>\".",
+    "anchor": "linkedin-risk-not-accepted",
+    "page": "help/troubleshooting.html",
+    "type": "message",
+    "title": "LinkedIn sending is off until an owner or admin accepts the risk",
+    "area": "Outreach and sending"
+  },
+  {
+    "message": "{{custom.<field>}}: there is no custom field \"<field>\" on contacts -- create it first (Settings > Fields), or use a field that exists",
+    "anchor": "merge-field-not-defined",
+    "page": "help/troubleshooting.html",
+    "type": "message",
+    "title": "There is no custom field for a merge field",
+    "area": "Outreach and sending"
+  },
+  {
+    "message": "{{custom.<field>}} is not a custom field on contacts yet -- create it first (Settings > Fields), or pick one from the list",
+    "anchor": "merge-field-not-defined",
+    "page": "help/troubleshooting.html",
+    "type": "message",
+    "title": "There is no custom field for a merge field",
+    "area": "Outreach and sending"
+  },
+  {
+    "message": "step <n>: the contact has no value for the custom field \"<field>\", needed by the template (fill it in, or give the merge field a default in the step, e.g. {{custom.<field>|there}})",
+    "anchor": "merge-field-not-defined",
+    "page": "help/troubleshooting.html",
+    "type": "message",
+    "title": "There is no custom field for a merge field",
+    "area": "Outreach and sending"
+  },
+  {
+    "message": "No lawful basis on record, so this person was not enrolled. On the person's Consent tab, use Record consent to record consent or a legitimate interest, then enroll them.",
+    "anchor": "no-lawful-basis-not-enrolled",
+    "page": "help/troubleshooting.html",
+    "type": "message",
+    "title": "Not enrolled: no lawful basis on record",
     "area": "Outreach and sending"
   },
   {
@@ -456,6 +536,14 @@
     "area": "Signals"
   },
   {
+    "message": "Web research is not connected, so nothing was scanned and no sample data was saved. Connect looot in Integrations > Other to scan for signals.",
+    "anchor": "web-research-not-connected",
+    "page": "help/troubleshooting.html",
+    "type": "message",
+    "title": "Web research is not connected, so nothing was scanned",
+    "area": "Signals"
+  },
+  {
     "message": "signal scan: <a>/<b> accounts, <n> new signals, $<spent> of $<cap>; <x> of <N> accounts scanned, <k> skipped as scanned within the last 7 days",
     "anchor": "signal-scan-accounts-and-cap",
     "page": "help/troubleshooting.html",
@@ -520,11 +608,43 @@
     "area": "Enrichment and the data provider"
   },
   {
+    "message": "Queued as run <id>, but it has not started: <reason> Nothing is looked up or spent until it runs.",
+    "anchor": "enrichment-queued-as-run",
+    "page": "help/troubleshooting.html",
+    "type": "message",
+    "title": "Queued as a background run",
+    "area": "Enrichment and the data provider"
+  },
+  {
+    "message": "No worker started this run within 20 minutes, so nothing was looked up or spent.",
+    "anchor": "enrichment-queued-as-run",
+    "page": "help/troubleshooting.html",
+    "type": "message",
+    "title": "Queued as a background run",
+    "area": "Enrichment and the data provider"
+  },
+  {
     "message": "An enrichment run for this record type is already <status> (run <id>), so nothing new was queued or spent.",
     "anchor": "enrichment-already-running",
     "page": "help/troubleshooting.html",
     "type": "message",
     "title": "An enrichment run for this record type is already running",
+    "area": "Enrichment and the data provider"
+  },
+  {
+    "message": "Operation \"capability.acquire:<capability>\" with this idempotency key is already in progress",
+    "anchor": "paid-lookup-idempotency-key",
+    "page": "help/troubleshooting.html",
+    "type": "message",
+    "title": "A paid lookup with this idempotency key is in progress or used",
+    "area": "Enrichment and the data provider"
+  },
+  {
+    "message": "idempotency key already used for \"<capability>\" with different arguments",
+    "anchor": "paid-lookup-idempotency-key",
+    "page": "help/troubleshooting.html",
+    "type": "message",
+    "title": "A paid lookup with this idempotency key is in progress or used",
     "area": "Enrichment and the data provider"
   },
   {
@@ -557,6 +677,22 @@
     "page": "help/troubleshooting.html",
     "type": "message",
     "title": "Agents cannot use the tool: its app is in the category",
+    "area": "Keys, connections and agent access"
+  },
+  {
+    "message": "Unipile v2 has no DSN: it uses one fixed address. Leave the DSN out, or choose Unipile v1.",
+    "anchor": "unipile-v2-has-no-dsn",
+    "page": "help/troubleshooting.html",
+    "type": "message",
+    "title": "Unipile v2 has no DSN",
+    "area": "Keys, connections and agent access"
+  },
+  {
+    "message": "Unipile v2 has no DSN: it uses one fixed address. Remove the DSN, or choose Unipile v1 (API key and DSN).",
+    "anchor": "unipile-v2-has-no-dsn",
+    "page": "help/troubleshooting.html",
+    "type": "message",
+    "title": "Unipile v2 has no DSN",
     "area": "Keys, connections and agent access"
   },
   {
@@ -664,11 +800,43 @@
     "area": "Install, upgrade, worker and backups"
   },
   {
+    "message": "The <dump>.meta.json next to this backup does not record which master key sealed it (a backup taken by gtm upgrade 0.3.2 or earlier): make sure the instance's GTMOS_MASTER_KEY is the key the backed-up data was sealed with.",
+    "anchor": "restore-no-meta",
+    "page": "help/troubleshooting.html",
+    "type": "message",
+    "title": "No readable .meta.json next to a backup",
+    "area": "Install, upgrade, worker and backups"
+  },
+  {
     "message": "refusing an unattended (--yes) restore with a mismatched master key; nothing was changed.",
     "anchor": "restore-mismatched-master-key",
     "page": "help/troubleshooting.html",
     "type": "message",
     "title": "Refusing an unattended restore with a mismatched master key",
+    "area": "Install, upgrade, worker and backups"
+  },
+  {
+    "message": "KEY CHECK FAILED: GTMOS_MASTER_KEY fingerprint <a> does NOT open this database's data keys",
+    "anchor": "restore-key-check-failed",
+    "page": "help/troubleshooting.html",
+    "type": "message",
+    "title": "KEY CHECK FAILED after a restore",
+    "area": "Install, upgrade, worker and backups"
+  },
+  {
+    "message": "[gtm restore] The backup could not be read with this instance's master key (KEY CHECK FAILED above), so it was not kept. The new database was dropped.",
+    "anchor": "restore-key-check-failed",
+    "page": "help/troubleshooting.html",
+    "type": "message",
+    "title": "KEY CHECK FAILED after a restore",
+    "area": "Install, upgrade, worker and backups"
+  },
+  {
+    "message": "Rollback to <version> refused: An enrichment run is still queued or running; wait for it to finish (or cancel it) before going back to <version>.",
+    "anchor": "rollback-refused-enrichment-run",
+    "page": "help/troubleshooting.html",
+    "type": "message",
+    "title": "Rollback refused: an enrichment run is still queued or running",
     "area": "Install, upgrade, worker and backups"
   },
   {
