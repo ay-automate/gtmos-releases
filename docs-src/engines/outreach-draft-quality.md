@@ -5,11 +5,11 @@ section: engines
 order: 35
 nav: Outreach draft quality
 since: 0.3.2
-updated: 2026-11-30
+updated: 2026-12-18
 ---
 From 0.3.2, every outreach draft is checked against a send-ready rubric when it is written and again when its send is proposed. Text that is misleading, fake or embarrassing blocks the send with a named reason until a person edits it. Everything else is advice that is shown and never blocks. The check never sends anything and never calls an AI model.
 
-The check is a best-effort text lint, not a legal review and not a guarantee that a draft is true. Every send still needs a person, Dry Mode still holds sends, and the lane gate and brand safety still run at send time.
+The check is a best-effort text lint, not a legal review and not a guarantee that a draft is true. Every send still follows your approval policy, Dry Mode still holds sends, and the lane gate and brand safety still run at send time.
 
 ## Where the check runs
 
@@ -43,6 +43,22 @@ The check is a best-effort text lint, not a legal review and not a guarantee tha
 ### Outcome promises
 
 `outcome_promise` blocks wording that promises a result, in English, French and Dutch ("we guarantee", "garantissons", "garanderen", "we will make you #1", "will double your pipeline", "page one in 30 days"). A promise word that is honestly negated passes, for example "No guarantee this fits" or "I can't guarantee anything". The negation rule is strict: it counts only when the negation directly governs the word. "Not only X but we guarantee Y" and "We guarantee nothing but results" still block.
+
+From 0.3.3 the check also blocks the promise forms "Il promet la premiere page" and "Wij beloven de eerste plaats", and passes the honest sentences "Nothing is guaranteed", "Nous ne pouvons pas garantir de resultats" and "Wij garanderen niet dat het werkt".
+
+> [!CHANGED] From 0.3.3
+> On 0.3.2 those two French and Dutch promise forms pass, and those three honest sentences are blocked as `outcome_promise`: edit the sentence before you approve.
+
+### Merge fields
+
+A step can merge the built-in fields firstName, lastName, fullName, company and title, each in double braces, and, from 0.3.3, your own custom fields: `{{custom.<field>}}` for a contact field and `{{account.custom.<field>}}` for the contact's company. Give a default after a bar, for example `{{firstName|there}}`. The Steps editor lists the fields you can insert, and its Preview shows the rendered text.
+
+- A field the workspace has not defined is refused before the step is saved: "there is no custom field ... create it first (Settings > Fields), or use a field that exists".
+- A contact with no value and no default is held with a plain reason ("the contact has no value for the custom field ..."), never sent with a gap or a raw token.
+- Merge values are flattened and cut by characters, so an emoji is never cut in half.
+
+> [!CHANGED] From 0.3.3
+> On 0.3.2 custom fields are not merge fields: write the value into the step yourself.
 
 ### Other limits that block
 

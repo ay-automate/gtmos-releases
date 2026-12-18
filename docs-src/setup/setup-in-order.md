@@ -5,16 +5,27 @@ section: setup
 order: 10
 nav: Set up in order
 schema: howto
-updated: 2026-11-30
+updated: 2026-12-18
 ---
 Do these steps in this order. Each one has three parts: **What to do** (in the console, with the `gtm` CLI, or by asking your coding agent over MCP), **Done when** (a check you can run), and **What goes wrong most** (with the Help entry that fixes it).
 
 Two rules hold in every step. Your agent never handles a secret: it sends you to the page that takes the key. And by default your agent proposes while a person approves, signs, and loosens a safety switch.
 
-Console paths read like Settings > Safety. Labels are in quotes. Pages are written for 0.3.2. A "From 0.3.2" box says what 0.3.1 does instead.
+Console paths read like Settings > Safety. Labels are in quotes. Pages are written for 0.3.3<!-- release-status:start -->, which is not released yet<!-- release-status:end -->. A "From 0.3.3" box says what 0.3.2 does instead, and a "From 0.3.2" box what 0.3.1 does instead.
 
 > [!CHANGED] From 0.3.2
 > Setup is one rail of eight items: Welcome, Connect your AI, Your company, Starting point, Connect your data, Your definitions, Rules and people, Build and launch. In 0.3.1 the rail reads AI model, Welcome, Connect your data, Your definitions, Rules and who approves what, The build, First motion and 90 days.
+
+## What still stands before your first draft {#setup-list}
+
+The Setup page lists, in order, everything between your workspace and its first dry-run draft, in the section "Before your first draft": the setup steps, what still holds the engines (Dry Mode, an engine's missing parts), approvals waiting, open asks and the first draft. Each item says who does it (for example "An owner or admin"), says "An agent may do this." or "A person does this.", and links to where it is done ("Open in Setup", "Open Safety", "Open Approvals", "Open Asks", "Open Outreach"). Optional parts, such as a LinkedIn sender, read "Optional, not needed for a first draft." and never count as blocking.
+
+The rail ("N of M done"), the launch panel, Mission Control's Today and its Next step card, and the sidebar Setup badge all count from this one list, so they agree, and the approval and ask counts match the Approvals and Asks pages. Something that could not be read shows as "Unknown", never as done or 0. Your agent reads the same list with `onboarding.setup_list`.
+
+Mission Control > Today opens with a Next step card that names the one thing to do next, with one button: "Continue setup", "Review approvals", "Review signals" or "Work today's touches". It shows only steps your seat may act on. With nothing left it says "Nothing is waiting for you."
+
+> [!CHANGED] From 0.3.3
+> On 0.3.2 the Setup rail, the launch panel and Mission Control count separately and can disagree, there is no Next step card, and agents have no `onboarding.setup_list`. Read Approvals and Asks themselves for the waiting counts.
 
 ## 1. Install and upgrade the CLI {#step-1-install-the-cli}
 
@@ -46,7 +57,7 @@ The CLI writes the compose file your instance runs with. Before you upgrade an i
 
 `gtm up` only starts the stack. `gtm setup` and `/setup-gtmos` do the rest for you.
 
-The instance `.env` holds the master key, the auth secret, the database passwords and the generated owner password (`GTMOS_OWNER_PASSWORD`). Keep it private and out of git, and keep a copy of `GTMOS_MASTER_KEY` apart from your backups.
+The instance `.env` holds the master key, the auth secret and the database passwords. From CLI 0.3.3 the generated owner password is not in it: it is kept in your OS keychain (or a sealed private file where there is none), and `gtm login --instance <dir> --as owner --reveal` shows it in your own terminal. CLI 0.3.2 saves it in `.env` as `GTMOS_OWNER_PASSWORD`. Keep `.env` private and out of git, and keep a copy of `GTMOS_MASTER_KEY` apart from your backups.
 
 **Done when:**
 
@@ -136,11 +147,14 @@ Revenue and funnel numbers depend on this map. A stage value with no mapping is 
 
 ## 7. Profile and ICP {#step-7-profile-and-icp}
 
-**What to do.** In Setup, fill "Your company". Then open "Your definitions" and press "Draft from my data". Open each card with "Review and edit", correct it and press "Approve". The card "ICP and the weights sheet" describes your ideal customer. Traits that cannot all be true at once (three industries, for example) share an "Alternatives group (optional)", so only the best one counts.
+**What to do.** In Setup, fill "Your company". No website yet? Use "No website yet? Describe your company" (on Setup > Your company while the website is empty, or on Research > Workspace profile): fill "What do you sell?", "Who do you sell to?" and "What problem do you solve?", optionally "Proof or results (optional)" and "Anything else (optional)", and press "Save description". The profile card then reads "Source: typed by" and your name, the build uses your description, and a later website refresh asks before it replaces it. Then open "Your definitions" and press "Draft from my data". Open each card with "Review and edit", correct it and press "Approve". The card "ICP and the weights sheet" describes your ideal customer. Traits that cannot all be true at once (three industries, for example) share an "Alternatives group (optional)", so only the best one counts.
 
 Ask your agent "Walk me through Setup" to have it draft each card with its evidence. It saves only what you confirm, and approving stays yours.
 
 **Done when:** the Setup rail marks "Your company" done and `onboarding.get` lists the ICP card as approved.
+
+> [!CHANGED] From 0.3.3
+> On 0.3.2 a company without a website cannot describe itself in text, and the build skips the profile step.
 
 **What goes wrong most:** an approved definition is not used yet, because engines read only signed versions in `prod`. That is step 13. See [My change is not used](../help/troubleshooting.md#my-change-is-not-used).
 

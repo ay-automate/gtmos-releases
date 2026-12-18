@@ -1,10 +1,10 @@
 ---
 title: Dry Mode and approvals
-description: The three Dry Mode switches, who can flip each one and what you see when it holds something, plus who approves changes on a team or alone.
+description: The three Dry Mode switches and who can flip each one, who approves changes on a team or alone, the Approver seat, and passkeys for sensitive grants.
 section: governance
 order: 10
 nav: Dry Mode and approvals
-updated: 2026-11-30
+updated: 2026-12-18
 ---
 GTM OS holds anything that leaves your organization behind switches that only people can loosen, and it needs a person to approve each change. There are three Dry Mode switches (the organization switch, one per engine, and the AI hold), and one approval setting that says whether a second person must approve. This page lists each switch, where it lives, who can flip it and what you see when it holds something.
 
@@ -41,6 +41,13 @@ Turning organization Dry Mode off does not set an engine live. The console says 
 
 When you turn the organization switch off, the console offers "Also set the N dry engines live (each stays under your approval rules)". Launching from Setup (`onboarding.launch`) is also a person's act.
 
+### Search reindexing under Dry Mode {#reindex-under-dry-mode}
+
+From 0.3.3, organization Dry Mode also holds search reindexing, so no embedding provider is called and no embedding spend happens while it is on. Settings > Search index shows what is held. "Reindex now" pressed while Dry Mode is on is held too. Turning Dry Mode off spends nothing by itself: an owner or admin then presses "Reindex now" in Settings > Search index (`search.reindex_now`) to do the held work, and the spend happens then. A definition change in dev or staging no longer queues organization-wide reindex jobs.
+
+> [!CHANGED] From 0.3.3
+> On 0.3.2 embeddings and search indexing are outside the Dry Mode hold, so a reindex can spend while Dry Mode is on.
+
 ## Go live in order
 
 1. **Make sure approvals are set up for you.** See "Who approves" below.
@@ -69,6 +76,56 @@ A change that matters (a definition, a send, a promotion) is proposed first and 
 Only an owner or admin signed in as a person can change this setting (`org.approval_policy.set`), or an MCP client that an owner or admin connected through sign-in and allowed, on a consent screen, to change this one setting. An agent can only record a request (`org.approval_policy.request_change`) that a person confirms in Settings > Safety. Setup asks "Who will approve changes here?" with "Just me" or "A team". `gtm setup` is solo by default; `--team` opts in to a second approver.
 
 One person path: choose "I can approve my own changes", then sign, promote and approve your own proposals. Dry Mode, engine modes, the AI hold, guardrails, launch, spend through `capability.*` and credentials stay a person's decision even then.
+
+Approving a change does not run it. An approved message or Slack post goes out when someone runs it, with the "Run it now" button. Under "A second person must approve", a different owner or admin approves, and the approver or any other member runs the change, never its proposer. Under "I can approve my own changes", an owner or admin signed in as themselves approves and runs their own changes and their own agents' changes. Who approves is unchanged from 0.3.2; from 0.3.3 the console and the help say it exactly.
+
+When only one person in the organization is an owner or admin and "A second person must approve" is set, Approvals, Needs a human and each approval show a notice: "Only one person here can approve changes, and a second person must approve each one, so that person's own changes and their agents' changes cannot be approved. Invite a second owner or admin, or turn on "I can approve my own changes" in Settings > Safety." Its "Open the setting" link opens the setting. `gtm member add` adds a member by default; add `--role admin` for someone who can approve.
+
+### The Approver seat {#approver-seat}
+
+From 0.3.3 an organization can give a seat to the person whose name is on outbound messages and who decides whether a waiting message goes out.
+
+- **Give the seat.** In Settings > Members, invite someone with the role "approver", or change a member's role to it. Only the console does this: `gtm member add` takes `member` or `admin`.
+- **Where an approver works.** Review shows the waiting messages one at a time: "Approve" (A), "Edit" (E) to change the text, then "Save and approve", "Reject" (R) with a reason the sender sees, and "Skip" (S or the right arrow). "Your decisions" lists their own past decisions. Any other page says it is not part of the seat.
+- **What an approver cannot do.** An approver decides waiting messages and nothing else: no sending, running, undoing, settings, members, keys or record search. They never approve a message they proposed. The seat works only for a person signed in as themselves, never an agent, an API key or a connected app.
+- **Dry Mode.** While Dry Mode is on, approving records the decision and sends nothing. An approved message is sent only when someone runs it.
+
+### Let an agent edit records {#let-an-agent-edit-records}
+
+From 0.3.3 an owner or admin can give one agent a standing yes for edits to accounts and contacts, in Settings > Safety, on the card "Let an agent edit records". Edits inside the limits apply at once and nobody is asked; anything else still waits for approval.
+
+- Pick the "Agent", the "Records it may edit" (accounts, contacts or both), the fields, and whether it edits one record at a time or several in one call.
+- Set the limits: "Records per call (at most 25)", "Records in total (at most 500)" and "Days it lasts (at most 7)", with an optional label that Approvals shows. Then press "Grant permission".
+- Picking a custom field shows a warning, because it can change later message text and what a play picks. The permission never approves a send: sends follow your approval policy.
+- It never covers names, emails, consent, owner, deals, deletes or sending. Identity fields, links, creating, archiving, restoring and importing records still wait for a person.
+- "Current permissions" lists each grant with its usage and a "Revoke" button. After a revoke the agent's next edit waits for a person; edits already applied stay.
+- Approvals names the grant: "Approved by the envelope <label>, granted by <person>".
+
+Permissions granted before 0.3.3 cover no record edit. An edit under the permission counts against its record limit even when it fails or is still waiting.
+
+## Passkeys for sensitive grants {#passkeys}
+
+From 0.3.3, Settings > Security has a "Passkeys" card next to the authenticator app. A passkey is the only factor that can unlock grant scopes wider than the minimum, and only once an owner confirms it from a different session. An authenticator code stays limited to the minimum. Passkeys are opt-in: they are never asked at sign-in and change nothing about how anyone signs in.
+
+1. **Ask for the link.** An owner or admin presses "Email me a link". The link works once and expires in 2 minutes: open it in the same browser, signed in.
+
+   Done when: the card offers "Add a passkey".
+
+2. **Add the passkey.** Give it a name if you like and press "Add a passkey". Your device checks you (PIN, fingerprint or face). A person can hold up to 10 passkeys.
+
+   Done when: the passkey is listed. It says "Not yet confirmed by an owner: it can only authorize the minimum."
+
+3. **Wait out the cooling period.** A new passkey cannot authorize any sensitive grant for 72 hours by default (`GTMOS_STEPUP_COOLING_HOURS` on the instance). The owners and admins of the workspace are emailed.
+
+   Done when: the cooling period has ended.
+
+4. **Have an owner confirm it from a different session.** The owner presses "Confirm as owner from this session". An owner can confirm their own passkey from a second session, but that is only a second look: when the workspace has another owner, let that owner confirm it.
+
+   Done when: the passkey says "Confirmed by an owner."
+
+To remove a passkey, press "Remove", then "Email me a link", then "Remove with a passkey and the link". With a lost device, "Request removal with the link alone" completes after the cooling period, and the passkey can cancel it ("Cancel the removal with this passkey").
+
+Passkeys need an email transport, and the console served over https (or from localhost) at the address in `PUBLIC_CONSOLE_URL`.
 
 ### Agents never approve
 

@@ -1,17 +1,17 @@
 ---
 title: GTM OS product documentation
-description: How GTM OS works: its architecture, core concepts, engines, end-to-end flows, integrations, agents, security and the honest limits of 0.3.2.
+description: How GTM OS works: its architecture, core concepts, engines, end-to-end flows, integrations, agents, security and the honest limits of 0.3.3.
 section: reference
 order: 85
 nav: Product documentation
 schema: reference
-updated: 2026-11-30
+updated: 2026-12-18
 output: product-documentation.html
 ---
 
 GTM OS is a self-hosted platform that holds your go-to-market data in one typed model, runs the work through engines, and lets people and AI agents operate all of it through one governed interface. This page explains how it is built and how it behaves, for GTM teams and for engineers. The [user guide](user-guide.md) covers daily work in the console. The [GTM engineer guide](engineer-guide.md) covers install, configuration and operations step by step.
 
-Written for GTM OS 0.3.2. The page never received the 0.3.1 changes, so both are folded in here: see the [0.3.1 release notes](../release-0.3.1.html) and the [0.3.2 release notes](../release-0.3.2.html). When this page and a live instance disagree, the live registry (`gtm_describe`) wins.
+Written for GTM OS 0.3.3<!-- release-status:start -->, which is not released yet<!-- release-status:end -->. The 0.3.1 and 0.3.2 changes are folded in here: see the [0.3.1 release notes](../release-0.3.1.html) and the [0.3.2 release notes](../release-0.3.2.html). For 0.3.3, the [user guide](user-guide.md#whats-new-033) lists what changed, [Before you upgrade to 0.3.3](#before-you-upgrade) says what to read first, and the [0.3.3 release notes](../release-0.3.3.html) have the full list. When this page and a live instance disagree, the live registry (`gtm_describe`) wins.
 
 ## What GTM OS is {#what}
 
@@ -97,7 +97,9 @@ gtm doctor --strict             # what is live, unverified, missing
 
 *Reverse proxy.* Point `app.`, `api.` and optionally `mcp.` hosts at the server (one parent domain, so the session cookie is shared), open only 80 and 443, set `PUBLIC_API_URL`, `PUBLIC_CONSOLE_URL` and `PUBLIC_MCP_URL` in `.env` to the https origins, and proxy each host to `127.0.0.1:3001`, `:3000` and `:3004`. Caddy gets the certificates for you. Verify with `curl https://api.example.com/health` and `ss -tlnp | grep -E ':(3000|3001|3004|5432)\b'`: every line must show `127.0.0.1`. A mismatch between the public URLs and the browser origin shows up as login loops or unstored cookies.
 
-*Upgrade path.* Update the CLI first: `npm i -g @gtmos/cli@latest`, because the CLI renders the compose file (and `gtm backup` exists from CLI 0.3.2). Then take a backup with `gtm backup`. Then `gtm upgrade --check` (read-only), `gtm upgrade --channel stable --dry-run` and `gtm upgrade --channel stable --yes`. A plain `gtm upgrade` never moves a pinned install: use `--channel` or `--to <version>`. Steps: fetch and verify the signed release list (no downgrade, no skipped required stop, additive-only, minimum CLI), preflight (one update at a time, free disk of twice the database plus 2 GB), pull and check image digests, refuse any non-additive migration (no override), stop the services, take and verify a backup, rehearse the migration on a restored copy and compare tables, columns, row counts and checksums, migrate inside the new image, start, verify, keep the newest five backups. Run the worker on the new version. Rollback is an image swap only. Before you roll back from 0.3.2 to 0.3.1 or 0.3.0, read the runs with `enrichment.list_runs` and wait until no run is `queued` or `running`: 0.3.2 stores an unfinished enrichment run without a finish time, and the older release cannot read it, so its enrichment run listing fails. The rollback check does not warn about this on 0.3.2. A run whose worker stopped can stay `queued` or `running` until the next run of that record type starts, which first marks it failed. So if a run's `updatedAt` is more than 20 minutes old, start a new run of that record type with the worker running, wait for it to finish, read the list again, then roll back. From 0.3.3 this is fixed. `gtm restore` is the last resort for damaged data (see [Back up and restore](#backup)).
+*Upgrade path.* Update the CLI first: `npm i -g @gtmos/cli@latest`, because the CLI renders the compose file (and `gtm backup` exists from CLI 0.3.2). Then take a backup with `gtm backup`. Then `gtm upgrade --check` (read-only), `gtm upgrade --channel stable --dry-run` and `gtm upgrade --channel stable --yes` (or `--to 0.3.3`). A plain `gtm upgrade` never moves a pinned install: use `--channel` or `--to <version>`. Steps: fetch and verify the signed release list (no downgrade, no skipped required stop, additive-only, minimum CLI), preflight (one update at a time, free disk of twice the database plus 2 GB), pull and check image digests, refuse any non-additive migration (no override), stop the services, take and verify a backup, rehearse the migration on a restored copy and compare tables, columns, row counts and checksums, migrate inside the new image, start, verify, keep the newest five backups. Run the worker on the new version. Rollback is an image swap only. Before you roll back from 0.3.2 to 0.3.1 or 0.3.0, read the runs with `enrichment.list_runs` and wait until no run is `queued` or `running`: 0.3.2 stores an unfinished enrichment run without a finish time, and the older release cannot read it, so its enrichment run listing fails. The rollback check does not warn about this on 0.3.2. A run whose worker stopped can stay `queued` or `running` until the next run of that record type starts, which first marks it failed. So if a run's `updatedAt` is more than 20 minutes old, start a new run of that record type with the worker running, wait for it to finish, read the list again, then roll back. From 0.3.3 this is fixed. `gtm restore` is the last resort for damaged data (see [Back up and restore](#backup)).
+
+*Migrations in 0.3.3.* Ten, all expand-only: `20270729000000_recommendation_withdraw`, `20270730000000_new_org_safety_defaults`, `20270731000000_workspace_profile_typed`, `20270801000000_dry_mode_held_reindex`, `20270802000000_stepup_passkey`, `20270803000000_provider_data_retention`, `20270803500000_approver_seat_role_profile`, `20270804000000_envelope_record_edits`, `20270805100000_crm_deal_amount_stage_order`, `20270805200000_enrichment_run_kind_result`. They add nullable or defaulted columns, one table (passkeys), one index (on stored paid lookup results, built without CONCURRENTLY), two widened checks and a trigger that writes the safety settings of a new organization. Nothing is backfilled and nothing you stored is rewritten or removed. Organizations on the schema isolation tier get the same changes in their own schema from a step that only `gtm upgrade` runs. Going back swaps the images to 0.3.2, and nothing in the 0.3.3 data blocks it. From CLI 0.3.3 the upgrade ends with a restart checklist, and the owner password moves out of `.env` into the OS keychain or a sealed private file.
 
 *Migrations in 0.3.2.* Eight, all expand-only: `20270720000000_enrichment_run_progress`, `20270721000000_model_runner`, `20270722000000_model_runner_detected`, `20270722000100_worker_heartbeat_detail`, `20270726000000_worker_desired_state`, `20270727000000_dq_not_duplicate`, `20270728000000_b12_agent_lifecycle`, `20270729000000_sync_completeness_archived`. They add columns to the enrichment run, the agent record, the worker heartbeat, the instance state row and the HubSpot completeness snapshot, and three tables (two for the subscription runner, one for "Not a duplicate"). Nothing you stored is rewritten or removed. Going back swaps the images to 0.3.1 and keeps the added columns and tables; wait until no enrichment run is `queued` or `running` first (see the upgrade path above). After the upgrade, the first rescan re-scores every scored account once.
 
@@ -127,7 +129,19 @@ gtm restore <file> --yes                       # unattended
 
 There is no organization-scoped restore: `gtm org export` writes one organization's data, but nothing loads that bundle back. Backups are consistent as of one moment, not point-in-time recovery, so schedule `gtm backup` yourself.
 
-### Before you upgrade to 0.3.2 {#before-you-upgrade}
+### Before you upgrade to 0.3.3 {#before-you-upgrade}
+
+> [!CAUTION] Before you upgrade to 0.3.3
+> - **Update the CLI first, then take a backup.** `npm i -g @gtmos/cli@latest`, `gtm backup`, then `gtm upgrade --to 0.3.3 --yes`. The console banner says the same, in this order.
+> - **The owner password leaves `.env`.** The first `gtm upgrade`, `gtm up` or `gtm doctor` with CLI 0.3.3 moves it into the OS keychain or a sealed private file. `gtm login --instance <dir> --as owner --reveal` shows it in your own terminal. CLI 0.3.2 cannot read it there.
+> - **Schema isolation tier:** upgrade with `gtm upgrade`, never by pulling images and running `gtm up`.
+> - **Plan a quiet time** when you have a lot of paid lookup history: one index on those results is built without CONCURRENTLY.
+> - **New organizations start safe:** organization Dry Mode on, every engine dry, every paying or outward background job off. Existing organizations keep their settings.
+> - **Envelope permissions granted before 0.3.3 cover no record edit.** Grant "Let an agent edit records" if you want one.
+> - **A repeated paid lookup replays.** The same idempotency key within 30 days returns the first answer at no cost; the same key with other arguments is refused with `CONFLICT`.
+> - **After the upgrade,** work through the restart checklist: API, worker, a console reload, an MCP reconnect and `gtm doctor`.
+
+### Before you upgrade to 0.3.2 {#before-you-upgrade-032}
 
 > [!CAUTION] Before you upgrade to 0.3.2
 > - **Operations refuse input keys they do not know.** Before, an unknown key was ignored. Now the call fails with `VALIDATION_FAILED` and nothing runs. A script or client that sends extra keys must drop them. Use `gtm_describe` to read an operation's inputs.
@@ -1095,16 +1109,16 @@ Everything in 0.3.2 was tested against fake providers and automated tests. These
 | Create in CRM | There is no gated "create a record in the CRM" action. CRM writes stay update-only, and high-risk writes into connected apps need per-record approval. |
 | Custom field display and filters | "Show in tables" and "Allow filtering" are stored, but the Companies and Contacts lists do not show or filter by custom fields yet. `records.list` filters and your agent can already use the field. |
 | Company context for AI steps | Only brand voice, proof and customer phrases reach drafts. The rest of the company context does not yet. |
-| Draft quality | A best-effort lint. It will miss rephrasings, other languages and facts that are simply wrong. Every send still needs a person, and Dry Mode and the send gates still run. |
+| Draft quality | A best-effort lint. It will miss rephrasings, other languages and facts that are simply wrong. Every send still follows your approval policy, and Dry Mode and the send gates still run. |
 | Model step timeouts | HTTP provider backends ignore the abort signal. When a model step times out, the late call is refused at the model so it cannot spend, but the HTTP request itself is not cancelled. |
-| Long operations | Only enrichment runs over two records are background jobs. Estimates, one- or two-record runs, `enrichment.refresh_stale` and `enrichment.run_steps` still run inside the 30 second operation limit. |
+| Long operations | Enrichment runs over two records are background jobs, and `enrichment.refresh_stale`, `enrichment.run_steps` and the `job_change_detect` step over more than two records can be too, once "Enrichment refresh runs" and "Enrichment step runs" are switched on in Settings > Worker (off by default). Agents always run them inside the call. `identity_dq.scan_duplicates`, `identity_dq.quality_report`, `classification.sweep`, `canon.import`, `sync.completeness.run` and `onboarding.launch`, still run inside the 30 second operation limit. |
 | "Score engine" wording | Operation descriptions (for example `score.kpis`), the vendored skills text and the Score app label still say "Score engine" or "Score". They change with the next skills release and a signed package refresh. |
 | Signal strength thresholds | Because repeated evidence of one kind is now capped, accounts that sat near the enrol (50) and alert (60) thresholds on repeated evidence of one kind may no longer cross them. |
 | Subscription runner | One machine's CLI login, the vendor's rate limits and terms, text only, refused under a residency or zero-data-retention rule, one CLI vendor at a time per organization. |
 | Connectors without a native card | Instantly, lemlist, Smartlead, Gong, Mixpanel and Amplitude. Connect them as apps. |
 | More engines | New engines (ABM, sales intelligence, lifecycle, reporting) are deferred, as are the ads creative loop, audience sync and offline conversions, routing SLAs and escalation, merge batches and learning from rulings, an enrichment catalog with job-change triggers, play holdouts and a larger play library, GEO gap fixes and a link graph, more vendor skill packs, engine-dependent agents and per-agent evaluation sets. |
-| Not in this release | The envelope and passkey work (envelope grants for agents stay off), moving the owner password out of `.env`, holding the re-index spend under Dry Mode, other messaging channels, a console update banner that says to update the CLI first, and a written restart checklist with MCP reconnect. |
-| Signal scan quality | A web result is kept only when it is verifiably about the account. To stop scanning, set the `signals.scan` flag to `enabled: false`. |
+| Not in this release | Messaging channels other than email and LinkedIn. The rest of what 0.3.3 does not do yet is in [Known limits](../help/known-limits.html). |
+| Signal scan quality | A web result is kept only when it is verifiably about the account. To stop scanning, press "Pause daily scan" on the Signal scan card, or set the `signals.scan` flag to `enabled: false`. |
 | White-label for agencies | Custom branding or domain per client is not available. Delegations, `agency.overview` and agency-private packages exist; `definition.brand_kit` re-themes one app only. |
 | Expansion and reorder motion | Not a shipped motion. You can compose a customer segment plus a custom play; renewal runway ships as a play. |
 | Lineage | Derived and metric lineage are stubbed (empty). Value lineage works. |
