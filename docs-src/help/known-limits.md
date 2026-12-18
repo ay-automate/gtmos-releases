@@ -54,10 +54,10 @@ This page lists what 0.3.3 does not do yet, and what to do about it. Last checke
     What to do: upgrade with `gtm upgrade`, not by pulling images and running `gtm up`.
 
 14. **A technology stack refresh does not refill.**
-    Refreshing a stale technology stack value looks it up again but does not refill it. The provider now answers with technology categories, which GTM OS does not store as technologies (since 0.3.1). The old value stays, the refresh notes the attempt and waits before it tries again, and the provider may charge for the lookup.
+    Refreshing a stale technology stack value looks it up again but does not refill it. The provider answers with technology categories, which GTM OS does not store as technologies since 0.3.2. The old value stays and the refresh notes the attempt; the scheduled refresh then waits before it tries again. The provider may charge for each lookup.
 
 15. **Older stored company answers are not read.**
-    A company answer that an earlier paid lookup stored in the provider's older format is not read. A later run that finds it fills nothing from it and does not look the company up again while that answer stays stored. Nothing wrong is filled. When a stored answer is refused as a broken record, the reason says the lookup was still paid, also when the run itself paid nothing.
+    A company answer that an earlier paid lookup stored in the provider's older format is not read. A later run that finds it fills nothing from it, and does not look the company up again while that answer stays stored and the provider binding is unchanged. Nothing wrong is filled. Separately, when a stored answer in the current format is refused as a broken record, the reason says the lookup was still paid, also when the run itself paid nothing.
 
 ### Connections, security and setup
 
