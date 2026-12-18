@@ -7755,92 +7755,98 @@ This page lists what 0.3.3 does not do yet, and what to do about it. Last checke
     If an organization is on the schema isolation tier, its own database schema gets the new columns from the step that `gtm upgrade` runs after the migrations.
     What to do: upgrade with `gtm upgrade`, not by pulling images and running `gtm up`.
 
+14. **A technology stack refresh does not refill.**
+    Refreshing a stale technology stack value looks it up again but does not refill it. The provider now answers with technology categories, which GTM OS does not store as technologies (since 0.3.1). The old value stays, the refresh notes the attempt and waits before it tries again, and the provider may charge for the lookup.
+
+15. **Older stored company answers are not read.**
+    A company answer that an earlier paid lookup stored in the provider's older format is not read. A later run that finds it fills nothing from it and does not look the company up again while that answer stays stored. Nothing wrong is filled. When a stored answer is refused as a broken record, the reason says the lookup was still paid, also when the run itself paid nothing.
+
 ### Connections, security and setup
 
-14. **Unipile v2 is not verified against a live key.**
+16. **Unipile v2 is not verified against a live key.**
     The Unipile v1 to v2 mapping has been tested against recorded Unipile answers, not yet against a live v2 key.
     What to do: review the proposed seat changes before you approve them.
 
-15. **LinkedIn post reads do not work through Unipile v2 yet.**
+17. **LinkedIn post reads do not work through Unipile v2 yet.**
 
-16. **Some 0.3.3 paths are tested, not live.**
+18. **Some 0.3.3 paths are tested, not live.**
     The Attio deal amount from a custom currency field, the "Accept the LinkedIn risk" control on the Messaging add-on card and on Outreach sending lanes, and a mixed email and LinkedIn sequence are covered by tests and fixtures, not live with a real Attio or Unipile account.
 
-17. **An owner can confirm their own passkey.**
+19. **An owner can confirm their own passkey.**
     An owner can confirm their own passkey from a second session. That is a second look, not an assurance.
     What to do: when the workspace has another owner, let that owner confirm it.
 
-18. **The session token of `gtm login --instance` acts as you.**
+20. **The session token of `gtm login --instance` acts as you.**
     The session token that `gtm login --instance` prints is still equivalent to the person.
     What to do: give agents an agent key, not this token.
 
-19. **Settings > Updates still has "Update now".**
+21. **Settings > Updates still has "Update now".**
     It asks the updater to install a version. The new banner has no upgrade button, but this page and its install flow are unchanged.
     What to do: upgrade from the command line, CLI first, as in [Upgrade and roll back](https://ay-automate.github.io/gtmos-releases/operate/upgrade-and-rollback.html).
 
-20. **The Setup list does not show the LinkedIn risk yet.**
+22. **The Setup list does not show the LinkedIn risk yet.**
     It lists the LinkedIn sender as an optional part; the risk state shows on the Unipile card and the Outreach lanes. Email drafts never need it.
 
-21. **The scoring card on Setup can be locked.**
+23. **The scoring card on Setup can be locked.**
     It is locked, with the reason, for a model with more than 60 signals when an alternative group has signals both in the first 60 and after them.
 
 ### Wording and layout
 
-22. **Two descriptions agents read are behind the product.**
+24. **Two descriptions agents read are behind the product.**
     The description agents read for `onboarding.first_win` says the path starts at a connected data source. The first milestones are a connected and tested AI model and a ready instance; the milestone list itself is right. Asking to re-draft a card that is waiting for approval says to edit the card, but a waiting card cannot be edited: decide it in Approvals first.
 
-23. **Who accepts the LinkedIn risk.**
+25. **Who accepts the LinkedIn risk.**
     The description agents read for the LinkedIn seats operation, the bundled messaging add-on skill and the bundled LinkedIn outreach skill say that an owner accepts the LinkedIn risk; an owner or an admin can accept it.
 
-24. **Some names still show.**
+26. **Some names still show.**
     The detail of an action on the Actions page still shows its technical operation name (for example `outreach.draft_message`) in the Operation row and the audit line. The Members page calls the workspace name field "Organization name", where the rest of the console says workspace.
 
-25. **Layout on narrow or wide screens.**
+27. **Layout on narrow or wide screens.**
     On a 1280 px wide screen the Agents table scrolls sideways. Below 1280 px, the engine side panel opened as a sheet can show two scroll areas, one inside the other, when its LinkedIn section is open. On tablet and phone screens, some buttons and checkboxes on the Signal scan card are smaller than the recommended touch target. On a wide screen with the engine side panel open, the Plays table gives the Steps column more room than the play names.
 
-26. **The Setup page has no main landmark.**
+28. **The Setup page has no main landmark.**
     On the Setup page, "Skip to main content" has no target yet. Engine pages and pages built on the page shell have one.
 
 ### Carried over from 0.3.2
 
-27. **MCP reconnect after a restart is verified on Claude Code only.**
+29. **MCP reconnect after a restart is verified on Claude Code only.**
     When the stack is recreated, the MCP server keeps no session, so the same key works again once the stack is healthy. In Claude Code, type `/mcp`, pick gtmos and reconnect. In other clients this has not been checked.
     What to do: wait for the stack to be healthy, then reconnect. If the tools do not return, restart the coding agent. A 401 after a restart means the key was rotated or revoked.
 
-28. **arm64 on real hardware is not confirmed.**
+30. **arm64 on real hardware is not confirmed.**
     The images are built for linux/amd64 and linux/arm64. The emulation proof was done on the mcp image. See [Images and architectures](https://ay-automate.github.io/gtmos-releases/operate/images-and-architectures.html).
     What to do: on an arm64 host, run the checks on that page and report what you see.
 
-29. **Draft quality is a best-effort check.**
+31. **Draft quality is a best-effort check.**
     It misses rephrasings, other languages and facts that are simply wrong. Each send still waits for approval under your approval policy.
 
-30. **A long draft body blocks the send.**
+32. **A long draft body blocks the send.**
     A first message body over 200 words is refused when its send is proposed. A body of 121 to 200 words only gets a warning. See [Outreach draft quality](https://ay-automate.github.io/gtmos-releases/engines/outreach-draft-quality.html).
     What to do: keep a first message to 120 words or fewer.
 
-31. **Bulk verify skips low-relevance signals without saying so.**
+33. **Bulk verify skips low-relevance signals without saying so.**
     Verifying several signals at once in Signals > Review skips web signals flagged low relevance, and the result does not count them as skipped for that reason.
     What to do: verify low-relevance signals one at a time.
 
-32. **The first-sync preview has no console page.**
+34. **The first-sync preview has no console page.**
     `crm.sync_preview`, which shows what the first CRM sync will do, is available over MCP and the REST API only.
     What to do: ask your coding agent to run it before the first sync.
 
-33. **Companies created from mailbox correspondents are prospects.**
+35. **Companies created from mailbox correspondents are prospects.**
     A company created from the people you email is marked prospect, so Qualification scores it until a person marks it other.
     What to do: review new companies from your mailbox and mark the ones you do not sell to as other.
 
-34. **Some text still says "Score engine".**
+36. **Some text still says "Score engine".**
     The console and the guides say Qualification. A few operation descriptions (for example `score.kpis`) and the Score app label still say Score. The engine key and the `score.*` names do not change.
 
-35. **The console worker buttons need the supervisor.**
+37. **The console worker buttons need the supervisor.**
     The Start and Stop buttons in Settings > Worker work only when the install runs the worker supervisor (`GTMOS_WORKER_SUPERVISOR=1`). On a usual Docker install the page says the console cannot start or stop the worker.
     What to do: run `gtm worker start`, or the worker service of your install (`gtm up` starts it).
 
-36. **The subscription runner has honest limits.**
+38. **The subscription runner has honest limits.**
     One computer's CLI login, the vendor's rate limits and terms, text only, refused under a residency or zero-retention rule. See [Subscription runner](https://ay-automate.github.io/gtmos-releases/operate/subscription-runner.html).
 
-37. **A model step timeout does not cancel the HTTP request.**
+39. **A model step timeout does not cancel the HTTP request.**
     When a model step times out, the late call is refused at the model so it cannot spend, but the HTTP request to the provider runs until its own deadline.
 
 ## Problems of 0.3.2 that 0.3.3 fixes
