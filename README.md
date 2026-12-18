@@ -37,6 +37,10 @@ This repository holds **releases and documentation only**. The source code is no
 
 ## Latest release
 
+<!-- release-status:start -->
+> **GTM OS 0.3.3 is rolling out.** It is on the beta channel; the stable channel still gives 0.3.2. To try 0.3.3 now, update the CLI first (`npm i -g @gtmos/cli@latest`, 0.3.3 or newer), then pin the version: `gtm setup --version 0.3.3` for a new install, or `gtm backup`, then `gtm upgrade --to 0.3.3 --yes` from 0.3.2. What changes: [0.3.3 release notes](https://ay-automate.github.io/gtmos-releases/release-0.3.3.html).
+<!-- release-status:end -->
+
 **GTM OS 0.3.2** (CLI `@gtmos/cli` 0.3.2, 30 November 2026) is the stable release. Images: `ghcr.io/ay-automate/gtmos-{api,worker,mcp,console}:0.3.2` for linux/amd64 and linux/arm64 (also tagged `stable`). Release notes: [0.3.2](https://ay-automate.github.io/gtmos-releases/release-0.3.2.html). Previous release: [0.3.1](https://ay-automate.github.io/gtmos-releases/release-0.3.1.html). Every release: [Releases](https://ay-automate.github.io/gtmos-releases/releases/).
 
 ## Requirements
@@ -67,7 +71,7 @@ Manual setup, without Claude, for one person:
 gtm setup ./instance --org "Example Co" --email you@example.com
 ```
 
-For a team, where a second person approves changes, add `--team --approver-email approver@example.com`. The passwords are saved in `./instance/.env`. Sign in to the console at http://localhost:3000, create an agent key in **Settings > Developer**, then connect the CLI and check the install:
+For a team, where a second person approves changes, add `--team --approver-email approver@example.com`. From CLI 0.3.3 the passwords are kept in your OS keychain (or a sealed private file), not in `./instance/.env`: see the owner password in your own terminal with `gtm login --instance ./instance --as owner --reveal`. CLI 0.3.2 saves them in `./instance/.env`. Sign in to the console at http://localhost:3000, create an agent key in **Settings > Developer**, then connect the CLI and check the install:
 
 ```bash
 gtm init --url http://localhost:3001 --key <agent key>
@@ -83,6 +87,7 @@ Upgrade the CLI first, then the instance:
 ```bash
 npm i -g @gtmos/cli@latest
 gtm upgrade --check
+gtm backup
 gtm upgrade --channel stable --dry-run
 gtm upgrade --channel stable --yes
 gtm init --refresh        # in each project folder
