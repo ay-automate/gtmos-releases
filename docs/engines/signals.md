@@ -1,7 +1,7 @@
 # Signals
 
 > The Signals engine: record and scan buying signals, verify or dispute them in Review, and see why unverified signals do not count in scores.
-> Written for GTM OS 0.3.2. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/engines/signals.html
+> Written for GTM OS 0.3.3. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/engines/signals.html
 
 Signals is the engine that collects buying and risk signals about your accounts (funding, hiring, a new executive, news) and lets a person decide which ones are real. A signal that nobody has verified is held back: under the Strict gate it does not count in scores and no seller or outreach draft sees it. From 0.3.2, Signals is its own engine in the console, first in the Engines list, with its own page and dock.
 

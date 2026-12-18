@@ -1,7 +1,7 @@
 # Troubleshooting by message
 
 > Find the message GTM OS shows you, learn why it appears, and fix it in the console, through your coding agent, or with an operation.
-> Written for GTM OS 0.3.2. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/help/troubleshooting.html
+> Written for GTM OS 0.3.3. Updated 2026-12-18. Web page: https://ay-automate.github.io/gtmos-releases/help/troubleshooting.html
 
 Find the words you see on screen. Each entry says why it happens and gives up to three ways to fix it:
 in the console, by asking your coding agent (Claude Code or Codex), and with an operation over MCP or the `gtm` CLI.
@@ -13,7 +13,7 @@ It also says who is allowed to make the fix.
 > [!NOTE]
 > An agent can read, explain and propose. On its own authority it never approves, signs, executes, or loosens a safety switch. Those steps are a person's. The one exception is a limited right that the sole owner of a one-person organization can give one named agent: see [Approvals](#approvals).
 
-"From 0.3.2" boxes mark behaviour that changed since 0.3.1. If you still run 0.3.1, read the 0.3.1 note in that box. The open limits of each version are on [Known limits](https://ay-automate.github.io/gtmos-releases/help/known-limits.html).
+"From 0.3.3" boxes mark behaviour that changed since 0.3.2, and "From 0.3.2" boxes behaviour that changed since 0.3.1. If you still run the older version, read its note in that box. The open limits of each version are on [Known limits](https://ay-automate.github.io/gtmos-releases/help/known-limits.html).
 
 ## Definitions and going live {#definitions-and-going-live}
 
@@ -114,7 +114,7 @@ Two switches hold outward actions, and one setting holds AI calls. Turning one o
 | Organization Dry Mode | Settings > Safety > Dry Mode | `policy.set_dry_mode` | Owner or admin, signed in as a person. An agent can only turn it on: its "off" becomes a proposal. | "Held by organization-wide Dry Mode (the org switch, currently on)." A banner on every page. |
 | Each engine's own mode | Settings > Safety > Engines | `policy.engine_modes.set` | Owner or admin. An agent can set an engine dry at once: "live" from an agent becomes a proposal. | "Held by the `<Engine>` engine's own mode (`<key>` = dry), not by organization Dry Mode." |
 | Plays engine mode | Settings > Safety > Engines | `policy.engine_modes.set` with engine `plays` | Owner or admin. | "Held by the Lifecycle plays engine's own mode (plays = dry), which applies to every action a play takes; organization Dry Mode is not what holds it." |
-| Hold AI calls under Dry Mode | Settings > Safety > AI calls under Dry Mode | `policy.dry_mode.ai_hold.set` | Owner or admin, signed in as a person. Never an agent. | "`<what>` did not use the model: AI calls are held while Dry Mode is on (the AI hold). Nothing was sent to a provider." |
+| The AI hold, switch "AI calls are held while Dry Mode is on" | Settings > Safety > AI calls under Dry Mode | `policy.dry_mode.ai_hold.set` | Owner or admin, signed in as a person. Never an agent. | "`<what>` did not use the model: AI calls are held while Dry Mode is on (the AI hold). Nothing was sent to a provider." |
 
 Read the state at any time with `policy.dry_status`: one line per engine, which switch holds it, and how to change it.
 
@@ -265,17 +265,17 @@ Also: `An action cannot be approved by the identity that proposed it`
 
 **Who can do it:** owner or admin, signed in as a person.
 
-### You are the only member and a second person must approve every change {#only-member-second-person}
+### Only one person here can approve changes, and a second person must approve each one {#only-member-second-person}
 
-**Message:** `You are the only member and a second person must approve every change, so your own changes cannot be approved. Choose "I can approve my own changes" in Settings > Safety, or add a second owner or admin (gtm member add).`
+**Message:** `Only one person here can approve changes, and a second person must approve each one, so that person's own changes and their agents' changes cannot be approved. Invite a second owner or admin, or turn on "I can approve my own changes" in Settings > Safety.`
 
-**Why:** a one-person organization still uses the team setting. Nothing can be approved.
+**Why:** the organization uses the team setting ("A second person must approve"), but only one person in it is an owner or admin, the roles that approve. That person's own changes, and their agents' changes, wait for a second approver who does not exist yet. A new organization starts this way. Changes other members propose can still be approved by that person. Nothing changes by itself.
 
 **Fix it**
 
-- **Console:** Settings > Safety > Who can approve changes > "I can approve my own changes".
+- **Console:** the notice's "Open the setting" link, or Settings > Safety > Who can approve changes > "I can approve my own changes". Or invite a second owner or admin in Settings > Members.
 - **Ask your agent:** "Request self-approval for this organization." It records the request only.
-- **MCP or CLI:** a person runs `org.approval_policy.set` with `{"policy": "self_approval_allowed"}`. Or add a second owner or admin with `gtm member add`.
+- **MCP or CLI:** a person runs `org.approval_policy.set` with `{"policy": "self_approval_allowed"}`. Or add a second owner or admin with `gtm member add --email approver@example.com --password <password> --role admin` (without `--role admin` the new person is a member, who cannot approve).
 
 **Who can do it:** owner or admin, signed in as a person.
 
@@ -361,7 +361,7 @@ Over MCP or REST: `ActionApproval has expired` (code `CONFLICT`).
 
 ## Outreach and sending {#outreach-and-sending}
 
-A send goes out only when all of these hold: organization Dry Mode is off, the Outreach engine is live, the send has an activated lane with a mailbox, the draft passes its checks, and a person approved it. The [FAQ](https://ay-automate.github.io/gtmos-releases/help/faq.html#why-was-nothing-sent) walks through them in order.
+A send goes out only when all of these hold: organization Dry Mode is off, the Outreach engine is live, the send has an activated lane with a mailbox, the draft passes its checks, and the send was approved under your approval policy. The [FAQ](https://ay-automate.github.io/gtmos-releases/help/faq.html#why-was-nothing-sent) walks through them in order.
 
 ### This draft is not fit to send {#draft-not-fit-to-send}
 
@@ -390,10 +390,10 @@ Code `VALIDATION_FAILED`, with `blocked_draft_hygiene` in the details.
 - **Ask your agent:** "Fix the held drafts that need a fix." The agent can edit a draft (`outreach.edit_draft`) or write it again (`outreach.draft_personalized_message`). It cannot approve the send.
 - **MCP or CLI:** `outreach.lint_drafts` lists held drafts with their problems. Then `outreach.edit_draft`, and propose the send again.
 
-**Who can do it:** any member with the operate scope edits a draft. A person approves the send.
+**Who can do it:** any member with the operate scope edits a draft. The send is approved under your approval policy.
 
 > [!NOTE]
-> The "Needs a fix" badge in the console shows the template problems (placeholder text, merge tokens, punctuation, company name, Google claim) and queue problems (empty body, a greeting only, an archived recipient or one with no address, several open drafts for one person). The other problems in the table appear when the send is proposed. The check is a best-effort lint: it misses rephrasings, other languages and facts that are simply wrong. A person still reads every send.
+> The "Needs a fix" badge in the console shows the template problems (placeholder text, merge tokens, punctuation, company name, Google claim) and queue problems (empty body, a greeting only, an archived recipient or one with no address, several open drafts for one person). The other problems in the table appear when the send is proposed. The check is a best-effort lint: it misses rephrasings, other languages and facts that are simply wrong. Each send still waits for approval under the organization's approval policy.
 
 > [!CHANGED] From 0.3.2
 > These checks are new. In 0.3.1 such drafts could be proposed and approved.
@@ -466,6 +466,94 @@ Code `FORBIDDEN`, check `lane_required`.
 - **MCP or CLI:** activate the lane first with `gtm lane activate <laneKey> --env <environment id>` (the environment's id from `env.list`, not its key such as prod). It proposes the activation. A different person approves it.
 
 **Who can do it:** anyone with the build scope proposes the activation. A person approves.
+
+### This sequence needs a lane for some steps {#sequence-needs-lane}
+
+**Message:** `This sequence needs a LinkedIn lane for steps 2 and 4: give an activated lane of that channel (lanes.linkedin), then try again.` (or "an email lane for steps ...").
+
+Code `VALIDATION_FAILED`. In the console: "Needs a LinkedIn lane for steps 2 and 4. Those steps are held until one is set."
+
+**Why:** from 0.3.3 a sequence can mix email and LinkedIn steps and takes one sending lane per channel. Each step sends on the lane of its channel, so every channel its steps use needs an activated lane.
+
+**Fix it**
+
+- **Console:** open the sequence, "Sending lanes", "Change lanes", pick the "LinkedIn lane" (or "Email lane"), then "Save lanes". A lane marked "(not activated yet)" cannot be picked: an owner or admin activates it in Outreach > Sending lanes.
+- **Ask your agent:** "Bind an activated LinkedIn lane to this sequence." The agent calls `sequence.update` with `lanes.linkedin`.
+- **MCP or CLI:** `sequence.create` or `sequence.update` with `lanes: { email: { laneKey, environmentId, mailbox }, linkedin: { laneKey, environmentId } }`. Give `lane` or `lanes`, not both.
+
+**Who can do it:** anyone who builds sequences. Activating a lane is proposed and approved by a person.
+
+> [!CHANGED] From 0.3.3
+> New. On 0.3.2 a sequence has one lane, so it cannot mix email and LinkedIn steps.
+
+### The lane sends on another channel {#lane-sends-on-another-channel}
+
+**Message:** `lane "<laneKey>" sends on linkedin, not email: bind the message to an email lane` (or `... not LinkedIn -- bind the message to a LinkedIn lane`).
+
+Code `FORBIDDEN`, check `lane_channel`. On a sequence: `Lane "<laneKey>" sends on LinkedIn, not email: give it as lanes.linkedin, or pick an email lane for lanes.email.`
+
+**Why:** a lane belongs to one channel. From 0.3.3 a lane you choose at send time wins over the lane stamped on the draft, and a lane of the wrong channel is refused before anything is sent.
+
+**Fix it**
+
+- **Console:** pick a "Sending lane" of the message's channel, then propose the send again.
+- **Ask your agent:** "Send this draft on an email lane."
+- **MCP or CLI:** pass a `laneKey` of the right channel to `outreach.send_message`, or set the lane under the right channel key on the sequence.
+
+**Who can do it:** anyone who proposes sends.
+
+### LinkedIn sending is off until an owner or admin accepts the risk {#linkedin-risk-not-accepted}
+
+**Message:** `LinkedIn sending is high-risk (LinkedIn may restrict or ban automated accounts) and is off until an owner or admin accepts the risk for "<capability>".`
+
+Code `FORBIDDEN`, check `linkedin_high_risk_not_accepted`. On a sequence the step shows "Held".
+
+**Why:** LinkedIn may restrict or ban accounts that send automated messages, so a person decides once to take that risk. An agent cannot accept it.
+
+**Fix it**
+
+- **Console:** an owner or admin presses "Accept the LinkedIn risk" in Settings > Safety (High-risk channels), on the Unipile card in Integrations > Other, or in Outreach > Sending lanes, then "Accept the risk". It cannot be withdrawn. After it, each LinkedIn send follows your approval policy.
+- **Ask your agent:** "Where do I accept the LinkedIn risk?" It tells you where; it cannot accept it.
+- **MCP or CLI:** none for an agent: `broker.accept_high_risk` can only be performed by a person.
+
+**Who can do it:** an owner or admin, signed in as a person. Anyone else sees "Only an owner or admin can accept it. Ask an owner or admin."
+
+> [!CHANGED] From 0.3.3
+> On 0.3.2 the risk is accepted only in the Outreach Sending lanes panel, once a LinkedIn lane exists.
+
+### There is no custom field for a merge field {#merge-field-not-defined}
+
+**Message:** `{{custom.x}}: there is no custom field "x" on contacts -- create it first (Settings > Fields), or use a field that exists` (or "on companies" for `{{account.custom.x}}`).
+
+In the Steps editor: `{{custom.x}} is not a custom field on contacts yet -- create it first (Settings > Fields), or pick one from the list`.
+
+Also, on a held step: `step N: the contact has no value for the custom field "x", needed by the template (fill it in, or give the merge field a default in the step, e.g. {{custom.x|there}})`.
+
+**Why:** from 0.3.3 custom fields are merge fields. A field the workspace has not defined is refused before saving, and a contact with no value and no default is held, never sent with a gap.
+
+**Fix it**
+
+- **Console:** create the field in Settings > Fields, or pick one from the fields the Steps editor lists. For a held step, fill the value on the contact, or add a default such as `{{custom.city|there}}`.
+- **Ask your agent:** "Which contacts in this sequence have no value for the field `x`?"
+- **MCP or CLI:** fix the template in the sequence definition, then propose it again.
+
+**Who can do it:** anyone who edits sequences.
+
+### Not enrolled: no lawful basis on record {#no-lawful-basis-not-enrolled}
+
+**Message:** `No lawful basis on record, so this person was not enrolled. On the person's Consent tab, use Record consent to record consent or a legitimate interest, then enroll them.`
+
+In the console: "1 person enrolled. 2 skipped (2 have no lawful basis on record (record consent first))."
+
+**Why:** outreach needs consent or a legitimate interest on record for each person. The others in the same enroll are still enrolled.
+
+**Fix it**
+
+- **Console:** open the person, Consent tab, "Record consent", then enroll them again.
+- **Ask your agent:** "Which people were skipped for no lawful basis?"
+- **MCP or CLI:** record the consent, then enroll again.
+
+**Who can do it:** a person who may record consent for your organization.
 
 ### Email sends require a bound mailbox {#email-sends-require-a-bound-mailbox}
 
@@ -692,13 +780,13 @@ Also: `Only a human can verify or dispute a signal.`
 
 ### Web research is not connected, so nothing was scanned {#web-research-not-connected}
 
-**Message:** `Web research is not connected, so nothing was scanned and no sample data was saved. Connect looot in Settings > Connections to scan for signals.`
+**Message:** `Web research is not connected, so nothing was scanned and no sample data was saved. Connect looot in Integrations > Other to scan for signals.` (Before 0.3.3 it named an older page, Settings > Connections.)
 
 **Why:** the signal scan uses the looot data provider and finds no key for your organization.
 
 **Fix it**
 
-- **Console:** Integrations > Other > Looot card: paste your organization's looot key and click Test. The message names an older page: the key goes on Integrations > Other.
+- **Console:** Integrations > Other > Looot card: paste your organization's looot key and click Test.
 - **Ask your agent:** "Test the looot connection and tell me which key real calls use." From 0.3.2 the agent can run `connections.test` itself when its key holds connection.manage, and it reads which key real calls use from `instance.readiness` (`credentials`).
 - **MCP or CLI:** a person's `connections.test` result carries `resolver`: which key a real call uses (console connection, instance .env or missing) and whether it is usable.
 
@@ -770,6 +858,8 @@ And above the ranked list: `<n> accounts are marked other and not scored.`
 
 In the console: "Run queued", then Recent runs shows "`<n>` of `<N>`".
 
+From 0.3.3, a refresh or extra step run that cannot start says why: `Queued as run <id>, but it has not started: Enrichment refresh runs are switched off for this organization, so no worker takes this job. An owner or admin can switch them on in Settings > Worker. Nothing is looked up or spent until it runs.` (or that no worker is running, or that the worker is an older version). A run no worker starts within 20 minutes is closed: "No worker started this run within 20 minutes, so nothing was looked up or spent."
+
 **Why:** an enrichment run over more than 2 records is a background job. A worker on the same version must be running.
 
 **Fix it**
@@ -792,6 +882,25 @@ In the console: "Run queued", then Recent runs shows "`<n>` of `<N>`".
 **Fix it:** wait for that run, and read it with `enrichment.list_runs`. A run whose worker stopped is closed after 20 minutes with no heartbeat: "The worker stopped before the run finished. Results already stored are kept; start the run again to continue."
 
 **Who can do it:** any member with the operate scope.
+
+### A paid lookup with this idempotency key is in progress or used {#paid-lookup-idempotency-key}
+
+**Message:** `Operation "capability.acquire:<capability>" with this idempotency key is already in progress`
+
+Code `CONFLICT`, reason `idempotency_in_progress`. Also: `idempotency key already used for "<capability>" with different arguments` (reason `idempotency_key_args_mismatch`), and `idempotency key for "<capability>" was already used, and its stored record is past the provider-data retention period ...; nothing was submitted or charged` (reason `idempotency_record_expired`).
+
+**Why:** from 0.3.3 a paid lookup is not paid twice. A repeat with the same idempotency key replays the first answer at no cost (`replayed: true`, `costUsd: 0`) for 30 days. The same key while the first call still runs, or with other arguments, is refused, and nothing is charged.
+
+**Fix it**
+
+- **Console:** wait for the first lookup to finish, then run it again.
+- **Ask your agent:** "Retry after the first lookup finishes, with the same arguments." For a different request it uses a new key.
+- **MCP or CLI:** wait and retry with the same key to get the first result, or use a new idempotency key for a different request. After 30 days, use a new key.
+
+**Who can do it:** whoever made the call.
+
+> [!CHANGED] From 0.3.3
+> New. On 0.3.2 a repeated paid lookup with the same key is looked up and paid again.
 
 ### Headcount was not filled {#headcount-not-filled}
 
@@ -858,6 +967,22 @@ Code `FORBIDDEN`, reason `agent_denied_tool`.
 > [!CHANGED] From 0.3.2
 > An agent key that holds an app's grant can read that app's proven read-only tools even when it is labelled automation or developer tools (for example a CRM's pipeline stages). The people-data, enrichment, lead generation, prospecting, search, scraping, browser, HTTP and AI model categories stay closed. In 0.3.1 such reads were refused for apps labelled as marketing automation.
 
+### Unipile v2 has no DSN {#unipile-v2-has-no-dsn}
+
+**Message:** `Unipile v2 has no DSN: it uses one fixed address. Leave the DSN out, or choose Unipile v1.` (from the server: `... Remove the DSN, or choose Unipile v1 (API key and DSN).`)
+
+Also: `A Unipile v2 account id starts with acc_ (accounts copied from v1 get new ids). Copy it from the Unipile v2 dashboard.`
+
+**Why:** from 0.3.3 the Unipile card asks for the version first. v2 uses an API key only. v1 needs the API key and the DSN.
+
+**Fix it**
+
+- **Console:** on the Unipile card in Integrations > Other, choose "Unipile v2 (API key only)" and leave the DSN out, or choose "Unipile v1 (API key and DSN)". Use the key from the dashboard of the same version.
+- **Ask your agent:** "Which Unipile version is this connection?" Keys go in the console, never in chat.
+- **MCP or CLI:** none: a person enters the key.
+
+**Who can do it:** an owner or admin.
+
 ### Google Search Console is required for SEO & GEO {#gsc-required-for-seo-geo}
 
 **Message:** `Google Search Console is required for SEO & GEO -- no Search Console property is connected for this organization.`
@@ -899,8 +1024,8 @@ Printed as `[gtm upgrade] upgrading to <version> needs gtm CLI <need> or newer (
 **Fix it**
 
 - **Console:** none. This runs on the machine that hosts GTM OS.
-- **Ask your agent:** "Check gtm upgrade --check and tell me which CLI I need."
-- **MCP or CLI:** `npm i -g @gtmos/cli@<need>`, then `gtm upgrade --check`, then `gtm upgrade`.
+- **Ask your agent:** "Explain this message and give me the commands to run." The agent explains it and gives you the commands. It cannot check for or start an update.
+- **MCP or CLI:** `npm i -g @gtmos/cli@<need>`, then `gtm upgrade --check`, then `gtm upgrade`. A person runs these on the machine; `instance.update.check` and `instance.update.request` (Settings > Updates) are for people only, never an agent.
 
 **Who can do it:** the person who runs the instance.
 
@@ -983,14 +1108,19 @@ Members see: `Background work is off. Some tasks will wait until it is started.`
 
 **Message:** `WARNING: No readable <dump>.meta.json next to this backup: make sure the instance's GTMOS_MASTER_KEY is the key the backed-up data was sealed with.`
 
-**Why:** the `.meta.json` file beside a backup records which master key sealed it. Without it, or when it cannot be read, `gtm restore` cannot compare keys. It warns and goes on, also with `--yes`.
+Also, from 0.3.3, for a pre-upgrade backup: `WARNING: The <dump>.meta.json next to this backup does not record which master key sealed it (a backup taken by gtm upgrade 0.3.2 or earlier): make sure the instance's GTMOS_MASTER_KEY is the key the backed-up data was sealed with.`
+
+**Why:** the `.meta.json` file beside a backup records which master key sealed it. Without it, or when it cannot be read, `gtm restore` cannot compare keys before it starts. It warns and goes on, also with `--yes`, and checks the key once the data is restored.
 
 **Fix it**
 
-- **CLI:** on 0.3.2, run `gtm restore <file>` without `--yes`, and confirm only when you are sure `GTMOS_MASTER_KEY` in `.env` is the key the backed-up instance used. If the key then does not open the restored data, it exits with code 3 and the restored data stays in place: your previous database is kept as `gtmos_before_restore_<stamp>`, but it is not put back for you. From 0.3.3 it is put back in that case. If it happened, open an issue at https://github.com/ay-automate/gtmos-releases/issues with the message you see and the output of `gtm upgrade --check`.
+- **CLI:** make sure `GTMOS_MASTER_KEY` in `.env` is the key the backed-up instance used, then let the restore run. If that key cannot open the restored data, the restore is not kept: your previous database is put back and the apps start again, with exit code 3. See [KEY CHECK FAILED after a restore](#restore-key-check-failed).
 - Keep each backup's `.meta.json` with it when you copy it off the machine.
 
 **Who can do it:** the person who runs the instance.
+
+> [!CHANGED] From 0.3.3
+> A failed key check after such a restore puts your previous database back. On 0.3.2 the restored data stays in place and your previous database is only kept as `gtmos_before_restore_<stamp>`: on 0.3.2, restore such a file without `--yes`, and confirm only when you are sure of the key.
 
 ### Refusing an unattended restore with a mismatched master key {#restore-mismatched-master-key}
 
@@ -998,14 +1128,12 @@ Members see: `Background work is off. Some tasks will wait until it is started.`
 
 Exit code 3. Before it: `WARNING: GTMOS_MASTER_KEY fingerprint <a> differs from the backup's <b>: restored credentials will NOT open with it.`
 
-On 0.3.2 the warning before it can instead say the backup was sealed with KEK provider "undefined". Then the file is the backup that `gtm upgrade` took before it started (`gtmos-pre-upgrade-<stamp>.dump`).
-
-**Why:** the backup never holds the master key. Your stored credentials are in it, sealed with the master key the backup was made with, and only that key opens them.
+**Why:** the backup never holds the master key. Stored credentials in it are sealed with the master key the backup was made with, so without that key a restore brings your data back but not your connections. The file is not encrypted and holds personal data: keep it private.
 
 **Fix it**
 
 - **MCP or CLI:** put the original `GTMOS_MASTER_KEY` in the instance `.env`, then run `gtm restore <file>` again. Use `--force-key-mismatch` only if you accept that every stored credential must be reconnected.
-- **The file is a `gtmos-pre-upgrade-<stamp>.dump` (0.3.2):** the upgrade wrote its `.meta.json` without the master key details, so `--yes` is refused on every 0.3.2 instance. Run `gtm restore <file>` without `--yes` and type the database name when asked. The refusal did not change your live database, and backups from `gtm backup` are not affected. From 0.3.3 this is fixed. See [Known limits](https://ay-automate.github.io/gtmos-releases/help/known-limits.html).
+- **A pre-upgrade backup and `KEK provider "undefined"`:** on gtm 0.3.2, a `gtmos-pre-upgrade-<stamp>.dump` is refused with `The backup was sealed with KEK provider "undefined"` even with the right key: that `.meta.json` records no key. Update the CLI (`npm i -g @gtmos/cli@latest`): from 0.3.3 such a backup is restored, and if the key check after the restore fails, your previous database is put back and the apps start again (exit code 3, see the next entry).
 
 **Who can do it:** the person who runs the instance.
 
@@ -1014,6 +1142,45 @@ On 0.3.2 the warning before it can instead say the backup was sealed with KEK pr
 
 > [!CHANGED] From 0.3.2
 > `gtm backup` and `gtm restore` are new.
+
+### KEY CHECK FAILED after a restore {#restore-key-check-failed}
+
+**Message:** `KEY CHECK FAILED: GTMOS_MASTER_KEY fingerprint <a> does NOT open this database's data keys; ...`
+
+Printed by `gtm restore` once the data is restored. Exit code 3.
+
+**Why:** the master key in the instance `.env` cannot open the stored credentials (connections, OAuth tokens, SSO) of the restored data. What happened depends on the backup:
+
+- Its `.meta.json` records no key (no `.meta.json`, or a pre-upgrade backup of `gtm upgrade` 0.3.2 or earlier): the restore was not kept. The new database was dropped, your previous database is back and the apps were started again. The last line says `The backup could not be read with this instance's master key` and `Your previous 'gtmos' is back as it was.`
+- Its `.meta.json` records the key, or you passed `--force-key-mismatch`: the restored data stays, the previous database is kept as `gtmos_before_restore_<stamp>`, and stored credentials cannot be opened. Start the apps yourself.
+
+**Fix it**
+
+- **MCP or CLI:** find the key the backup was made with: the `GTMOS_MASTER_KEY` in the `.env` the backed-up instance ran with (a pre-upgrade backup's `.meta.json` names that copy, `.env.pre-upgrade-<stamp>`, in `envBackup`), or the copy in your secret store. Put it in the instance `.env`, then run `gtm restore <file>` again. If that key is lost, `--force-key-mismatch` keeps the restored data, and every stored credential must be reconnected.
+
+**Who can do it:** the person who runs the instance.
+
+> [!CHANGED] From 0.3.3
+> A restore whose key could not be checked first (no key recorded) is put back when this check fails. On 0.3.2 the restored data stays with the apps stopped.
+
+### Rollback refused: an enrichment run is still queued or running {#rollback-refused-enrichment-run}
+
+**Message:** `Rollback to <version> refused: An enrichment run is still queued or running; wait for it to finish (or cancel it) before going back to <version>.`
+
+Printed by `gtm upgrade --rollback-check <version>` and `gtm upgrade --rollback <version> --yes` for a version from 0.2.5 to 0.3.1 (older releases have no list of enrichment runs). Exit code 1. No data is changed. `--rollback-check` changes nothing. `--rollback` refuses before it stops anything when it finds the run at its first check; when the run appears after it stopped api, worker, mcp and console, those services stay stopped, and the message tells you to start them again (`docker compose --env-file .env -f docker-compose.yml up -d`) so the run can finish.
+
+**Why:** since 0.3.2 an enrichment run is stored before it ends, with no end time yet. Releases 0.2.5 to 0.3.1 expect every run to have one, so their list of enrichment runs (the Enrichment page) would fail.
+
+**Fix it**
+
+- **Console:** wait until the run ends on the Enrichment page, then run the check again.
+- **Ask your agent:** "Which enrichment run is still running? Read enrichment.list_runs." The agent cannot cancel it.
+- **MCP or CLI:** a person (owner or admin) cancels a run that has not started yet with `jobs.cancel` and the job id from `jobs.queue`. A run whose worker stopped never ends on its own until another run of that kind starts: after 20 minutes without progress, run the `UPDATE ... enrichment_run ...` statement the refusal prints (it marks only those runs failed and keeps their results), then the check again.
+
+**Who can do it:** the person who runs the instance.
+
+> [!CHANGED] From 0.3.3
+> New. On 0.3.2 the rollback check does not look at enrichment runs: wait until none is `queued` or `running` yourself before you go back to 0.3.1 or 0.3.0.
 
 ### GTMOS_MASTER_KEY is required {#master-key-required}
 

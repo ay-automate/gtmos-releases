@@ -2,7 +2,7 @@
 
 > GTM OS is a self-hosted operating system for go-to-market. It keeps one typed record of who you sell to, runs engines that find, score, route and reach them, and by default holds every customer-facing action until a person approves it. You install it with the `gtm` CLI (`npm i -g @gtmos/cli`) and run it on Docker; agents work with it over MCP.
 
-These docs are written for GTM OS 0.3.2. The latest release is 0.3.2. Pages mark behaviour that changed with "From <version>". Every page is also published as Markdown: replace .html with .md in its URL.
+These docs are written for GTM OS 0.3.3. The latest release is 0.3.2. Pages mark behaviour that changed with "From <version>". Every page is also published as Markdown: replace .html with .md in its URL.
 
 ## Start
 
@@ -25,7 +25,7 @@ These docs are written for GTM OS 0.3.2. The latest release is 0.3.2. Pages mark
 
 ## Governance
 
-- [Dry Mode and approvals](https://ay-automate.github.io/gtmos-releases/governance/dry-mode-and-approvals.md): The three Dry Mode switches, who can flip each one and what you see when it holds something, plus who approves changes on a team or alone.
+- [Dry Mode and approvals](https://ay-automate.github.io/gtmos-releases/governance/dry-mode-and-approvals.md): The three Dry Mode switches and who can flip each one, who approves changes on a team or alone, the Approver seat, and passkeys for sensitive grants.
 
 ## Engines
 
@@ -36,7 +36,7 @@ These docs are written for GTM OS 0.3.2. The latest release is 0.3.2. Pages mark
 ## Reference
 
 - [GTM OS user guide](https://ay-automate.github.io/gtmos-releases/user-guide.md): Run GTM OS day to day: set it up, connect your tools, use each engine, approve what goes out, upgrade, back up and fix common errors.
-- [GTM OS product documentation](https://ay-automate.github.io/gtmos-releases/product-documentation.md): How GTM OS works: its architecture, core concepts, engines, end-to-end flows, integrations, agents, security and the honest limits of 0.3.2.
+- [GTM OS product documentation](https://ay-automate.github.io/gtmos-releases/product-documentation.md): How GTM OS works: its architecture, core concepts, engines, end-to-end flows, integrations, agents, security and the honest limits of 0.3.3.
 - [GTM engineer guide](https://ay-automate.github.io/gtmos-releases/gtm-engineer-guide.md): Install, connect, run and govern GTM OS as a GTM engineer, from core concepts and setup to engines, agents, backups, upgrades and security.
 
 ## Help
@@ -44,10 +44,11 @@ These docs are written for GTM OS 0.3.2. The latest release is 0.3.2. Pages mark
 - [Help](https://ay-automate.github.io/gtmos-releases/help/index.md): How to find the fix for a message you see in GTM OS: search by the words on screen, read the cause, and fix it in the console, by agent or by operation.
 - [Troubleshooting by message](https://ay-automate.github.io/gtmos-releases/help/troubleshooting.md): Find the message GTM OS shows you, learn why it appears, and fix it in the console, through your coding agent, or with an operation.
 - [Frequently asked questions](https://ay-automate.github.io/gtmos-releases/help/faq.md): Short answers to the questions people ask most when running GTM OS: definitions, Dry Mode, approvals, signals, scores, sends, keys and agents.
-- [Known limits in 0.3.2](https://ay-automate.github.io/gtmos-releases/help/known-limits.md): What GTM OS 0.3.2 does not do yet and what to do about it, plus the 0.3.1 problems that 0.3.2 fixes and their workarounds until you upgrade.
+- [Known limits in 0.3.3](https://ay-automate.github.io/gtmos-releases/help/known-limits.md): What GTM OS 0.3.3 does not do yet and what to do about it, plus the 0.3.2 problems that 0.3.3 fixes and their workarounds until you upgrade.
 
 ## Releases
 
+- [GTM OS 0.3.3 release notes](https://ay-automate.github.io/gtmos-releases/release-0.3.3.html): not released yet
 - [GTM OS 0.3.2 release notes](https://ay-automate.github.io/gtmos-releases/release-0.3.2.html): released. Signals and Qualification engines, Record a signal, outreach draft quality checks, backup and restore, the subscription runner, and images for linux/amd64 and linux/arm64.
 - [GTM OS 0.3.1 release notes](https://ay-automate.github.io/gtmos-releases/release-0.3.1.html): released. GTM OS 0.3.1: simpler solo setup, safer agents over MCP, and fixes from a live setup
 - [GTM OS 0.3.0 release notes](https://ay-automate.github.io/gtmos-releases/release-0.3.0.html): released. GTM OS 0.3.0: connect any app from inside GTM OS, many accounts per app, packs and recipes (beta), honest sync status

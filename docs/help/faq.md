@@ -1,7 +1,7 @@
 # Frequently asked questions
 
 > Short answers to the questions people ask most when running GTM OS: definitions, Dry Mode, approvals, signals, scores, sends, keys and agents.
-> Written for GTM OS 0.3.2. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/help/faq.html
+> Written for GTM OS 0.3.3. Updated 2026-12-18. Web page: https://ay-automate.github.io/gtmos-releases/help/faq.html
 
 Short answers, each with the place to act. For a message you see on screen, use [Troubleshooting](https://ay-automate.github.io/gtmos-releases/help/troubleshooting.html).
 
@@ -99,15 +99,33 @@ After the stack restarts, wait until it is healthy. In Claude Code, type `/mcp`,
 
 REST bodies are flat. Send the operation's fields as the JSON body itself, not wrapped in `{"input": ...}`. From 0.3.2 every operation refuses unknown keys before anything runs. Read an operation's inputs with `gtm_describe` first.
 
+## LinkedIn through Unipile {#unipile}
+
+### Why is my DSN refused with Unipile v2? {#unipile-v2-no-dsn}
+
+Unipile v2 uses one fixed address, so a v2 connection has no DSN, and a DSN given with v2 is refused ("Unipile v2 has no DSN: it uses one fixed address."). On the Unipile card, choose "Unipile v2 (API key only)" and leave the DSN out. The DSN belongs to Unipile v1 only. On an instance, `UNIPILE_API_KEY` alone means v2; add `UNIPILE_DSN` for v1. New in 0.3.3: on 0.3.2 the card takes v1 only.
+
+### My Unipile v2 login does not open the v1 dashboard {#unipile-separate-logins}
+
+Unipile v1 and v2 are separate environments with separate sign-ups, logins and keys. Sign in to the dashboard of the version you chose. If you only have a v1 account, keep the v1 choice on the card, or sign up on v2 and create a key there.
+
+### Why does my Unipile key fail? {#unipile-key-fails}
+
+The test says the credential was rejected (401). A v1 key does not work on v2, and a v2 key does not work on v1. Check that the version chosen on the card matches the dashboard the key came from. Use an Account API key (a scoped one is best), never a Service Key.
+
+### How do I move LinkedIn accounts from v1 to v2? {#unipile-move-to-v2}
+
+Unipile's migration copies an account and gives it a new id that starts with `acc_`, and GTM OS refuses an id without it on a v2 connection. On the Unipile card, "Check accounts" lists each v1 seat with its matching new account, and "Propose the change" prepares the lane seat changes as an approval: a different person approves and runs it, then signs the new lane versions, and v1 keeps sending until then. Seats with no match, or two, are never changed. Copy the connection's own default account id from the v2 dashboard into the connection yourself.
+
 ## Running the instance {#running-the-instance}
 
 ### In what order do I upgrade? {#in-what-order-do-i-upgrade}
 
-Update the CLI first (`npm i -g @gtmos/cli@latest`), take a backup (`gtm backup`), then run `gtm upgrade`. The upgrade refuses when the CLI is older than the target and changes nothing. Its own backup is a verified database dump only: it does not copy the Docker volume or the master key. Keep your `.env` out of git and the master key apart from backups.
+Update the CLI first (`npm i -g @gtmos/cli@latest`), take a backup (`gtm backup`), then run `gtm upgrade` (for example `gtm upgrade --to 0.3.3 --yes`). From 0.3.3, with the updater service installed, the console banner shows these commands in this order. The upgrade refuses when the CLI is older than the target and changes nothing. Its own backup is a verified database dump only: it does not copy the Docker volume or the master key. Keep your `.env` out of git and the master key apart from backups.
 
 ### Will an upgrade touch my data? {#will-an-upgrade-touch-my-data}
 
-Release migrations are additive: new tables and columns, with their indexes and checks. The updater refuses any release whose migrations would drop, rename, retype, delete or overwrite data, so nothing you stored is dropped or rewritten. A failed upgrade rolls back by swapping the images back, never by restoring the database. After an upgrade to 0.3.2, the first rescan re-scores every scored account once.
+Release migrations are additive: new tables and columns, with their indexes and checks. The updater refuses any release whose migrations would drop, rename, retype, delete or overwrite data, so nothing you stored is dropped or rewritten. A failed upgrade rolls back by swapping the images back, never by restoring the database. An upgrade to 0.3.3 changes no stored row and backfills nothing; existing organizations keep their safety settings. After an upgrade to 0.3.2, the first rescan re-scores every scored account once.
 
 ### Why is my enrichment run "Queued"? {#why-is-my-enrichment-run-queued}
 

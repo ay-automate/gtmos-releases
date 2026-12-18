@@ -1,7 +1,7 @@
 # Setup
 
 > The order to set up a GTM OS organization at a glance: fourteen steps from the CLI to live engines, each with a check that says it is done.
-> Written for GTM OS 0.3.2. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/setup/
+> Written for GTM OS 0.3.3. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/setup/
 
 Set up an organization in this order. Each step builds on the one before it, and each has a "done when" check on [Set up GTM OS in order](https://ay-automate.github.io/gtmos-releases/setup/setup-in-order.html). Engines go live last, after everything they read is signed and promoted.
 

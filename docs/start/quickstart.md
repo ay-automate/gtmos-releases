@@ -1,11 +1,11 @@
 # Quick start
 
 > Install GTM OS, connect one AI model and looot, scan 10 accounts and verify your first signal, alone, in about 30 minutes.
-> Written for GTM OS 0.3.2. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/start/quickstart.html
+> Written for GTM OS 0.3.3. Updated 2026-12-18. Web page: https://ay-automate.github.io/gtmos-releases/start/quickstart.html
 
 This is the one-person path. At the end you have a running GTM OS, one AI model, the looot data provider, a first signal scan over 10 accounts and one signal you checked and verified yourself. Nothing is sent to anyone along the way: engines stay dry.
 
-Before you start, check [what you need](https://ay-automate.github.io/gtmos-releases/start/#what-you-need): Docker running, Node.js 22 or later, Claude Code, an AI model key or subscription, and a looot API key. Pages are written for 0.3.2. Where 0.3.1 behaves differently, a "From 0.3.2" box says so.
+Before you start, check [what you need](https://ay-automate.github.io/gtmos-releases/start/#what-you-need): Docker running, Node.js 22 or later, Claude Code, an AI model key or subscription, and a looot API key. Pages are written for 0.3.3, which is not released yet. Where 0.3.2 behaves differently, a "From 0.3.3" box says so, and a "From 0.3.2" box says what 0.3.1 does.
 
 ## 1. Install the CLI {#step-1-install-the-cli}
 
@@ -40,7 +40,7 @@ gtm setup ./my-gtm --org "Example Co" --email you@example.com
 
 Then create the agent key yourself in Settings > Developer (see [step 3 of Setup](https://ay-automate.github.io/gtmos-releases/setup/setup-in-order.html#step-3-create-the-agent-key)).
 
-**Done when:** you can sign in at `http://localhost:3000` with your email and the password saved as `GTMOS_OWNER_PASSWORD` in the instance `.env`, the first line of `gtm doctor` says `LIVE mode (GTMOS_LIVE=true)`, and `/mcp` in Claude Code shows the gtmos server connected.
+**Done when:** you can sign in at `http://localhost:3000` with your email and the owner password (see it in your own terminal with `gtm login --instance instance --as owner --reveal`, or `--instance ./my-gtm` after `gtm setup`; with CLI 0.3.2 it is `GTMOS_OWNER_PASSWORD` in the instance `.env`), the first line of `gtm doctor` says `LIVE mode (GTMOS_LIVE=true)`, and `/mcp` in Claude Code shows the gtmos server connected.
 
 **What goes wrong most:** Docker is not running, so the stack cannot start. Start Docker and run the same step again: it is safe to repeat. See [Could not run Docker](https://ay-automate.github.io/gtmos-releases/help/troubleshooting.html#could-not-run-docker). If Claude Code answers "No commands match /setup-gtmos", restart Claude Code in the folder: it loads new commands only at startup.
 

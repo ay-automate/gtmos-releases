@@ -1,7 +1,7 @@
 # Run GTM OS as one person
 
 > The one-person track: approve your own changes, keep the safety switches, cap the spend, work in small batches, and when to let one agent approve.
-> Written for GTM OS 0.3.2. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/setup/one-person.html
+> Written for GTM OS 0.3.3. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/setup/one-person.html
 
 You run GTM OS alone. Follow [Set up GTM OS in order](https://ay-automate.github.io/gtmos-releases/setup/setup-in-order.html), and apply these five rules on the way.
 

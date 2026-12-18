@@ -28,7 +28,7 @@
 <script src="assets/site.js"></script>
 <script src="assets/release-status.js"></script>
 <script src="assets/release-banner.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"headline":"GTM engineer guide","description":"Install, connect, run and govern GTM OS as a GTM engineer, from core concepts and setup to engines, agents, backups, upgrades and security.","url":"https://ay-automate.github.io/gtmos-releases/gtm-engineer-guide.html","inLanguage":"en","dateModified":"2026-11-30","isPartOf":{"@type":"WebSite","name":"GTM OS documentation","url":"https://ay-automate.github.io/gtmos-releases/"},"about":{"@type":"SoftwareApplication","name":"GTM OS","softwareVersion":"0.3.2"},"@type":"TechArticle"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GTM OS","item":"https://ay-automate.github.io/gtmos-releases/"},{"@type":"ListItem","position":2,"name":"Reference","item":"https://ay-automate.github.io/gtmos-releases/reference/"},{"@type":"ListItem","position":3,"name":"GTM engineer guide","item":"https://ay-automate.github.io/gtmos-releases/gtm-engineer-guide.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"headline":"GTM engineer guide","description":"Install, connect, run and govern GTM OS as a GTM engineer, from core concepts and setup to engines, agents, backups, upgrades and security.","url":"https://ay-automate.github.io/gtmos-releases/gtm-engineer-guide.html","inLanguage":"en","dateModified":"2026-12-18","isPartOf":{"@type":"WebSite","name":"GTM OS documentation","url":"https://ay-automate.github.io/gtmos-releases/"},"about":{"@type":"SoftwareApplication","name":"GTM OS","softwareVersion":"0.3.3"},"@type":"TechArticle"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GTM OS","item":"https://ay-automate.github.io/gtmos-releases/"},{"@type":"ListItem","position":2,"name":"Reference","item":"https://ay-automate.github.io/gtmos-releases/reference/"},{"@type":"ListItem","position":3,"name":"GTM engineer guide","item":"https://ay-automate.github.io/gtmos-releases/gtm-engineer-guide.html"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -86,11 +86,11 @@
     <article class="doc-body prose">
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">GTM OS</a></li><li><a href="reference/index.html">Reference</a></li><li aria-current="page">GTM engineer guide</li></ol></nav>
       <h1>GTM engineer guide</h1>
-      <p class="doc-meta"><span>Written for GTM OS 0.3.2</span><span>Updated 30 November 2026</span></p>
+      <p class="doc-meta"><span>Written for GTM OS 0.3.3</span><span>Updated 18 December 2026</span></p>
 <p>This is the guide for the person who installs, configures and runs GTM OS for a company. It goes in order: the
 ideas you need, installing an instance, connecting tools, the CRM, each engine, the agent harness, day 2
-operations, security, and a reference. It is written for GTM OS 0.3.2. Where behaviour changed in 0.3.2, the
-page says so.</p>
+operations, security, and a reference. It is written for GTM OS 0.3.3. Where behaviour changed in 0.3.3 or 0.3.2,
+the page says so.</p>
 <p>When in doubt, <code>gtm help</code>, <code>gtm setup --help</code> and <code>gtm describe</code> print what your installed version supports, the
 <code>.env</code> that <code>gtm up</code> writes lists every setting with a comment, and <code>gtm upgrade --check</code> shows the release your
 instance runs.</p>
@@ -122,8 +122,8 @@ motion, signals and intelligence objects. Every field carries <strong>provenance
 <h3 id="operation-classes">Operations: Q, D, T, E and M<a class="anchor" href="#operation-classes" aria-label="Link to this section"></a></h3>
 <p>Every capability is a registered <strong>operation</strong> with a class:</p>
 <div class="table-wrap" role="region" tabindex="0" aria-label="Class, Meaning, Example"><table><thead><tr><th scope="col">Class</th><th scope="col">Meaning</th><th scope="col">Example</th></tr></thead><tbody><tr><td><strong>Q</strong> Query</td><td>Read only</td><td><code>records.list</code>, <code>crm.dashboard</code>, <code>instance.readiness</code></td></tr><tr><td><strong>D</strong> Do</td><td>Internal write</td><td><code>canon.edit</code>, <code>task.create</code>, <code>score.score_account</code></td></tr><tr><td><strong>T</strong> Transition</td><td>A governed state change</td><td><code>deal.advance_stage</code>, <code>lane.activate</code>, <code>consent.withdraw</code></td></tr><tr><td><strong>E</strong> Effect</td><td>Touches the outside world</td><td><code>outreach.send_message</code>, <code>capability.acquire</code>, <code>seo_geo.publish_content_change</code></td></tr><tr><td><strong>M</strong> Meta</td><td>Changes config, policy or identities</td><td><code>config.apply</code>, <code>agent.register</code>, <code>privacy.erase</code></td></tr></tbody></table></div>
-<p>GTM OS 0.3.2 has 1005 operations: 442 Q, 377 D, 5 T,
-35 E and 146 M.</p>
+<p>GTM OS 0.3.3 has 1025 operations: 450 Q, 386 D, 5 T,
+35 E and 149 M.</p>
 <p>The REST API, the TypeScript SDK, the <code>gtm</code> CLI and the MCP server are all generated from this one registry. Over
 HTTP, call <code>GET /v1/operations/{name}?input=&lt;json&gt;</code> for Q, and <code>POST /v1/operations/{name}</code> with the input as the
 JSON body for the rest, with a bearer token and the <code>X-Gtmos-Organization-Id</code> header. The catalog is at
@@ -135,7 +135,7 @@ operation's inputs with <code>gtm_describe</code>. Operations also refuse lone s
 are not canon typed objects. See <a href="#record-rules">the rules for every record read and write</a>.</p></aside>
 <h3 id="ch05">Definitions as code<a class="anchor" href="#ch05" aria-label="Link to this section"></a></h3>
 <p>A <strong>definition</strong> is a signed, versioned piece of configuration that an engine reads at run time: a scoring model, a
-stage machine, a brand voice, a capability binding, a lane, an agent and so on. GTM OS 0.3.2 has
+stage machine, a brand voice, a capability binding, a lane, an agent and so on. GTM OS 0.3.3 has
 47 definition kinds and 4 other config kinds. You change them as config,
 never by hand:</p>
 <ol><li><strong>Draft.</strong> Write the resource (<code>kind</code>, <code>key</code>, <code>spec</code>) in a ChangeSet: <code>gtm plan --from &lt;file&gt;</code>, then
@@ -307,9 +307,9 @@ approves every change. Change it any time in <strong>Settings &gt; Safety</stron
 <p><code>gtm setup [dir]</code> runs seven steps. Each is also a command of its own:</p>
 <ol><li><code>gtm up</code> writes <code>docker-compose.yml</code> and <code>.env</code> (with generated secrets) and starts the stack. The <code>migrate</code>
 service runs inside it.</li><li>It waits for <code>PUBLIC_API_URL/health</code>.</li><li><code>gtm bootstrap</code> creates the owner and the organization. When you omit <code>--password</code>, the password is generated and
-saved as <code>GTMOS_OWNER_PASSWORD</code>. Then it records who approves changes: solo records &quot;I can approve my own changes&quot;
+kept in your OS keychain (or a sealed private file where there is none), not in <code>.env</code> (CLI 0.3.2 saved it in <code>.env</code> as <code>GTMOS_OWNER_PASSWORD</code>). Then it records who approves changes: solo records &quot;I can approve my own changes&quot;
 (<code>org.approval_policy.set</code>, as the signed-in owner), and a team adds the second approver (<code>gtm member add</code>, only
-with <code>--approver-email</code>; the password is saved as <code>GTMOS_APPROVER_PASSWORD</code>).</li><li><code>gtm onboard</code> seeds the blueprint as a <strong>proposed</strong> change in <code>dev</code> (only with <code>--blueprint</code>).</li><li>It reports who approves changes.</li><li>It writes <code>ORGANIZATION_ID</code> to <code>.env</code> (the default organization for <code>gtm</code> commands). No worker restart is needed:
+with <code>--approver-email</code>; its password is kept the same way, and CLI 0.3.2 saved it as <code>GTMOS_APPROVER_PASSWORD</code>).</li><li><code>gtm onboard</code> seeds the blueprint as a <strong>proposed</strong> change in <code>dev</code> (only with <code>--blueprint</code>).</li><li>It reports who approves changes.</li><li>It writes <code>ORGANIZATION_ID</code> to <code>.env</code> (the default organization for <code>gtm</code> commands). No worker restart is needed:
 the default worker mode serves every organization on its own, and <code>ORGANIZATION_ID</code> only pins a worker when you
 set <code>WORKER_MODE=pinned</code> (then restart that worker).</li><li><code>gtm harness</code> scaffolds the Claude Code and Codex workspace (skip it with <code>--no-harness</code>).</li></ol>
 <p>It is idempotent: re-running keeps the <code>.env</code> and its secrets, finds the existing owner and organization, and only
@@ -344,7 +344,8 @@ every option.</p></li></ul>
 <h2 id="first-login">First login and the organization<a class="anchor" href="#first-login" aria-label="Link to this section"></a></h2>
 <ol><li>Open the console at <code>http://localhost:3000</code> (<code>PUBLIC_CONSOLE_URL</code>). Type <strong>localhost</strong>, not <code>127.0.0.1</code>: the
 console's sign-in cookie and trusted origin are set for <code>localhost</code>, so signing in through <code>127.0.0.1</code> can sit on
-&quot;Signing in...&quot; with no error.</li><li>Sign in with the owner email and the password from <code>.env</code> (<code>GTMOS_OWNER_PASSWORD</code>).</li><li>You land on <strong>Mission Control</strong> (<code>/org/&lt;orgId&gt;</code>): today's move, KPIs, ranked risks, the overnight engine log and
+&quot;Signing in...&quot; with no error.</li><li>Sign in with the owner email and the owner password. See it in your own terminal with
+<code>gtm login --instance &lt;dir&gt; --as owner --reveal</code> (with CLI 0.3.2 it is <code>GTMOS_OWNER_PASSWORD</code> in <code>.env</code>).</li><li>You land on <strong>Mission Control</strong> (<code>/org/&lt;orgId&gt;</code>): today's move, KPIs, ranked risks, the overnight engine log and
 the sales dashboard.</li><li>If you seeded a blueprint, approve the seed in <strong>Approvals</strong> and execute it. In a team, sign in as the approver to
 do it; in a solo organization, you do it yourself.</li><li>Invite the team on <strong>Settings &gt; Members</strong>. Public signup is closed by default (<code>GTMOS_SIGNUP_OPEN</code> unset): only
 invitees, or addresses on the organization's sign-in allow-list (<code>auth.allowlist.set</code>), can join.</li></ol>
@@ -355,21 +356,24 @@ invitees, or addresses on the organization's sign-in allow-list (<code>auth.allo
 <p><code>gtm doctor</code>, <code>gtm logs</code>, <code>gtm play</code>, <code>gtm lane</code>, <code>gtm plan</code>, <code>gtm apply</code> and <code>gtm pkg install</code> call the API. Set
 three variables: <code>GTMOS_API_URL</code> (without <code>/v1</code>), <code>GTMOS_TOKEN</code> (a bearer token) and <code>GTMOS_ORG</code> (the organization
 id from <code>ORGANIZATION_ID</code> in <code>.env</code>). Get a session token by signing in through the API, the same call <code>gtm setup</code>
-makes:</p>
+makes. From CLI 0.3.3 the owner password is not in <code>.env</code>: set <code>GTMOS_OWNER_PASSWORD</code> in your shell first (see
+it with <code>gtm login --instance . --as owner --reveal</code>), or use the shorter <code>gtm login</code> below.</p>
 <pre class="codebox" data-lang="powershell"><code class="language-powershell"># PowerShell, from the instance folder
 $cfg = @{}; Get-Content .env | ForEach-Object { if ($_ -match '^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$') { $cfg[$Matches[1]] = $Matches[2].Trim().Trim('&quot;') } }
-$body = @{ email = $cfg.GTMOS_OWNER_EMAIL; password = $cfg.GTMOS_OWNER_PASSWORD } | ConvertTo-Json
+$pw = if ($env:GTMOS_OWNER_PASSWORD) { $env:GTMOS_OWNER_PASSWORD } else { $cfg.GTMOS_OWNER_PASSWORD }
+$body = @{ email = $cfg.GTMOS_OWNER_EMAIL; password = $pw } | ConvertTo-Json
 $r = Invoke-WebRequest -Method Post -Uri &quot;http://localhost:3001/api/auth/sign-in/email&quot; -ContentType &quot;application/json&quot; -Headers @{ origin = &quot;http://localhost:3000&quot; } -Body $body -UseBasicParsing
 $env:GTMOS_API_URL = &quot;http://localhost:3001&quot;
 $env:GTMOS_TOKEN = $r.Headers[&quot;set-auth-token&quot;]
-$env:GTMOS_ORG = $cfg.ORGANIZATION_ID</code><button class="copy" type="button" data-copy="# PowerShell, from the instance folder&#10;$cfg = @{}; Get-Content .env | ForEach-Object { if ($_ -match '^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$') { $cfg[$Matches[1]] = $Matches[2].Trim().Trim('&quot;') } }&#10;$body = @{ email = $cfg.GTMOS_OWNER_EMAIL; password = $cfg.GTMOS_OWNER_PASSWORD } | ConvertTo-Json&#10;$r = Invoke-WebRequest -Method Post -Uri &quot;http://localhost:3001/api/auth/sign-in/email&quot; -ContentType &quot;application/json&quot; -Headers @{ origin = &quot;http://localhost:3000&quot; } -Body $body -UseBasicParsing&#10;$env:GTMOS_API_URL = &quot;http://localhost:3001&quot;&#10;$env:GTMOS_TOKEN = $r.Headers[&quot;set-auth-token&quot;]&#10;$env:GTMOS_ORG = $cfg.ORGANIZATION_ID" aria-label="Copy code">Copy</button></pre>
+$env:GTMOS_ORG = $cfg.ORGANIZATION_ID</code><button class="copy" type="button" data-copy="# PowerShell, from the instance folder&#10;$cfg = @{}; Get-Content .env | ForEach-Object { if ($_ -match '^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$') { $cfg[$Matches[1]] = $Matches[2].Trim().Trim('&quot;') } }&#10;$pw = if ($env:GTMOS_OWNER_PASSWORD) { $env:GTMOS_OWNER_PASSWORD } else { $cfg.GTMOS_OWNER_PASSWORD }&#10;$body = @{ email = $cfg.GTMOS_OWNER_EMAIL; password = $pw } | ConvertTo-Json&#10;$r = Invoke-WebRequest -Method Post -Uri &quot;http://localhost:3001/api/auth/sign-in/email&quot; -ContentType &quot;application/json&quot; -Headers @{ origin = &quot;http://localhost:3000&quot; } -Body $body -UseBasicParsing&#10;$env:GTMOS_API_URL = &quot;http://localhost:3001&quot;&#10;$env:GTMOS_TOKEN = $r.Headers[&quot;set-auth-token&quot;]&#10;$env:GTMOS_ORG = $cfg.ORGANIZATION_ID" aria-label="Copy code">Copy</button></pre>
 <pre class="codebox" data-lang="bash"><code class="language-bash"># bash, from the instance folder
 set -a; . ./.env; set +a
 export GTMOS_API_URL=http://localhost:3001 GTMOS_ORG=$ORGANIZATION_ID
 export GTMOS_TOKEN=$(curl -s -D - -o /dev/null -X POST &quot;$GTMOS_API_URL/api/auth/sign-in/email&quot; \
   -H 'content-type: application/json' -H 'origin: http://localhost:3000' \
   -d &quot;{\&quot;email\&quot;:\&quot;$GTMOS_OWNER_EMAIL\&quot;,\&quot;password\&quot;:\&quot;$GTMOS_OWNER_PASSWORD\&quot;}&quot; | awk 'tolower($1)==&quot;set-auth-token:&quot;{print $2}' | tr -d '\r')</code><button class="copy" type="button" data-copy="# bash, from the instance folder&#10;set -a; . ./.env; set +a&#10;export GTMOS_API_URL=http://localhost:3001 GTMOS_ORG=$ORGANIZATION_ID&#10;export GTMOS_TOKEN=$(curl -s -D - -o /dev/null -X POST &quot;$GTMOS_API_URL/api/auth/sign-in/email&quot; \&#10;  -H 'content-type: application/json' -H 'origin: http://localhost:3000' \&#10;  -d &quot;{\&quot;email\&quot;:\&quot;$GTMOS_OWNER_EMAIL\&quot;,\&quot;password\&quot;:\&quot;$GTMOS_OWNER_PASSWORD\&quot;}&quot; | awk 'tolower($1)==&quot;set-auth-token:&quot;{print $2}' | tr -d '\r')" aria-label="Copy code">Copy</button></pre>
-<p>Shorter: <code>gtm login --email &lt;owner email&gt;</code> signs in and prints the <code>GTMOS_TOKEN</code> line. For a long-lived credential,
+<p>Shorter: <code>gtm login --email &lt;owner email&gt;</code> signs in and prints the <code>GTMOS_TOKEN</code> line, and
+<code>gtm login --instance &lt;dir&gt;</code> reads the stored owner password without printing it. For a long-lived credential,
 mint an organization API key with <code>apikey.create</code> (it is shown once). A <code>gtm_...</code> key is accepted as
 <code>Authorization: Bearer gtm_...</code> or as <code>x-api-key</code>. For a coding agent, mint an <a href="#ch04">agent key</a> instead.</p>
 <h2 id="ch10">Connecting your tools<a class="anchor" href="#ch10" aria-label="Link to this section"></a></h2>
@@ -961,7 +965,9 @@ exists from CLI 0.3.2.</p></li><li><p><strong>Back up</strong> with <code>gtm ba
 <pre class="codebox" data-lang="bash"><code class="language-bash">npm i -g @gtmos/cli@latest
 gtm upgrade --check                     # the CLI you run, the release your instance runs, what is offered
 gtm upgrade --channel stable --dry-run  # or --to &lt;version&gt;; changes nothing
-gtm upgrade --channel stable --yes      # or --to &lt;version&gt; --yes</code><button class="copy" type="button" data-copy="npm i -g @gtmos/cli@latest&#10;gtm upgrade --check                     # the CLI you run, the release your instance runs, what is offered&#10;gtm upgrade --channel stable --dry-run  # or --to &lt;version&gt;; changes nothing&#10;gtm upgrade --channel stable --yes      # or --to &lt;version&gt; --yes" aria-label="Copy code">Copy</button></pre></li><li><p><strong>Run the worker on the new version</strong>, and run <code>gtm doctor</code> afterwards.</p></li></ol>
+gtm upgrade --channel stable --yes      # or --to &lt;version&gt; --yes</code><button class="copy" type="button" data-copy="npm i -g @gtmos/cli@latest&#10;gtm upgrade --check                     # the CLI you run, the release your instance runs, what is offered&#10;gtm upgrade --channel stable --dry-run  # or --to &lt;version&gt;; changes nothing&#10;gtm upgrade --channel stable --yes      # or --to &lt;version&gt; --yes" aria-label="Copy code">Copy</button></pre></li><li><p><strong>Run the worker on the new version</strong>, and run <code>gtm doctor</code> afterwards. From CLI 0.3.3 the upgrade ends with this
+as a restart checklist: the API, the worker, a console reload, an MCP reconnect in your agent client, and
+<code>gtm doctor</code>.</p></li></ol>
 <p>A pinned install stays pinned: when <code>GTMOS_VERSION</code> in your <code>.env</code> names a release, a plain <code>gtm upgrade</code> only
 re-verifies that release and says <code>RE-VERIFIED &lt;version&gt;, NOT UPGRADED</code>. Name the target with <code>--channel</code> (<code>stable</code>,
 <code>beta</code> or <code>edge</code>) or <code>--to &lt;version&gt;</code>.</p>
@@ -981,11 +987,19 @@ docker compose --env-file .env -f docker-compose.yml up -d</code><button class="
 database. The previous images must still be available (in the local cache, or pulled again with a matching digest),
 so do not remove them until you are sure. Use <code>docker compose</code> as above, not <code>gtm up</code>, which writes the compose file
 again from the installed CLI. Then run <code>gtm upgrade --check</code> to confirm which release your instance runs. Restoring a
-backup with <code>gtm restore</code> is the last resort, for data damaged by something other than the upgrade.</p>
-<p>Before you roll back from 0.3.2 to 0.3.1 or 0.3.0, read the runs with <code>enrichment.list_runs</code> and wait until no run is <code>queued</code> or <code>running</code>: 0.3.2 stores an unfinished enrichment run without a finish time, and the older release cannot read it, so its enrichment run listing fails. The rollback check does not warn about this on 0.3.2. A run whose worker stopped can stay <code>queued</code> or <code>running</code> until the next run of that record type starts, which first marks it failed. So if a run's <code>updatedAt</code> is more than 20 minutes old, start a new run of that record type with the worker running, wait for it to finish, read the list again, then roll back. From 0.3.3 this is fixed. If you already rolled back and the enrichment run listing fails, open an issue at <a href="https://github.com/ay-automate/gtmos-releases/issues" rel="noopener">https://github.com/ay-automate/gtmos-releases/issues</a> with the message you see and the output of <code>gtm upgrade --check</code>.</p>
+backup with <code>gtm restore</code> is the last resort, for data damaged by something other than the upgrade.
+<code>gtm upgrade --rollback &lt;version&gt; --yes</code> does the same swap with a read-only check first (<code>--rollback-check &lt;version&gt;</code>
+runs the check alone).</p>
+<p>Before you roll back from 0.3.2 to 0.3.1 or 0.3.0, read the runs with <code>enrichment.list_runs</code> and wait until no run is <code>queued</code> or <code>running</code>: 0.3.2 stores an unfinished enrichment run without a finish time, and the older release cannot read it, so its enrichment run listing fails. The rollback check does not warn about this on 0.3.2. A run whose worker stopped can stay <code>queued</code> or <code>running</code> until the next run of that record type starts, which first marks it failed. So if a run's <code>updatedAt</code> is more than 20 minutes old, start a new run of that record type with the worker running, wait for it to finish, read the list again, then roll back. From 0.3.3 the rollback check refuses while such a run exists. If you already rolled back and the enrichment run listing fails, open an issue at <a href="https://github.com/ay-automate/gtmos-releases/issues" rel="noopener">https://github.com/ay-automate/gtmos-releases/issues</a> with the message you see and the output of <code>gtm upgrade --check</code>.</p>
 <p>A configuration change is rolled back separately: <code>gtm rollback &lt;kind&gt; &lt;key&gt; --to-version &lt;n&gt; [--env &lt;env&gt;]</code> proposes
 it. See <a href="operate/upgrade-and-rollback.html">Upgrade and roll back</a>, and
 <a href="operate/images-and-architectures.html">Images and architectures</a> for an arm64 host.</p>
+<aside class="callout callout-changed" role="note" aria-label="From 0.3.3"><p class="callout-title">From 0.3.3</p><p>Moving to 0.3.3 runs ten migrations, all additive, and nothing is backfilled. One index on stored paid lookup
+results is built without CONCURRENTLY, so upgrade at a quiet time when that history is large. Organizations on the
+schema isolation tier get the new columns from a step that only <code>gtm upgrade</code> runs, never <code>gtm up</code>. CLI 0.3.3 moves
+the owner password out of <code>.env</code> into the OS keychain or a sealed private file, and CLI 0.3.2 cannot read it there.
+Going back to 0.3.2 is an image swap that nothing in the 0.3.3 data blocks. The full list is in the
+<a href="release-0.3.3.html">0.3.3 release notes</a>.</p></aside>
 <aside class="callout callout-changed" role="note" aria-label="From 0.3.2"><p class="callout-title">From 0.3.2</p><p>Moving to 0.3.2 runs eight migrations, all additive. Enrichment over more than two records needs the worker on the
 same version. Rolling back is an image swap to 0.3.1 that never restores the database; wait until no enrichment run
 is queued or running first (see above). The first rescan after the
@@ -1052,7 +1066,7 @@ re-ingested. <code>privacy.list_erasures</code> lists erasures, and <code>privac
     <div class="foot-brand">
       <p><b>GTM OS.</b> This site holds releases and documentation only.</p>
       
-      <p>Written for GTM OS 0.3.2. <a href="https://github.com/ay-automate/gtmos-releases">Source of this site on GitHub</a>. <a href="https://github.com/ay-automate/gtmos-releases/issues">Ask for help or report a problem</a>.</p>
+      <p>Written for GTM OS 0.3.3. <a href="https://github.com/ay-automate/gtmos-releases">Source of this site on GitHub</a>. <a href="https://github.com/ay-automate/gtmos-releases/issues">Ask for help or report a problem</a>.</p>
     </div>
     <nav aria-label="Footer">
       <ul class="foot-links"><li><a href="start/index.html">Start</a></li><li><a href="setup/index.html">Setup</a></li><li><a href="operate/index.html">Operate</a></li><li><a href="governance/index.html">Governance</a></li><li><a href="engines/index.html">Engines</a></li><li><a href="reference/index.html">Reference</a></li><li><a href="help/index.html">Help</a></li><li><a href="releases/index.html">Releases</a></li><li><a href="videos/index.html">Videos</a></li></ul>

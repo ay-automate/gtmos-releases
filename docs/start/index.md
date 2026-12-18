@@ -1,7 +1,7 @@
 # Start
 
 > Who GTM OS is for, what you need before you install it, what a first run costs, and the two ways in: the quick start, then Setup in order.
-> Written for GTM OS 0.3.2. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/start/
+> Written for GTM OS 0.3.3. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/start/
 
 GTM OS is a self-hosted go-to-market system. It is run by a GTM engineer: the person who connects the data, writes the rules (who to target, how to rank accounts, what may be sent) and runs the engines, usually with a coding agent such as Claude Code at their side. It runs on your own machine or server, for one person, a team, or an agency with several clients.
 

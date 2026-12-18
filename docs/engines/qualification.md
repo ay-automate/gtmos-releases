@@ -1,7 +1,7 @@
 # Qualification
 
 > The Qualification engine scores accounts from ICP fit and signals, shows why in Why this score, and scores only prospects and customers.
-> Written for GTM OS 0.3.2. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/engines/qualification.html
+> Written for GTM OS 0.3.3. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/engines/qualification.html
 
 Qualification is the engine that scores your accounts. It combines how well an account fits your ideal customer profile (ICP) with the signals about it, gives a score from 0 to 100, places the account in a band (Hot, Warm or Cold) and shows the reasons. In 0.3.2 the console shows this engine as Qualification. It used to be shown as Score.
 

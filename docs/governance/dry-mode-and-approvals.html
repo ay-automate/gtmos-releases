@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dry Mode and approvals | GTM OS docs</title>
-<meta name="description" content="The three Dry Mode switches, who can flip each one and what you see when it holds something, plus who approves changes on a team or alone.">
+<meta name="description" content="The three Dry Mode switches and who can flip each one, who approves changes on a team or alone, the Approver seat, and passkeys for sensitive grants.">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://ay-automate.github.io/gtmos-releases/governance/dry-mode-and-approvals.html">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="GTM OS">
 <meta property="og:title" content="Dry Mode and approvals">
-<meta property="og:description" content="The three Dry Mode switches, who can flip each one and what you see when it holds something, plus who approves changes on a team or alone.">
+<meta property="og:description" content="The three Dry Mode switches and who can flip each one, who approves changes on a team or alone, the Approver seat, and passkeys for sensitive grants.">
 <meta property="og:url" content="https://ay-automate.github.io/gtmos-releases/governance/dry-mode-and-approvals.html">
 <meta property="og:image" content="https://ay-automate.github.io/gtmos-releases/assets/brand/og-image.png">
 <meta property="og:image:width" content="1280">
@@ -21,14 +21,14 @@
 <meta property="og:image:alt" content="The GTM OS logo: gtm, go to market os">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Dry Mode and approvals">
-<meta name="twitter:description" content="The three Dry Mode switches, who can flip each one and what you see when it holds something, plus who approves changes on a team or alone.">
+<meta name="twitter:description" content="The three Dry Mode switches and who can flip each one, who approves changes on a team or alone, the Approver seat, and passkeys for sensitive grants.">
 <meta name="twitter:image" content="https://ay-automate.github.io/gtmos-releases/assets/brand/og-image.png">
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/site.js"></script>
 <script src="../assets/release-status.js"></script>
 <script src="../assets/release-banner.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"headline":"Dry Mode and approvals","description":"The three Dry Mode switches, who can flip each one and what you see when it holds something, plus who approves changes on a team or alone.","url":"https://ay-automate.github.io/gtmos-releases/governance/dry-mode-and-approvals.html","inLanguage":"en","dateModified":"2026-11-30","isPartOf":{"@type":"WebSite","name":"GTM OS documentation","url":"https://ay-automate.github.io/gtmos-releases/"},"about":{"@type":"SoftwareApplication","name":"GTM OS","softwareVersion":"0.3.2"},"@type":"TechArticle"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GTM OS","item":"https://ay-automate.github.io/gtmos-releases/"},{"@type":"ListItem","position":2,"name":"Governance","item":"https://ay-automate.github.io/gtmos-releases/governance/"},{"@type":"ListItem","position":3,"name":"Dry Mode and approvals","item":"https://ay-automate.github.io/gtmos-releases/governance/dry-mode-and-approvals.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"headline":"Dry Mode and approvals","description":"The three Dry Mode switches and who can flip each one, who approves changes on a team or alone, the Approver seat, and passkeys for sensitive grants.","url":"https://ay-automate.github.io/gtmos-releases/governance/dry-mode-and-approvals.html","inLanguage":"en","dateModified":"2026-12-18","isPartOf":{"@type":"WebSite","name":"GTM OS documentation","url":"https://ay-automate.github.io/gtmos-releases/"},"about":{"@type":"SoftwareApplication","name":"GTM OS","softwareVersion":"0.3.3"},"@type":"TechArticle"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GTM OS","item":"https://ay-automate.github.io/gtmos-releases/"},{"@type":"ListItem","position":2,"name":"Governance","item":"https://ay-automate.github.io/gtmos-releases/governance/"},{"@type":"ListItem","position":3,"name":"Dry Mode and approvals","item":"https://ay-automate.github.io/gtmos-releases/governance/dry-mode-and-approvals.html"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -84,7 +84,7 @@
     <article class="doc-body prose">
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">GTM OS</a></li><li><a href="index.html">Governance</a></li><li aria-current="page">Dry Mode and approvals</li></ol></nav>
       <h1>Dry Mode and approvals</h1>
-      <p class="doc-meta"><span>Written for GTM OS 0.3.2</span><span>Updated 30 November 2026</span></p>
+      <p class="doc-meta"><span>Written for GTM OS 0.3.3</span><span>Updated 18 December 2026</span></p>
 <p>GTM OS holds anything that leaves your organization behind switches that only people can loosen, and it needs a person to approve each change. There are three Dry Mode switches (the organization switch, one per engine, and the AI hold), and one approval setting that says whether a second person must approve. This page lists each switch, where it lives, who can flip it and what you see when it holds something.</p>
 <p>From 0.3.2 every held message names the engine, the exact switch and where to change it. On 0.3.1 some messages named the wrong switch: if a message says Dry Mode is on but the organization switch is off, look at the engine switch.</p>
 <p>The short rule: an agent can only make things stricter, or propose. A person turns Dry Mode off, sets an engine live, releases the AI hold, approves and signs.</p>
@@ -100,6 +100,9 @@
 <p>Turning organization Dry Mode off does not set an engine live. The console says so in two places:</p>
 <ul><li>A banner on the Safety page: &quot;Organization Dry Mode is off, but N engines are still in its own dry mode and only draft: &lt;names&gt;. Turning organization Dry Mode off does not set an engine live. Set them live in Settings &gt; Safety &gt; Engines.&quot;</li><li>The Mission Control mode chip reads &quot;Live, N engines dry&quot; instead of &quot;Live&quot;.</li></ul>
 <p>When you turn the organization switch off, the console offers &quot;Also set the N dry engines live (each stays under your approval rules)&quot;. Launching from Setup (<code>onboarding.launch</code>) is also a person's act.</p>
+<h3 id="reindex-under-dry-mode">Search reindexing under Dry Mode<a class="anchor" href="#reindex-under-dry-mode" aria-label="Link to this section"></a></h3>
+<p>From 0.3.3, organization Dry Mode also holds search reindexing, so no embedding provider is called and no embedding spend happens while it is on. Settings &gt; Search index shows what is held. &quot;Reindex now&quot; pressed while Dry Mode is on is held too. Turning Dry Mode off spends nothing by itself: an owner or admin then presses &quot;Reindex now&quot; in Settings &gt; Search index (<code>search.reindex_now</code>) to do the held work, and the spend happens then. A definition change in dev or staging no longer queues organization-wide reindex jobs.</p>
+<aside class="callout callout-changed" role="note" aria-label="From 0.3.3"><p class="callout-title">From 0.3.3</p><p>On 0.3.2 embeddings and search indexing are outside the Dry Mode hold, so a reindex can spend while Dry Mode is on.</p></aside>
 <h2 id="go-live-in-order">Go live in order<a class="anchor" href="#go-live-in-order" aria-label="Link to this section"></a></h2>
 <ol><li><p><strong>Make sure approvals are set up for you.</strong> See &quot;Who approves&quot; below.</p>
 <p>Done when: Settings &gt; Safety shows who can approve changes.</p></li><li><p><strong>Turn organization Dry Mode off.</strong> An owner or admin does this in Settings &gt; Safety &gt; Dry Mode.</p>
@@ -111,6 +114,24 @@
 <ul><li><strong>A second person must approve.</strong> The person who proposed a change, or whose agent proposed it, does not approve, sign or run it. This is the default until someone chooses.</li><li><strong>I can approve my own changes.</strong> An owner or admin who is signed in as themselves can approve, sign and run the changes they or their agents propose. A personal API key, a flow step or a job cannot use this.</li></ul>
 <p>Only an owner or admin signed in as a person can change this setting (<code>org.approval_policy.set</code>), or an MCP client that an owner or admin connected through sign-in and allowed, on a consent screen, to change this one setting. An agent can only record a request (<code>org.approval_policy.request_change</code>) that a person confirms in Settings &gt; Safety. Setup asks &quot;Who will approve changes here?&quot; with &quot;Just me&quot; or &quot;A team&quot;. <code>gtm setup</code> is solo by default; <code>--team</code> opts in to a second approver.</p>
 <p>One person path: choose &quot;I can approve my own changes&quot;, then sign, promote and approve your own proposals. Dry Mode, engine modes, the AI hold, guardrails, launch, spend through <code>capability.*</code> and credentials stay a person's decision even then.</p>
+<p>Approving a change does not run it. An approved message or Slack post goes out when someone runs it, with the &quot;Run it now&quot; button. Under &quot;A second person must approve&quot;, a different owner or admin approves, and the approver or any other member runs the change, never its proposer. Under &quot;I can approve my own changes&quot;, an owner or admin signed in as themselves approves and runs their own changes and their own agents' changes. Who approves is unchanged from 0.3.2; from 0.3.3 the console and the help say it exactly.</p>
+<p>When only one person in the organization is an owner or admin and &quot;A second person must approve&quot; is set, Approvals, Needs a human and each approval show a notice: &quot;Only one person here can approve changes, and a second person must approve each one, so that person's own changes and their agents' changes cannot be approved. Invite a second owner or admin, or turn on &quot;I can approve my own changes&quot; in Settings &gt; Safety.&quot; Its &quot;Open the setting&quot; link opens the setting. <code>gtm member add</code> adds a member by default; add <code>--role admin</code> for someone who can approve.</p>
+<h3 id="approver-seat">The Approver seat<a class="anchor" href="#approver-seat" aria-label="Link to this section"></a></h3>
+<p>From 0.3.3 an organization can give a seat to the person whose name is on outbound messages and who decides whether a waiting message goes out.</p>
+<ul><li><strong>Give the seat.</strong> In Settings &gt; Members, invite someone with the role &quot;approver&quot;, or change a member's role to it. Only the console does this: <code>gtm member add</code> takes <code>member</code> or <code>admin</code>.</li><li><strong>Where an approver works.</strong> Review shows the waiting messages one at a time: &quot;Approve&quot; (A), &quot;Edit&quot; (E) to change the text, then &quot;Save and approve&quot;, &quot;Reject&quot; (R) with a reason the sender sees, and &quot;Skip&quot; (S or the right arrow). &quot;Your decisions&quot; lists their own past decisions. Any other page says it is not part of the seat.</li><li><strong>What an approver cannot do.</strong> An approver decides waiting messages and nothing else: no sending, running, undoing, settings, members, keys or record search. They never approve a message they proposed. The seat works only for a person signed in as themselves, never an agent, an API key or a connected app.</li><li><strong>Dry Mode.</strong> While Dry Mode is on, approving records the decision and sends nothing. An approved message is sent only when someone runs it.</li></ul>
+<h3 id="let-an-agent-edit-records">Let an agent edit records<a class="anchor" href="#let-an-agent-edit-records" aria-label="Link to this section"></a></h3>
+<p>From 0.3.3 an owner or admin can give one agent a standing yes for edits to accounts and contacts, in Settings &gt; Safety, on the card &quot;Let an agent edit records&quot;. Edits inside the limits apply at once and nobody is asked; anything else still waits for approval.</p>
+<ul><li>Pick the &quot;Agent&quot;, the &quot;Records it may edit&quot; (accounts, contacts or both), the fields, and whether it edits one record at a time or several in one call.</li><li>Set the limits: &quot;Records per call (at most 25)&quot;, &quot;Records in total (at most 500)&quot; and &quot;Days it lasts (at most 7)&quot;, with an optional label that Approvals shows. Then press &quot;Grant permission&quot;.</li><li>Picking a custom field shows a warning, because it can change later message text and what a play picks. The permission never approves a send: sends follow your approval policy.</li><li>It never covers names, emails, consent, owner, deals, deletes or sending. Identity fields, links, creating, archiving, restoring and importing records still wait for a person.</li><li>&quot;Current permissions&quot; lists each grant with its usage and a &quot;Revoke&quot; button. After a revoke the agent's next edit waits for a person; edits already applied stay.</li><li>Approvals names the grant: &quot;Approved by the envelope &lt;label&gt;, granted by &lt;person&gt;&quot;.</li></ul>
+<p>Permissions granted before 0.3.3 cover no record edit. An edit under the permission counts against its record limit even when it fails or is still waiting.</p>
+<h2 id="passkeys">Passkeys for sensitive grants<a class="anchor" href="#passkeys" aria-label="Link to this section"></a></h2>
+<p>From 0.3.3, Settings &gt; Security has a &quot;Passkeys&quot; card next to the authenticator app. A passkey is the only factor that can unlock grant scopes wider than the minimum, and only once an owner confirms it from a different session. An authenticator code stays limited to the minimum. Passkeys are opt-in: they are never asked at sign-in and change nothing about how anyone signs in.</p>
+<ol><li><p><strong>Ask for the link.</strong> An owner or admin presses &quot;Email me a link&quot;. The link works once and expires in 2 minutes: open it in the same browser, signed in.</p>
+<p>Done when: the card offers &quot;Add a passkey&quot;.</p></li><li><p><strong>Add the passkey.</strong> Give it a name if you like and press &quot;Add a passkey&quot;. Your device checks you (PIN, fingerprint or face). A person can hold up to 10 passkeys.</p>
+<p>Done when: the passkey is listed. It says &quot;Not yet confirmed by an owner: it can only authorize the minimum.&quot;</p></li><li><p><strong>Wait out the cooling period.</strong> A new passkey cannot authorize any sensitive grant for 72 hours by default (<code>GTMOS_STEPUP_COOLING_HOURS</code> on the instance). The owners and admins of the workspace are emailed.</p>
+<p>Done when: the cooling period has ended.</p></li><li><p><strong>Have an owner confirm it from a different session.</strong> The owner presses &quot;Confirm as owner from this session&quot;. An owner can confirm their own passkey from a second session, but that is only a second look: when the workspace has another owner, let that owner confirm it.</p>
+<p>Done when: the passkey says &quot;Confirmed by an owner.&quot;</p></li></ol>
+<p>To remove a passkey, press &quot;Remove&quot;, then &quot;Email me a link&quot;, then &quot;Remove with a passkey and the link&quot;. With a lost device, &quot;Request removal with the link alone&quot; completes after the cooling period, and the passkey can cancel it (&quot;Cancel the removal with this passkey&quot;).</p>
+<p>Passkeys need an email transport, and the console served over https (or from localhost) at the address in <code>PUBLIC_CONSOLE_URL</code>.</p>
 <h3 id="agents-never-approve">Agents never approve<a class="anchor" href="#agents-never-approve" aria-label="Link to this section"></a></h3>
 <p>An agent proposes and a person approves. Under both settings agents do not approve or run anything on their own. The one exception is a grant that the sole owner, signed in as a person, gives to one named agent (<code>approval.solo_grant.*</code>). Creating, widening, listing and revoking a grant are always a person's act, and a grant can be revoked at once. A default grant lasts 24 hours, allows 25 approvals, reaches risk tier T2 at most and has a spend cap of 0. Wider opt-ins exist (signing some definition kinds, approving promotions, reaching production, and a &quot;broad&quot; grant up to T3). They are separate choices the owner makes, and the audit view shows each use. Policy, safety, access and money settings stay with people.</p>
 <h2 id="if-something-goes-wrong">If something goes wrong<a class="anchor" href="#if-something-goes-wrong" aria-label="Link to this section"></a></h2>
@@ -126,8 +147,12 @@
         <li class="l2"><a href="#the-three-switches">The three switches</a></li>
         <li class="l3"><a href="#what-each-message-says">What each message says</a></li>
         <li class="l3"><a href="#two-layers-one-trap">Two layers, one trap</a></li>
+        <li class="l3"><a href="#reindex-under-dry-mode">Search reindexing under Dry Mode</a></li>
         <li class="l2"><a href="#go-live-in-order">Go live in order</a></li>
         <li class="l2"><a href="#who-approves">Who approves</a></li>
+        <li class="l3"><a href="#approver-seat">The Approver seat</a></li>
+        <li class="l3"><a href="#let-an-agent-edit-records">Let an agent edit records</a></li>
+        <li class="l2"><a href="#passkeys">Passkeys for sensitive grants</a></li>
         <li class="l3"><a href="#agents-never-approve">Agents never approve</a></li>
         <li class="l2"><a href="#if-something-goes-wrong">If something goes wrong</a></li>
       </ul>
@@ -140,7 +165,7 @@
     <div class="foot-brand">
       <p><b>GTM OS.</b> This site holds releases and documentation only.</p>
       
-      <p>Written for GTM OS 0.3.2. <a href="https://github.com/ay-automate/gtmos-releases">Source of this site on GitHub</a>. <a href="https://github.com/ay-automate/gtmos-releases/issues">Ask for help or report a problem</a>.</p>
+      <p>Written for GTM OS 0.3.3. <a href="https://github.com/ay-automate/gtmos-releases">Source of this site on GitHub</a>. <a href="https://github.com/ay-automate/gtmos-releases/issues">Ask for help or report a problem</a>.</p>
     </div>
     <nav aria-label="Footer">
       <ul class="foot-links"><li><a href="../start/index.html">Start</a></li><li><a href="../setup/index.html">Setup</a></li><li><a href="../operate/index.html">Operate</a></li><li><a href="../governance/index.html">Governance</a></li><li><a href="../engines/index.html">Engines</a></li><li><a href="../reference/index.html">Reference</a></li><li><a href="../help/index.html">Help</a></li><li><a href="../releases/index.html">Releases</a></li><li><a href="../videos/index.html">Videos</a></li></ul>

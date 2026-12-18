@@ -1,7 +1,7 @@
 # Run GTM OS for several clients
 
 > The agency track: one organization per client, members and roles, a second approver, delegations, promotion per client, and a sending domain per client.
-> Written for GTM OS 0.3.2. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/setup/agency.html
+> Written for GTM OS 0.3.3. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/setup/agency.html
 
 You run GTM OS for several clients. Follow [Set up GTM OS in order](https://ay-automate.github.io/gtmos-releases/setup/setup-in-order.html) once per client, and apply these rules.
 

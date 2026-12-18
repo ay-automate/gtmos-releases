@@ -1,7 +1,7 @@
 # Images and architectures
 
 > The GTM OS images for linux/amd64 and linux/arm64: what is published, how to check a tag's platforms, and upgrading on an arm64 host.
-> Written for GTM OS 0.3.2. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/operate/images-and-architectures.html
+> Written for GTM OS 0.3.3. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/operate/images-and-architectures.html
 
 From 0.3.2, the four GTM OS images (`gtmos-api`, `gtmos-worker`, `gtmos-mcp` and `gtmos-console`) are built for linux/amd64 and linux/arm64 and published as one multi-architecture tag each. A host with an Intel or AMD processor, or an Apple Silicon or Linux arm64 host, pulls the matching build from the same tag. 0.3.1 and older images are amd64 only.
 

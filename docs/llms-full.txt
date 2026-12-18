@@ -1,9 +1,9 @@
-# GTM OS documentation (GTM OS 0.3.2)
+# GTM OS documentation (GTM OS 0.3.3)
 
 # Start
 
 > Who GTM OS is for, what you need before you install it, what a first run costs, and the two ways in: the quick start, then Setup in order.
-> Written for GTM OS 0.3.2. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/start/
+> Written for GTM OS 0.3.3. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/start/
 
 GTM OS is a self-hosted go-to-market system. It is run by a GTM engineer: the person who connects the data, writes the rules (who to target, how to rank accounts, what may be sent) and runs the engines, usually with a coding agent such as Claude Code at their side. It runs on your own machine or server, for one person, a team, or an agency with several clients.
 
@@ -40,11 +40,11 @@ A new organization starts with organization Dry Mode on and every engine dry: en
 # Quick start
 
 > Install GTM OS, connect one AI model and looot, scan 10 accounts and verify your first signal, alone, in about 30 minutes.
-> Written for GTM OS 0.3.2. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/start/quickstart.html
+> Written for GTM OS 0.3.3. Updated 2026-12-18. Web page: https://ay-automate.github.io/gtmos-releases/start/quickstart.html
 
 This is the one-person path. At the end you have a running GTM OS, one AI model, the looot data provider, a first signal scan over 10 accounts and one signal you checked and verified yourself. Nothing is sent to anyone along the way: engines stay dry.
 
-Before you start, check [what you need](https://ay-automate.github.io/gtmos-releases/start/#what-you-need): Docker running, Node.js 22 or later, Claude Code, an AI model key or subscription, and a looot API key. Pages are written for 0.3.2. Where 0.3.1 behaves differently, a "From 0.3.2" box says so.
+Before you start, check [what you need](https://ay-automate.github.io/gtmos-releases/start/#what-you-need): Docker running, Node.js 22 or later, Claude Code, an AI model key or subscription, and a looot API key. Pages are written for 0.3.3, which is not released yet. Where 0.3.2 behaves differently, a "From 0.3.3" box says so, and a "From 0.3.2" box says what 0.3.1 does.
 
 ## 1. Install the CLI {#step-1-install-the-cli}
 
@@ -79,7 +79,7 @@ gtm setup ./my-gtm --org "Example Co" --email you@example.com
 
 Then create the agent key yourself in Settings > Developer (see [step 3 of Setup](https://ay-automate.github.io/gtmos-releases/setup/setup-in-order.html#step-3-create-the-agent-key)).
 
-**Done when:** you can sign in at `http://localhost:3000` with your email and the password saved as `GTMOS_OWNER_PASSWORD` in the instance `.env`, the first line of `gtm doctor` says `LIVE mode (GTMOS_LIVE=true)`, and `/mcp` in Claude Code shows the gtmos server connected.
+**Done when:** you can sign in at `http://localhost:3000` with your email and the owner password (see it in your own terminal with `gtm login --instance instance --as owner --reveal`, or `--instance ./my-gtm` after `gtm setup`; with CLI 0.3.2 it is `GTMOS_OWNER_PASSWORD` in the instance `.env`), the first line of `gtm doctor` says `LIVE mode (GTMOS_LIVE=true)`, and `/mcp` in Claude Code shows the gtmos server connected.
 
 **What goes wrong most:** Docker is not running, so the stack cannot start. Start Docker and run the same step again: it is safe to repeat. See [Could not run Docker](https://ay-automate.github.io/gtmos-releases/help/troubleshooting.html#could-not-run-docker). If Claude Code answers "No commands match /setup-gtmos", restart Claude Code in the folder: it loads new commands only at startup.
 
@@ -160,7 +160,7 @@ Your agent can list and summarize what waits ("List the signals waiting for revi
 # Setup
 
 > The order to set up a GTM OS organization at a glance: fourteen steps from the CLI to live engines, each with a check that says it is done.
-> Written for GTM OS 0.3.2. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/setup/
+> Written for GTM OS 0.3.3. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/setup/
 
 Set up an organization in this order. Each step builds on the one before it, and each has a "done when" check on [Set up GTM OS in order](https://ay-automate.github.io/gtmos-releases/setup/setup-in-order.html). Engines go live last, after everything they read is signed and promoted.
 
@@ -193,16 +193,27 @@ New to GTM OS? Do the [Quick start](https://ay-automate.github.io/gtmos-releases
 # Set up GTM OS in order
 
 > The fourteen setup steps in order, from the CLI to live engines: what to do in each, the check that says it is done, and what goes wrong most.
-> Written for GTM OS 0.3.2. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/setup/setup-in-order.html
+> Written for GTM OS 0.3.3. Updated 2026-12-18. Web page: https://ay-automate.github.io/gtmos-releases/setup/setup-in-order.html
 
 Do these steps in this order. Each one has three parts: **What to do** (in the console, with the `gtm` CLI, or by asking your coding agent over MCP), **Done when** (a check you can run), and **What goes wrong most** (with the Help entry that fixes it).
 
 Two rules hold in every step. Your agent never handles a secret: it sends you to the page that takes the key. And by default your agent proposes while a person approves, signs, and loosens a safety switch.
 
-Console paths read like Settings > Safety. Labels are in quotes. Pages are written for 0.3.2. A "From 0.3.2" box says what 0.3.1 does instead.
+Console paths read like Settings > Safety. Labels are in quotes. Pages are written for 0.3.3, which is not released yet. A "From 0.3.3" box says what 0.3.2 does instead, and a "From 0.3.2" box what 0.3.1 does instead.
 
 > [!CHANGED] From 0.3.2
 > Setup is one rail of eight items: Welcome, Connect your AI, Your company, Starting point, Connect your data, Your definitions, Rules and people, Build and launch. In 0.3.1 the rail reads AI model, Welcome, Connect your data, Your definitions, Rules and who approves what, The build, First motion and 90 days.
+
+## What still stands before your first draft {#setup-list}
+
+The Setup page lists, in order, everything between your workspace and its first dry-run draft, in the section "Before your first draft": the setup steps, what still holds the engines (Dry Mode, an engine's missing parts), approvals waiting, open asks and the first draft. Each item says who does it (for example "An owner or admin"), says "An agent may do this." or "A person does this.", and links to where it is done ("Open in Setup", "Open Safety", "Open Approvals", "Open Asks", "Open Outreach"). Optional parts, such as a LinkedIn sender, read "Optional, not needed for a first draft." and never count as blocking.
+
+The rail ("N of M done"), the launch panel, Mission Control's Today and its Next step card, and the sidebar Setup badge all count from this one list, so they agree, and the approval and ask counts match the Approvals and Asks pages. Something that could not be read shows as "Unknown", never as done or 0. Your agent reads the same list with `onboarding.setup_list`.
+
+Mission Control > Today opens with a Next step card that names the one thing to do next, with one button: "Continue setup", "Review approvals", "Review signals" or "Work today's touches". It shows only steps your seat may act on. With nothing left it says "Nothing is waiting for you."
+
+> [!CHANGED] From 0.3.3
+> On 0.3.2 the Setup rail, the launch panel and Mission Control count separately and can disagree, there is no Next step card, and agents have no `onboarding.setup_list`. Read Approvals and Asks themselves for the waiting counts.
 
 ## 1. Install and upgrade the CLI {#step-1-install-the-cli}
 
@@ -234,7 +245,7 @@ The CLI writes the compose file your instance runs with. Before you upgrade an i
 
 `gtm up` only starts the stack. `gtm setup` and `/setup-gtmos` do the rest for you.
 
-The instance `.env` holds the master key, the auth secret, the database passwords and the generated owner password (`GTMOS_OWNER_PASSWORD`). Keep it private and out of git, and keep a copy of `GTMOS_MASTER_KEY` apart from your backups.
+The instance `.env` holds the master key, the auth secret and the database passwords. From CLI 0.3.3 the generated owner password is not in it: it is kept in your OS keychain (or a sealed private file where there is none), and `gtm login --instance <dir> --as owner --reveal` shows it in your own terminal. CLI 0.3.2 saves it in `.env` as `GTMOS_OWNER_PASSWORD`. Keep `.env` private and out of git, and keep a copy of `GTMOS_MASTER_KEY` apart from your backups.
 
 **Done when:**
 
@@ -324,11 +335,14 @@ Revenue and funnel numbers depend on this map. A stage value with no mapping is 
 
 ## 7. Profile and ICP {#step-7-profile-and-icp}
 
-**What to do.** In Setup, fill "Your company". Then open "Your definitions" and press "Draft from my data". Open each card with "Review and edit", correct it and press "Approve". The card "ICP and the weights sheet" describes your ideal customer. Traits that cannot all be true at once (three industries, for example) share an "Alternatives group (optional)", so only the best one counts.
+**What to do.** In Setup, fill "Your company". No website yet? Use "No website yet? Describe your company" (on Setup > Your company while the website is empty, or on Research > Workspace profile): fill "What do you sell?", "Who do you sell to?" and "What problem do you solve?", optionally "Proof or results (optional)" and "Anything else (optional)", and press "Save description". The profile card then reads "Source: typed by" and your name, the build uses your description, and a later website refresh asks before it replaces it. Then open "Your definitions" and press "Draft from my data". Open each card with "Review and edit", correct it and press "Approve". The card "ICP and the weights sheet" describes your ideal customer. Traits that cannot all be true at once (three industries, for example) share an "Alternatives group (optional)", so only the best one counts.
 
 Ask your agent "Walk me through Setup" to have it draft each card with its evidence. It saves only what you confirm, and approving stays yours.
 
 **Done when:** the Setup rail marks "Your company" done and `onboarding.get` lists the ICP card as approved.
+
+> [!CHANGED] From 0.3.3
+> On 0.3.2 a company without a website cannot describe itself in text, and the build skips the profile step.
 
 **What goes wrong most:** an approved definition is not used yet, because engines read only signed versions in `prod`. That is step 13. See [My change is not used](https://ay-automate.github.io/gtmos-releases/help/troubleshooting.html#my-change-is-not-used).
 
@@ -443,7 +457,7 @@ Follow the track that fits you: [one person](https://ay-automate.github.io/gtmos
 # Run GTM OS as one person
 
 > The one-person track: approve your own changes, keep the safety switches, cap the spend, work in small batches, and when to let one agent approve.
-> Written for GTM OS 0.3.2. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/setup/one-person.html
+> Written for GTM OS 0.3.3. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/setup/one-person.html
 
 You run GTM OS alone. Follow [Set up GTM OS in order](https://ay-automate.github.io/gtmos-releases/setup/setup-in-order.html), and apply these five rules on the way.
 
@@ -498,7 +512,7 @@ Wider grants exist. Each is off by default and only the owner turns it on: signi
 # Run GTM OS for several clients
 
 > The agency track: one organization per client, members and roles, a second approver, delegations, promotion per client, and a sending domain per client.
-> Written for GTM OS 0.3.2. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/setup/agency.html
+> Written for GTM OS 0.3.3. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/setup/agency.html
 
 You run GTM OS for several clients. Follow [Set up GTM OS in order](https://ay-automate.github.io/gtmos-releases/setup/setup-in-order.html) once per client, and apply these rules.
 
@@ -544,18 +558,20 @@ If you promise a client exclusivity, set it in Settings > Exclusivity: the organ
 # Upgrade and roll back
 
 > Move an instance to a new GTM OS version: update the CLI first, rehearse, upgrade with --yes, and roll back by swapping images if it fails.
-> Written for GTM OS 0.3.2. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/operate/upgrade-and-rollback.html
+> Written for GTM OS 0.3.3. Updated 2026-12-18. Web page: https://ay-automate.github.io/gtmos-releases/operate/upgrade-and-rollback.html
 
-To move a GTM OS instance to 0.3.2, update the CLI first, then run `gtm upgrade`. The updater takes and checks a database backup before it changes anything, and a failed upgrade goes back by swapping the images. This page covers moving from 0.3.1 to 0.3.2 (from 0.3.0 the updater goes through 0.3.1 first).
+To move a GTM OS instance to 0.3.3, update the CLI first, take a backup with `gtm backup`, then run `gtm upgrade`. The updater takes and checks a database backup of its own before it changes anything, and a failed upgrade goes back by swapping the images. This page covers moving from 0.3.2 to 0.3.3. 0.3.3 is not released yet: the commands below name it so you can rehearse, but do not run the real upgrade until the release date is announced. From an older release, `gtm upgrade --check` shows the path the signed release list plans, and every hop is a full guarded upgrade; read "Before you upgrade" on the release page of each release you skip.
 
-An upgrade never removes or rewrites your data. Every migration in 0.3.2 is additive: new tables and columns, with their indexes and checks. The updater refuses any release whose migrations would drop, rename, retype, delete or overwrite data, and there is no override.
+An upgrade never removes or rewrites your data. 0.3.3 has 10 migrations, all additive: nullable or defaulted columns, one table for passkeys, one index, two widened checks that accept new values, and a trigger that writes the safety settings for new organizations. No existing row is changed or deleted, and nothing is backfilled. The updater refuses any release whose migrations would drop, rename, retype, delete or overwrite data, and there is no override.
 
 ## Before you start
 
 - Run every command from your instance folder (the one `gtm setup` or `gtm up` created), or add `--dir <path>`.
 - The automatic backup is a database dump only. It does not copy your Docker volume and it does not copy your env file. If you want a volume copy, take it yourself.
 - Keep the env file (`.env`) out of git. It holds `GTMOS_MASTER_KEY` and other secrets. A backup does not contain the master key, so store the key in your own password manager, apart from the backups.
-- Read "Before you upgrade" on the [0.3.2 release page](https://ay-automate.github.io/gtmos-releases/release-0.3.2.html). Two changes can break scripts: operations now refuse input keys they do not know, and enrichment runs over more than two records are background jobs that need a worker on 0.3.2.
+- Read the Upgrade part of the [0.3.3 release page](https://ay-automate.github.io/gtmos-releases/release-0.3.3.html). Plan the upgrade for a quiet time if you have a lot of paid lookup history: one new index, on stored paid lookup results, is built without CONCURRENTLY, so writes to that table wait while it builds.
+- If an organization is on the schema isolation tier, upgrade with `gtm upgrade`, not by pulling images and running `gtm up`. Its own database schema gets the new columns, checks and index from a step that only `gtm upgrade` runs, after the migrations.
+- From CLI 0.3.3 the owner password is no longer kept in `.env`. `gtm upgrade` (any run except `--dry-run`), `gtm up` and `gtm doctor` move it into the OS keychain, or a sealed private file where there is none. See [The owner password after the upgrade](#owner-password).
 
 ## Upgrade
 
@@ -588,7 +604,7 @@ An upgrade never removes or rewrites your data. Every migration in 0.3.2 is addi
 4. **Rehearse.** This prints every command the upgrade would run and changes nothing.
 
    ```bash
-   gtm upgrade --to 0.3.2 --dry-run
+   gtm upgrade --to 0.3.3 --dry-run
    ```
 
    Done when: it prints a plan with no refusal.
@@ -596,22 +612,45 @@ An upgrade never removes or rewrites your data. Every migration in 0.3.2 is addi
 5. **Upgrade.** `--yes` is required, because the upgrade migrates your live database.
 
    ```bash
-   gtm upgrade --to 0.3.2 --yes
+   gtm upgrade --to 0.3.3 --yes
    ```
 
-   Done when: the last line says the upgrade is OK and `gtm upgrade --check` shows 0.3.2.
+   Without `--yes` it prints the plan and stops: "Re-run with --yes, or --dry-run to preview."
 
-6. **Run the worker on 0.3.2.** The worker runs from the same images, so a normal upgrade already does this. Check that `docker compose ps` shows the worker running.
+   Done when: it prints `UPGRADE OK: 0.3.2 -> 0.3.3` with the path of the verified backup it kept, and `gtm upgrade --check` shows 0.3.3.
 
-   Done when: the worker is up and a bulk enrichment run returns a run id.
+6. **Work through the restart checklist.** From 0.3.3 `gtm upgrade` ends with it, and the console shows it once ("GTM OS is now 0.3.3. Check each service:"):
 
-What the updater does, in order: it reads the signed release list and checks its signature, plans the path, checks free disk (twice the database size plus 2 GB), pulls the images and checks each digest against the signed digest, refuses any migration that is not additive, stops the app services, takes a `pg_dump` backup and reads it back, restores that backup into a scratch database and compares it with your live data, writes the new version into `.env`, migrates, starts, and checks health. It keeps the newest five backups.
+   1. API: `gtm upgrade` restarted it; confirm `GET /health` reports the new version.
+   2. Worker: confirm it runs the new version (`gtm worker status`); jobs resume by themselves.
+   3. Console: reload the browser tab (hard refresh if the old page stays).
+   4. MCP: reconnect the MCP server in your agent client; you do not need to restart the agent itself.
+   5. Run `gtm doctor` and check that every line passes.
 
-From 0.3.0, the updater goes through 0.3.1 first and takes a backup at each hop. 0.3.1 to 0.3.2 is the path this release is made for; the route from 0.3.0 through 0.3.1 was not tested.
+   Done when: every item passes.
+
+7. **Refresh your projects.** In each project folder, run `gtm init --refresh` for the new skills and guides.
+
+   Done when: it finishes without an error.
+
+What the updater does, in order: it reads the signed release list and checks its signature, plans the path, checks free disk (twice the database size plus 2 GB), pulls the images and checks each digest against the signed digest, refuses any migration that is not additive, stops the app services, takes a `pg_dump` backup and reads it back, restores that backup into a scratch database and compares it with your live data, writes the new version into `.env`, migrates, brings the schema of each organization on the schema isolation tier to the same level, starts, and checks health. It keeps the newest five backups. From 0.3.3 the `.meta.json` next to its own backup records which master key the backup needs (never the key itself).
+
+0.3.2 to 0.3.3 is the path this release is made for.
+
+> [!CHANGED] From 0.3.3
+> When the update check in Settings > Updates finds a newer release, owners and admins who manage the instance see one console banner. It names the version and the commands in order (`npm i -g @gtmos/cli@latest`, then `gtm backup`, then `gtm upgrade --to <version>`) and links the release notes. It has no button that upgrades from the browser. The restart checklist is new too. On 0.3.2 there is no banner: update the CLI first on your own.
+
+## The owner password after the upgrade {#owner-password}
+
+From CLI 0.3.3 the owner password, and a team's approver password, are no longer kept in `.env`. The first `gtm upgrade` (or `gtm up`, or `gtm doctor`) with CLI 0.3.3 moves them: it copies `.env` to a private backup, writes the password into the OS keychain (the macOS Keychain, the Linux keyring through `secret-tool`, or on Windows a file that only your Windows account can open), or into a sealed private file in the gtm config folder where there is none, reads it back, and only then removes the line from `.env`. It prints where the password went.
+
+- To sign in to the console, see the password in your own terminal: `gtm login --instance <dir> --as owner --reveal`. It refuses when it does not run in a terminal or when an agent runs it.
+- The private `.env` backup is deleted after your first sign-in with the stored password (`gtm login --instance <dir>`), or at once with `gtm doctor --purge-env-backups`.
+- Stay on CLI 0.3.3 or newer. CLI 0.3.2 reads the password from `.env` only, so after the move its `gtm login --instance` cannot find it. A rollback to 0.3.2 does not bring the line back: the upgrade moves the password before it copies `.env`.
 
 ## If your instance is pinned
 
-If `.env` names an exact release, a plain `gtm upgrade` only re-pulls and re-checks that release. It ends with `RE-VERIFIED <version>, NOT UPGRADED`. Name the target with `--to 0.3.2`, or use `--channel stable` once the stable channel points at 0.3.2.
+If `.env` names an exact release, a plain `gtm upgrade` only re-pulls and re-checks that release. It ends with `RE-VERIFIED <version>, NOT UPGRADED`. Name the target with `--to 0.3.3`, or use `--channel stable` once the stable channel points at 0.3.3.
 
 ## Roll back
 
@@ -625,49 +664,53 @@ Done when: `gtm upgrade --check` shows the version you had before, and `docker c
 
 ### When an upgrade worked but you want the old release back
 
-1. **Let enrichment runs finish.** In 0.3.2 an enrichment run that is queued or running is stored without a finish time, and 0.3.1 or 0.3.0 cannot read it: after the rollback its enrichment run listing fails. Read the runs with `enrichment.list_runs` and wait until no run is `queued` or `running`. The check in the next step does not warn about this on 0.3.2. A run whose worker stopped can stay `queued` or `running` until the next run of that record type starts, which first marks it failed. So if a run's `updatedAt` is more than 20 minutes old, start a new run of that record type with the worker running, wait for it to finish, read the list again, then roll back. From 0.3.3 this is fixed.
-
-   Done when: no enrichment run is `queued` or `running`.
-
-   If you already rolled back and the enrichment run listing fails, open an issue at https://github.com/ay-automate/gtmos-releases/issues with the message you see and the output of `gtm upgrade --check`.
-
-2. **Check that you may go back.** This is read only.
+1. **Check that you may go back.** This is read only.
 
    ```bash
-   gtm upgrade --rollback-check 0.3.1
+   gtm upgrade --rollback-check 0.3.2
    ```
 
-   For 0.3.1 or 0.3.0 it answers that nothing blocks the rollback, because both know every connection type and approval event that 0.3.2 can hold. It does not check enrichment runs (step 1). If it refuses, it prints the exact fix. Nothing changes.
+   For 0.3.2 it answers "0.3.2 knows every connection type, approval history event and enrichment run state in this release: nothing blocks a rollback." If it refuses, it prints the exact fix. Nothing changes.
 
    Done when: it exits with code 0.
 
-3. **Swap the images back.**
+2. **Swap the images back.**
 
    ```bash
-   gtm upgrade --rollback 0.3.1 --yes
+   gtm upgrade --rollback 0.3.2 --yes
    ```
 
-   It runs the check again, stops the app services, restores the `.env` and compose copies that the upgrade kept, starts the old images and waits for the API to answer. It lists, by name only, any `.env` key whose value changed since the upgrade. If a secret key is among them it refuses unless you add `--force`.
+   It runs the check again, stops the app services, restores the `.env` and compose copies that the upgrade kept, starts the old images and waits for the API to answer. The newer files are kept as `.env.pre-rollback-<stamp>` and `docker-compose.yml.pre-rollback-<stamp>`. It lists, by name only, any `.env` key whose value changed since the upgrade. If a secret key is among them it refuses unless you add `--force`, which accepts only that.
 
-   Done when: it says "rolled back" and `gtm upgrade --check` shows 0.3.1 (or 0.3.0).
+   Done when: it says "rolled back to 0.3.2" and `gtm upgrade --check` shows 0.3.2.
 
-Restoring a backup with `gtm restore <file>` is the last resort for damaged data, not part of a rollback. See [Backup and restore](https://ay-automate.github.io/gtmos-releases/operate/backup-and-restore.html). On 0.3.2, restore the backup the upgrade took (`gtmos-pre-upgrade-<stamp>.dump`) without `--yes`: with `--yes` it is refused with exit code 3 and nothing changes. From 0.3.3 this is fixed.
+3. **Keep CLI 0.3.3 for signing in.** The owner password stays where CLI 0.3.3 moved it, and CLI 0.3.2 looks for it in `.env` only. See [The owner password after the upgrade](#owner-password).
+
+   Done when: `gtm login --instance <dir>` signs you in.
+
+Going back further, to a release from 0.2.5 to 0.3.1: from 0.3.3, `--rollback-check` and `--rollback` refuse while an enrichment run is queued or running, because those releases cannot read a run that has not finished and their enrichment run list would fail. The refusal lists the runs, has no override, and prints the statement that closes a run whose worker stopped. See [Rollback refused: an enrichment run is still queued or running](https://ay-automate.github.io/gtmos-releases/help/troubleshooting.html#rollback-refused-enrichment-run).
+
+> [!CHANGED] From 0.3.3
+> On 0.3.2 the rollback check does not look at enrichment runs. Before you roll back from 0.3.2 to 0.3.1 or 0.3.0, read the runs with `enrichment.list_runs` and wait until no run is `queued` or `running`. A run whose worker stopped can stay `queued` or `running` until the next run of that record type starts, which first marks it failed. So if a run's `updatedAt` is more than 20 minutes old, start a new run of that record type with the worker running, wait for it to finish, read the list again, then roll back. If you already rolled back and the enrichment run listing fails, open an issue at https://github.com/ay-automate/gtmos-releases/issues with the message you see and the output of `gtm upgrade --check`.
+
+Restoring a backup with `gtm restore <file>` is the last resort for damaged data, not part of a rollback. See [Backup and restore](https://ay-automate.github.io/gtmos-releases/operate/backup-and-restore.html). From 0.3.3 the backup the upgrade took (`gtmos-pre-upgrade-<stamp>.dump`) restores with `--yes` when the master key matches. On 0.3.2, restore that file without `--yes`: with `--yes` it is refused with exit code 3 and nothing changes.
 
 ## If something goes wrong
 
 - **"needs gtm CLI ... or newer".** Run the `npm i -g` line it prints, then run the upgrade again.
 - **The upgrade refused before changing anything.** Read the message. It names the failed check: signature, path rule, CLI too old, disk space, or a migration that is not additive.
 - **"re-run with --yes".** You ran the real upgrade without `--yes`. Run `--dry-run` first, then add `--yes`.
-- **The rollback check refuses.** Follow the fix it prints. Do not skip the check.
+- **The rollback check refuses.** Follow the fix it prints. Do not skip the check. For an unfinished enrichment run, see [Rollback refused](https://ay-automate.github.io/gtmos-releases/help/troubleshooting.html#rollback-refused-enrichment-run).
 - **The old images are gone.** A rollback pulls the previous images again and checks their signed digests. If you removed them and the registry no longer serves them, it cannot work. Do not remove old images until you are sure.
-- **You need data back from before the upgrade.** Use `gtm restore` with a backup file. It renames the live database and keeps it. It never overwrites it.
+- **You need data back from before the upgrade.** Use `gtm restore` with a backup file. It renames the live database and keeps it. It never overwrites it. A failed upgrade names the verified backup and the exact `gtm restore` command at its end.
+- **`gtm login --instance` says the `.env` has no `GTMOS_OWNER_PASSWORD`.** That is CLI 0.3.2 after CLI 0.3.3 moved the password. Update the CLI (`npm i -g @gtmos/cli@latest`).
 
 ---
 
 # Back up and restore
 
 > Take a verified backup with gtm backup, keep the master key apart, and restore with gtm restore without ever writing over the live database.
-> Written for GTM OS 0.3.2. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/operate/backup-and-restore.html
+> Written for GTM OS 0.3.3. Updated 2026-12-18. Web page: https://ay-automate.github.io/gtmos-releases/operate/backup-and-restore.html
 
 `gtm backup` takes a verified copy of the whole GTM OS database, every organization included, into the `backups` folder of your instance. `gtm restore <file>` puts a backup back without ever writing over the live database. Both commands are in the CLI from 0.3.2 and need an installed instance (a folder created by `gtm setup` or `gtm up`). There is no restore for a single organization.
 
@@ -683,7 +726,7 @@ From 0.3.2. The CLI 0.3.1 and older have no `gtm backup` or `gtm restore`. On th
 - It never holds your master key (`GTMOS_MASTER_KEY`), the role passwords or the Postgres password. Your stored connection credentials are in it, sealed with the master key. Keep the key apart from the backup: without it a restore brings your data back but not your connections.
 - It is not encrypted and it holds personal data. Keep the `backups` folder private (files are written readable by you only on Linux and macOS) and move copies off the machine.
 - It is taken while the apps run, so it is consistent as of one moment. It is not point-in-time recovery. Schedule `gtm backup` yourself (cron or Task Scheduler) and copy the files off the host.
-- `gtm upgrade` also takes its own `gtmos-pre-upgrade-<stamp>.dump` before every update and keeps the newest five. You can restore it the same way, but on 0.3.2 without `--yes`: its `.meta.json` lacks the master key details, so `gtm restore <file> --yes` is refused with exit code 3 and changes nothing. From 0.3.3 this is fixed.
+- `gtm upgrade` also takes its own `gtmos-pre-upgrade-<stamp>.dump` before every update and keeps the newest five. From 0.3.3 its `.meta.json` records which master key it needs, like a `gtm backup` file, so you restore it the same way, also with `--yes`. A pre-upgrade backup taken by `gtm upgrade` 0.3.2 or earlier records no key: `gtm restore` warns and goes on, and if the key check after the restore fails, your previous database is put back.
 
 Keep `GTMOS_MASTER_KEY` apart from the backups, in your own password manager. Without it a restore brings back all your data, but every stored credential (connections, OAuth tokens, single sign-on) is unreadable.
 
@@ -740,11 +783,11 @@ Keep `GTMOS_MASTER_KEY` apart from the backups, in your own password manager. Wi
    What it does, in order:
 
    - Before it touches anything it checks that the file is readable and that the roles exist. If the master key in `.env` differs from the one recorded in the `.meta.json`, an unattended `--yes` restore is refused with exit code 3. Interactively you see a warning first.
-   - If there is no readable `.meta.json` next to the file, there is nothing to compare: it warns and goes on, also with `--yes`. On 0.3.2, restore such a file without `--yes`, and confirm only when you are sure of the key. If the key then does not open the restored data, it exits with code 3 and the restored data stays in place; your previous database is kept as `gtmos_before_restore_<stamp>` but not put back for you. From 0.3.3 it is put back.
+   - If nothing recorded the key (no readable `.meta.json` next to the file, or a pre-upgrade backup of `gtm upgrade` 0.3.2 or earlier), there is nothing to compare: it warns and goes on, also with `--yes`, and checks the key after the restore (see the last step below).
    - It stops `api`, `worker`, `mcp` and `console`.
    - It never restores over the live database. The live `gtmos` is renamed to `gtmos_before_restore_<stamp>` and kept. A new empty `gtmos` is created and the backup is restored into it by section.
    - If any step fails, the new database is dropped, the old one is renamed back and the apps are started again. Your data is as it was.
-   - On success it checks that the master key opens the restored data keys (exit code 3 if not).
+   - When the data is restored it checks that the master key opens the restored data keys. If it does not (`KEY CHECK FAILED`) and nothing recorded the key, the restore is not kept: the new database is dropped, your previous database is back, the apps start again, and it exits with code 3 ("The backup could not be read with this instance's master key"). When the `.meta.json` recorded the key, or you passed `--force-key-mismatch`, the restored data stays, your previous database is kept as `gtmos_before_restore_<stamp>`, and it exits with code 3.
 
    Done when: it prints how to start the apps again and exits with code 0.
 
@@ -765,11 +808,15 @@ Keep `GTMOS_MASTER_KEY` apart from the backups, in your own password manager. Wi
 - No organization-scoped restore. `gtm org export` writes one organization's data and config, but nothing loads that bundle back. To recover one organization, restore a backup into a scratch instance and copy what you need.
 - No point-in-time recovery and no encryption by GTM OS. Use an encrypted disk, or encrypt the copies you ship off the host.
 
+> [!CHANGED] From 0.3.3
+> A restore whose key could not be checked first is put back when the key check after it fails, and the pre-upgrade backup of `gtm upgrade` records its key. On 0.3.2 the restored data stays in place after a failed key check, and `gtm restore --yes` refuses the pre-upgrade backup: restore such files without `--yes`, and confirm only when you are sure of the key.
+
 ## If something goes wrong
 
 - **"already exists; a backup never overwrites another one".** Pick a new `--out` path or remove the old file on purpose.
 - **"pg_dump failed ... Is the postgres service running".** Start it with `docker compose up -d postgres`, then run the backup again. The partial file was removed.
 - **"the backup is not readable".** The file was kept as `<file>.unverified` and is not a backup. Take a new one.
+- **"KEY CHECK FAILED".** The master key in `.env` cannot open the restored data. See [KEY CHECK FAILED after a restore](https://ay-automate.github.io/gtmos-releases/help/troubleshooting.html#restore-key-check-failed).
 - **"refusing an unattended (--yes) restore with a mismatched master key".** Nothing was changed. Put the `GTMOS_MASTER_KEY` the backup was made with into `.env`, or add `--force-key-mismatch` if you accept losing stored credentials.
 - **"could not rename ... something still holds it open".** Nothing was changed. Stop whatever is connected to the database and try again.
 - **A step failed part way.** The command puts the previous database back and starts the apps again. Read its message, then run `gtm doctor`.
@@ -780,7 +827,7 @@ Keep `GTMOS_MASTER_KEY` apart from the backups, in your own password manager. Wi
 # Run built-in agents on your model subscription
 
 > Run the built-in GTM OS agents on a Claude or Codex subscription with gtm runner instead of an API key: setup, caps, cost and honest limits.
-> Written for GTM OS 0.3.2. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/operate/subscription-runner.html
+> Written for GTM OS 0.3.3. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/operate/subscription-runner.html
 
 From 0.3.2, the built-in agents of GTM OS (insights, the setup assistant, chat and the agent loop) can run on a Claude or Codex subscription you already pay for, with no API key. A small program, `gtm runner`, runs on your own computer, takes each model request from GTM OS, passes it to the vendor CLI as text and sends the answer back. Without this, those agents need an API key for a model provider.
 
@@ -876,7 +923,7 @@ Run it as your own user, never as root or SYSTEM, because the CLI's sign-in belo
 # Images and architectures
 
 > The GTM OS images for linux/amd64 and linux/arm64: what is published, how to check a tag's platforms, and upgrading on an arm64 host.
-> Written for GTM OS 0.3.2. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/operate/images-and-architectures.html
+> Written for GTM OS 0.3.3. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/operate/images-and-architectures.html
 
 From 0.3.2, the four GTM OS images (`gtmos-api`, `gtmos-worker`, `gtmos-mcp` and `gtmos-console`) are built for linux/amd64 and linux/arm64 and published as one multi-architecture tag each. A host with an Intel or AMD processor, or an Apple Silicon or Linux arm64 host, pulls the matching build from the same tag. 0.3.1 and older images are amd64 only.
 
@@ -934,8 +981,8 @@ Before a release is cut, a check (`release:verify --multiarch`) must pass for ev
 
 # Dry Mode and approvals
 
-> The three Dry Mode switches, who can flip each one and what you see when it holds something, plus who approves changes on a team or alone.
-> Written for GTM OS 0.3.2. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/governance/dry-mode-and-approvals.html
+> The three Dry Mode switches and who can flip each one, who approves changes on a team or alone, the Approver seat, and passkeys for sensitive grants.
+> Written for GTM OS 0.3.3. Updated 2026-12-18. Web page: https://ay-automate.github.io/gtmos-releases/governance/dry-mode-and-approvals.html
 
 GTM OS holds anything that leaves your organization behind switches that only people can loosen, and it needs a person to approve each change. There are three Dry Mode switches (the organization switch, one per engine, and the AI hold), and one approval setting that says whether a second person must approve. This page lists each switch, where it lives, who can flip it and what you see when it holds something.
 
@@ -972,6 +1019,13 @@ Turning organization Dry Mode off does not set an engine live. The console says 
 
 When you turn the organization switch off, the console offers "Also set the N dry engines live (each stays under your approval rules)". Launching from Setup (`onboarding.launch`) is also a person's act.
 
+### Search reindexing under Dry Mode {#reindex-under-dry-mode}
+
+From 0.3.3, organization Dry Mode also holds search reindexing, so no embedding provider is called and no embedding spend happens while it is on. Settings > Search index shows what is held. "Reindex now" pressed while Dry Mode is on is held too. Turning Dry Mode off spends nothing by itself: an owner or admin then presses "Reindex now" in Settings > Search index (`search.reindex_now`) to do the held work, and the spend happens then. A definition change in dev or staging no longer queues organization-wide reindex jobs.
+
+> [!CHANGED] From 0.3.3
+> On 0.3.2 embeddings and search indexing are outside the Dry Mode hold, so a reindex can spend while Dry Mode is on.
+
 ## Go live in order
 
 1. **Make sure approvals are set up for you.** See "Who approves" below.
@@ -1001,6 +1055,56 @@ Only an owner or admin signed in as a person can change this setting (`org.appro
 
 One person path: choose "I can approve my own changes", then sign, promote and approve your own proposals. Dry Mode, engine modes, the AI hold, guardrails, launch, spend through `capability.*` and credentials stay a person's decision even then.
 
+Approving a change does not run it. An approved message or Slack post goes out when someone runs it, with the "Run it now" button. Under "A second person must approve", a different owner or admin approves, and the approver or any other member runs the change, never its proposer. Under "I can approve my own changes", an owner or admin signed in as themselves approves and runs their own changes and their own agents' changes. Who approves is unchanged from 0.3.2; from 0.3.3 the console and the help say it exactly.
+
+When only one person in the organization is an owner or admin and "A second person must approve" is set, Approvals, Needs a human and each approval show a notice: "Only one person here can approve changes, and a second person must approve each one, so that person's own changes and their agents' changes cannot be approved. Invite a second owner or admin, or turn on "I can approve my own changes" in Settings > Safety." Its "Open the setting" link opens the setting. `gtm member add` adds a member by default; add `--role admin` for someone who can approve.
+
+### The Approver seat {#approver-seat}
+
+From 0.3.3 an organization can give a seat to the person whose name is on outbound messages and who decides whether a waiting message goes out.
+
+- **Give the seat.** In Settings > Members, invite someone with the role "approver", or change a member's role to it. Only the console does this: `gtm member add` takes `member` or `admin`.
+- **Where an approver works.** Review shows the waiting messages one at a time: "Approve" (A), "Edit" (E) to change the text, then "Save and approve", "Reject" (R) with a reason the sender sees, and "Skip" (S or the right arrow). "Your decisions" lists their own past decisions. Any other page says it is not part of the seat.
+- **What an approver cannot do.** An approver decides waiting messages and nothing else: no sending, running, undoing, settings, members, keys or record search. They never approve a message they proposed. The seat works only for a person signed in as themselves, never an agent, an API key or a connected app.
+- **Dry Mode.** While Dry Mode is on, approving records the decision and sends nothing. An approved message is sent only when someone runs it.
+
+### Let an agent edit records {#let-an-agent-edit-records}
+
+From 0.3.3 an owner or admin can give one agent a standing yes for edits to accounts and contacts, in Settings > Safety, on the card "Let an agent edit records". Edits inside the limits apply at once and nobody is asked; anything else still waits for approval.
+
+- Pick the "Agent", the "Records it may edit" (accounts, contacts or both), the fields, and whether it edits one record at a time or several in one call.
+- Set the limits: "Records per call (at most 25)", "Records in total (at most 500)" and "Days it lasts (at most 7)", with an optional label that Approvals shows. Then press "Grant permission".
+- Picking a custom field shows a warning, because it can change later message text and what a play picks. The permission never approves a send: sends follow your approval policy.
+- It never covers names, emails, consent, owner, deals, deletes or sending. Identity fields, links, creating, archiving, restoring and importing records still wait for a person.
+- "Current permissions" lists each grant with its usage and a "Revoke" button. After a revoke the agent's next edit waits for a person; edits already applied stay.
+- Approvals names the grant: "Approved by the envelope <label>, granted by <person>".
+
+Permissions granted before 0.3.3 cover no record edit. An edit under the permission counts against its record limit even when it fails or is still waiting.
+
+## Passkeys for sensitive grants {#passkeys}
+
+From 0.3.3, Settings > Security has a "Passkeys" card next to the authenticator app. A passkey is the only factor that can unlock grant scopes wider than the minimum, and only once an owner confirms it from a different session. An authenticator code stays limited to the minimum. Passkeys are opt-in: they are never asked at sign-in and change nothing about how anyone signs in.
+
+1. **Ask for the link.** An owner or admin presses "Email me a link". The link works once and expires in 2 minutes: open it in the same browser, signed in.
+
+   Done when: the card offers "Add a passkey".
+
+2. **Add the passkey.** Give it a name if you like and press "Add a passkey". Your device checks you (PIN, fingerprint or face). A person can hold up to 10 passkeys.
+
+   Done when: the passkey is listed. It says "Not yet confirmed by an owner: it can only authorize the minimum."
+
+3. **Wait out the cooling period.** A new passkey cannot authorize any sensitive grant for 72 hours by default (`GTMOS_STEPUP_COOLING_HOURS` on the instance). The owners and admins of the workspace are emailed.
+
+   Done when: the cooling period has ended.
+
+4. **Have an owner confirm it from a different session.** The owner presses "Confirm as owner from this session". An owner can confirm their own passkey from a second session, but that is only a second look: when the workspace has another owner, let that owner confirm it.
+
+   Done when: the passkey says "Confirmed by an owner."
+
+To remove a passkey, press "Remove", then "Email me a link", then "Remove with a passkey and the link". With a lost device, "Request removal with the link alone" completes after the cooling period, and the passkey can cancel it ("Cancel the removal with this passkey").
+
+Passkeys need an email transport, and the console served over https (or from localhost) at the address in `PUBLIC_CONSOLE_URL`.
+
 ### Agents never approve
 
 An agent proposes and a person approves. Under both settings agents do not approve or run anything on their own. The one exception is a grant that the sole owner, signed in as a person, gives to one named agent (`approval.solo_grant.*`). Creating, widening, listing and revoking a grant are always a person's act, and a grant can be revoked at once. A default grant lasts 24 hours, allows 25 approvals, reaches risk tier T2 at most and has a spend cap of 0. Wider opt-ins exist (signing some definition kinds, approving promotions, reaching production, and a "broad" grant up to T3). They are separate choices the owner makes, and the audit view shows each use. Policy, safety, access and money settings stay with people.
@@ -1019,7 +1123,7 @@ An agent proposes and a person approves. Under both settings agents do not appro
 # Signals
 
 > The Signals engine: record and scan buying signals, verify or dispute them in Review, and see why unverified signals do not count in scores.
-> Written for GTM OS 0.3.2. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/engines/signals.html
+> Written for GTM OS 0.3.3. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/engines/signals.html
 
 Signals is the engine that collects buying and risk signals about your accounts (funding, hiring, a new executive, news) and lets a person decide which ones are real. A signal that nobody has verified is held back: under the Strict gate it does not count in scores and no seller or outreach draft sees it. From 0.3.2, Signals is its own engine in the console, first in the Engines list, with its own page and dock.
 
@@ -1125,7 +1229,7 @@ There is no CLI command to verify, and an MCP agent cannot verify. Verify in the
 # Qualification
 
 > The Qualification engine scores accounts from ICP fit and signals, shows why in Why this score, and scores only prospects and customers.
-> Written for GTM OS 0.3.2. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/engines/qualification.html
+> Written for GTM OS 0.3.3. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/engines/qualification.html
 
 Qualification is the engine that scores your accounts. It combines how well an account fits your ideal customer profile (ICP) with the signals about it, gives a score from 0 to 100, places the account in a band (Hot, Warm or Cold) and shows the reasons. In 0.3.2 the console shows this engine as Qualification. It used to be shown as Score.
 
@@ -1238,11 +1342,11 @@ From 0.3.2, signals age from the day the event happened, not the day it was reco
 # Outreach draft quality
 
 > How every outreach draft is checked against the send-ready rubric, what blocks a send, what is only advice, and what the check cannot catch.
-> Written for GTM OS 0.3.2. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/engines/outreach-draft-quality.html
+> Written for GTM OS 0.3.3. Updated 2026-12-18. Web page: https://ay-automate.github.io/gtmos-releases/engines/outreach-draft-quality.html
 
 From 0.3.2, every outreach draft is checked against a send-ready rubric when it is written and again when its send is proposed. Text that is misleading, fake or embarrassing blocks the send with a named reason until a person edits it. Everything else is advice that is shown and never blocks. The check never sends anything and never calls an AI model.
 
-The check is a best-effort text lint, not a legal review and not a guarantee that a draft is true. Every send still needs a person, Dry Mode still holds sends, and the lane gate and brand safety still run at send time.
+The check is a best-effort text lint, not a legal review and not a guarantee that a draft is true. Every send still follows your approval policy, Dry Mode still holds sends, and the lane gate and brand safety still run at send time.
 
 ## Where the check runs
 
@@ -1276,6 +1380,22 @@ The check is a best-effort text lint, not a legal review and not a guarantee tha
 ### Outcome promises
 
 `outcome_promise` blocks wording that promises a result, in English, French and Dutch ("we guarantee", "garantissons", "garanderen", "we will make you #1", "will double your pipeline", "page one in 30 days"). A promise word that is honestly negated passes, for example "No guarantee this fits" or "I can't guarantee anything". The negation rule is strict: it counts only when the negation directly governs the word. "Not only X but we guarantee Y" and "We guarantee nothing but results" still block.
+
+From 0.3.3 the check also blocks the promise forms "Il promet la premiere page" and "Wij beloven de eerste plaats", and passes the honest sentences "Nothing is guaranteed", "Nous ne pouvons pas garantir de resultats" and "Wij garanderen niet dat het werkt".
+
+> [!CHANGED] From 0.3.3
+> On 0.3.2 those two French and Dutch promise forms pass, and those three honest sentences are blocked as `outcome_promise`: edit the sentence before you approve.
+
+### Merge fields
+
+A step can merge the built-in fields firstName, lastName, fullName, company and title, each in double braces, and, from 0.3.3, your own custom fields: `{{custom.<field>}}` for a contact field and `{{account.custom.<field>}}` for the contact's company. Give a default after a bar, for example `{{firstName|there}}`. The Steps editor lists the fields you can insert, and its Preview shows the rendered text.
+
+- A field the workspace has not defined is refused before the step is saved: "there is no custom field ... create it first (Settings > Fields), or use a field that exists".
+- A contact with no value and no default is held with a plain reason ("the contact has no value for the custom field ..."), never sent with a gap or a raw token.
+- Merge values are flattened and cut by characters, so an emoji is never cut in half.
+
+> [!CHANGED] From 0.3.3
+> On 0.3.2 custom fields are not merge fields: write the value into the step yourself.
 
 ### Other limits that block
 
@@ -1328,13 +1448,13 @@ Text rules cannot see a fact that is simply wrong (a person or funding round tha
 # GTM OS user guide
 
 > Run GTM OS day to day: set it up, connect your tools, use each engine, approve what goes out, upgrade, back up and fix common errors.
-> Written for GTM OS 0.3.2. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/user-guide.html
+> Written for GTM OS 0.3.3. Updated 2026-12-18. Web page: https://ay-automate.github.io/gtmos-releases/user-guide.html
 
 ## Run your go-to-market on GTM OS {#intro}
 
 GTM OS is a governed system for your revenue team: a CRM, engines in the console (Signals, Qualification, Outreach, Performance Ads, SEO & GEO, Enrichment, Merges, Plays and Routing) and a research agent. Your coding agent builds and runs it. By default, a person approves anything that touches a customer or goes live, and every factual claim in what you send is checked against proof you approved.
 
-This guide is written for GTM OS 0.3.2 (CLI `@gtmos/cli` 0.3.2). Where behaviour changed in 0.3.2, a "From 0.3.2" note says what 0.3.1 does instead. Console paths are written as **Group > Page**, and every page lives under `/org/<orgId>/`.
+This guide is written for GTM OS 0.3.3 (CLI `@gtmos/cli` 0.3.3). Where behaviour changed in 0.3.3, a "From 0.3.3" note says what 0.3.2 does instead, and a "From 0.3.2" note what 0.3.1 does. Console paths are written as **Group > Page**, and every page lives under `/org/<orgId>/`.
 
 Building or customizing GTM OS by prompting Claude? The [engineer guide](https://ay-automate.github.io/gtmos-releases/gtm-engineer-guide.html) goes deeper, with recipes for every engine. The [product documentation](https://ay-automate.github.io/gtmos-releases/product-documentation.html) describes each part of the system.
 
@@ -1415,18 +1535,21 @@ Claude checks the prerequisites, then asks you **one grouped question**:
 | Phase | Claude does | You do |
 |---|---|---|
 | Install | Runs `gtm setup instance ... --solo --no-harness` into `./instance` (for a team, `--team --approver-email <approver>` instead of `--solo`). It takes a few minutes and is safe to run again. | Nothing. |
-| Passwords | Tells you your password is in `instance/.env` as `GTMOS_OWNER_PASSWORD` (for a team, the approver's is `GTMOS_APPROVER_PASSWORD`). Never prints them. | For a team, give the approver password to the approver privately. |
-| Agent key | Signs in with `gtm login --instance instance` (it reads the password from the folder and never prints it), mints its own agent key (preset Full GTM engineer), runs `gtm init --url ... --key ...` and `gtm doctor`. | Set `GTMOS_AGENT_TOKEN` in your environment and restart Claude (see [Connect Claude Code](#agent)). Then run `/mcp`: **gtmos** shows connected. |
+| Passwords | Tells you your password is not in `instance/.env`: `gtm setup` kept it in your OS keychain (or a sealed private file where there is none). Never prints them. | See it in your own terminal with `gtm login --instance instance --as owner --reveal`. For a team, run `gtm login --instance instance --as approver --reveal-once` (it shows the approver password once) and give it to the approver privately. |
+| Agent key | Signs in with `gtm login --instance instance` (it reads the stored password and never prints it), mints its own agent key (preset Full GTM engineer), runs `gtm init --url ... --key ...` and `gtm doctor`. | Set `GTMOS_AGENT_TOKEN` in your environment and restart Claude (see [Connect Claude Code](#agent)). Then run `/mcp`: **gtmos** shows connected. |
 | Connections | Sends you a one-time link for each key you have (it never takes a key pasted in chat), tests the connections, links your integrations account, connects your apps, sets the CRM of record and the Search Console property. | Steps 5 and 6 below. |
 | Sending domain | Prints the SPF, DKIM and DMARC records and checks them with `nslookup`. | Add the records at your DNS host. |
+
+> [!CHANGED] From 0.3.3
+> With CLI 0.3.2, `gtm setup` saves the passwords in `instance/.env` as `GTMOS_OWNER_PASSWORD` and `GTMOS_APPROVER_PASSWORD`.
 
 ### 5. Sign in to the console {#qs-5}
 
 A person does this step.
 
 1. Open the console URL Claude printed (default `http://localhost:3000`). Type `localhost`, not `127.0.0.1`: the sign-in cookie is set for `localhost`.
-2. Sign in as the **owner** with `GTMOS_OWNER_PASSWORD`.
-3. Team only: open a **second browser profile** (or a private window) and sign in as the **approver** with `GTMOS_APPROVER_PASSWORD`. Keep both windows open.
+2. Sign in as the **owner** with the owner password (`gtm login --instance instance --as owner --reveal` shows it in your own terminal).
+3. Team only: open a **second browser profile** (or a private window) and sign in as the **approver** with the approver password. Keep both windows open.
 
 You should see Mission Control (the home page). An approver also sees **Settings**, because the approver is an admin.
 
@@ -1495,7 +1618,7 @@ You get one line per check marked GO, NO-GO or N-A with its evidence, then one o
 
 Goal: install an instance and connect an agent workspace without `/setup-gtmos`. Commands are bash. In PowerShell use `$env:NAME = "value"` instead of `export`.
 
-1. Install the instance into its own folder. Passwords are generated into its `.env`. Just you:
+1. Install the instance into its own folder. Passwords are generated and kept in your OS keychain (or a sealed private file where there is none), not in its `.env` (CLI 0.3.2 writes them into `.env`). Just you:
 
    ```bash
    gtm setup gtm-instance --org "Example Co" --email you@example.com
@@ -1509,7 +1632,7 @@ Goal: install an instance and connect an agent workspace without `/setup-gtmos`.
    gtm login --instance gtm-instance --email you@example.com --console-url http://localhost:3000
    ```
 
-   `--instance` reads the owner password from that folder's `.env` and never prints it. Run the `export GTMOS_TOKEN=...` line it prints.
+   `--instance` reads the owner password where `gtm setup` kept it and never prints it. Run the `export GTMOS_TOKEN=...` line it prints.
 3. Create the agent key (shown once):
 
    ```bash
@@ -1527,6 +1650,18 @@ Goal: install an instance and connect an agent workspace without `/setup-gtmos`.
 
 `gtm doctor` prints one line per provider (LIVE, UNVERIF, FAILED, FIXTURE or MISSING) with the remediation for each.
 
+### What changed in 0.3.3 {#whats-new-033}
+
+- **One Setup list** of everything between your workspace and its first dry-run draft, with who does each item, and a **Next step** card on Mission Control > Today. A company without a website can describe itself in text. See [Setup](#wizard).
+- **Sequences mix email and LinkedIn steps,** with one sending lane per channel. A held step shows on the Members tab and the contact timeline with the fix. Custom fields work as merge fields. See [Outreach](#e-outreach).
+- **Unipile v2** works next to v1, and the Unipile card helps move LinkedIn accounts from v1 to v2. Accept the LinkedIn risk on the Unipile card, in Settings > Safety or in Outreach > Sending lanes. See [LinkedIn through Unipile](#linkedin).
+- **The Approver seat,** for the person whose name is on outbound messages, and a standing yes for one agent's record edits. See [Approvals](#approvals).
+- **Passkeys** for sensitive grants, in Settings > Security. See [Security defaults](#security).
+- **Paid lookups are not paid twice:** a repeat with the same idempotency key replays the first answer for 30 days. Long enrichment refreshes and step runs can run as background jobs. See [Enrichment](#e-enrich).
+- **Dry Mode holds search reindexing,** so no embedding spend happens while it is on. See [Dry Mode](#dry-mode).
+- **Safer upgrades:** the console banner names the commands in order, the upgrade ends with a restart checklist, the owner password leaves `.env`, and `gtm restore` puts your previous database back when the key check fails. See [Moving to 0.3.3 from 0.3.2](#upgrade-033).
+
+Full notes: [GTM OS 0.3.3](https://ay-automate.github.io/gtmos-releases/release-0.3.3.html). 0.3.3 is not released yet.
 ### What changed in 0.3.2 {#whats-new-032}
 
 - **Engines.** [Signals](#e-hot) is its own engine, first in Engines. The Score engine is shown as [Qualification](#e-score). Outreach, SEO & GEO, Enrichment, Routing, Plays and Performance Ads are Today and Results pages with sub-tabs, and Merges is one page. Old engine addresses open the matching Today or Results page.
@@ -1801,12 +1936,17 @@ Common errors:
 A person does this. Goal: read LinkedIn profiles, inbox and connections, and send LinkedIn steps through the same approval path as email.
 
 1. **Integrations > Other**, the **Messaging add-on (Unipile)** card.
-2. Fill the API key, the DSN (your account's API host, for example `apiN.unipile.com:PORT`) and optionally the LinkedIn account id.
+2. Choose the "Unipile version". "Unipile v2 (API key only)" needs the API key only. "Unipile v1 (API key and DSN)" also needs the DSN, your account's API host (for example `apiN.unipile.com:PORT`). Optionally add the LinkedIn account id: a v2 account id starts with `acc_`.
 3. Click **Save and test**.
-4. Accept the LinkedIn risk, once. LinkedIn may restrict or ban accounts that send automated messages, so LinkedIn sending is off until an owner or admin accepts that. Open **Engines > Outreach**, **Write a draft**, and in the **Sending lanes** panel click **Accept the LinkedIn risk**. It is recorded in the audit log, and there is one acceptance for connection requests and one for messages. A person does it, never an agent. Until then every LinkedIn send is refused, and the panel says so.
+4. Accept the LinkedIn risk, once. LinkedIn may restrict or ban accounts that send automated messages, so LinkedIn sending is off until an owner or admin accepts that. Click **Accept the LinkedIn risk** on the Unipile card, in **Settings > Safety** (High-risk channels), or in **Outreach > Sending lanes**, then **Accept the risk**. It cannot be withdrawn, and after it each LinkedIn send follows your approval policy. It is recorded in the audit log, and there is one acceptance for connection requests and one for messages. A person does it, never an agent. Until then every LinkedIn send is refused, and the control says so.
 5. The same panel shows the Unipile webhook address and the header it expects. Point Unipile at it so acceptances and replies arrive at once (an hourly check is the backstop).
 
-LinkedIn steps in a sequence send through Unipile only after a different person approves them, within your seat caps, with an accept-wait step after a connection request. A real Unipile account is required, and live sending is not yet verified against one.
+To move LinkedIn accounts from v1 to v2, an owner or admin presses **Check accounts** in "Moving LinkedIn accounts from v1 to v2" on the Unipile card, then **Propose the change**. A different person approves it, and v1 keeps sending until then. Seats that match no new account, or more than one, are never changed.
+
+> [!CHANGED] From 0.3.3
+> On 0.3.2 the Unipile card takes v1 only (API key and DSN), and the LinkedIn risk is accepted only in the Outreach Sending lanes panel, once a LinkedIn lane exists.
+
+LinkedIn steps in a sequence send through Unipile only as your approval policy allows, within your seat caps, with an accept-wait step after a connection request. A real Unipile account is required, and live sending is not yet verified against one.
 
 ### Add your own MCP server {#mcp-servers}
 
@@ -2006,6 +2146,8 @@ You should see your key as connected and your spend against the cap in `model.st
 ### Setup {#wizard}
 
 A person does this. Goal: turn what your company already knows (answers, website, connected data, documents) into the definitions your engines run on. Open **Setup** in the console. Your agent can run the same steps over MCP (say "set up GTM OS for my company") and you can take turns: what one saves, the other sees.
+
+Setup is one rail of eight steps. Its section "Before your first draft" lists everything still between you and the first dry-run draft, with who does each item and a link to where it is done; the rail, Mission Control and the sidebar badge count from that one list (see [Setup in order](https://ay-automate.github.io/gtmos-releases/setup/setup-in-order.html#setup-list)). With no website, use "No website yet? Describe your company" in step 3.
 
 Setup is one rail of eight steps:
 
@@ -2255,7 +2397,12 @@ You should see empty fields filled. Spend above the cap shows "This spend needs 
 - A newer enriched value replaces the one on a record only through an **approval, with undo**.
 - A **monthly spend cap** applies, and when money is limited the best accounts are enriched first.
 - If a provider is down (unavailable, a timeout or a server error), enrichment moves on to the next provider in the binding instead of stopping. Lookups run with your workspace key; the instance key is only a fallback.
-- The headcount step skips an account without a LinkedIn company URL (no call, no spend) and falls back to the company lookup. An organization created earlier keeps the binding it applied until the blueprint is applied again.
+- The headcount step skips an account without a LinkedIn company URL (no call, no spend) and falls back to the company lookup. An organization created earlier keeps the binding it applied until it updates it: `gtm blueprint refresh-check` says whether the lookup is current, and `gtm blueprint refresh-propose` proposes the shipped version (Settings > Definitions shows "Older shipped version" with "Propose update").
+- **A paid lookup is not paid twice.** A repeat with the same idempotency key replays the first answer at no cost for 30 days. The same key with different arguments, or while the first call still runs, is refused with `CONFLICT`. A company record that fails the sanity checks counts as a miss and fills nothing.
+- **Long runs.** With **Enrichment refresh runs** and **Enrichment step runs** switched on in **Settings > Worker**, a refresh or an extra step run queues as a background run; both are off by default. A queued run that no worker starts within 20 minutes is closed, with nothing looked up or spent.
+
+> [!CHANGED] From 0.3.3
+> On 0.3.2 a repeated paid lookup is paid again, and refresh and step runs always run inline. A blueprint applied before 0.3.2 keeps its old headcount lookup until the blueprint is applied again.
 
 > [!CHANGED] From 0.3.2
 > A run over more than two records is a background job: the console says "Run queued", and its status and counts appear under Recent runs as it goes. `enrichment.enrich_accounts` returns a run id; read it with `enrichment.list_runs` (`runId`). Each record is saved on its own, so a failed run keeps what was paid for. The worker must run 0.3.2. On 0.3.1 the whole call runs inside one 30 second transaction: enrich a handful of records at a time and check the run log.
@@ -2291,6 +2438,11 @@ You should see a verdict (Qualified, Needs review, Not qualified) with evidence.
 9. Signal plays (funding, hiring, intent) enrol one person per signal into an approved sequence, with a daily cap. Personalization is tiered (1:1, 1:few, 1:many) and grounded in your [proof library](#proof).
 10. Reply next steps are proposals, never automatic. Gmail and Outlook delivery-failure reports are applied as hard or soft bounces and never read as replies. Undoing a bounce (`outreach.bounce_undo`) is human only.
 11. **Results > What is working** shows reply and meeting rates per group.
+
+**Email and LinkedIn in one sequence.** A sequence takes one sending lane per channel ("Email lane", "LinkedIn lane") in the New sequence dialog and under "Sending lanes" in the sequence drawer. A sequence missing a lane for a channel its steps use is refused, naming the steps. A step a send check holds shows "Held" on the Members tab and on the contact timeline, with the reason and "To fix". Merge `{{custom.<field>}}` for a contact field and `{{account.custom.<field>}}` for its company, with a default like `{{custom.city|there}}`: a contact with no value and no default is held, never sent with a gap. Owners and admins discard a held draft with **Discard draft...** and a reason; nothing is sent. **Cancel sequence** asks first and cannot be undone there.
+
+> [!CHANGED] From 0.3.3
+> On 0.3.2 a sequence has one sending lane, so it cannot mix email and LinkedIn steps, custom fields are not merge fields, and a held step is not shown on the sequence.
 
 You should see the proposed message with an approval link. A sent email cannot be un-sent. Every send is checked at propose time and again right before it runs: Dry Mode, engine mode, the [claims gate](#proof), draft checks, brand safety, suppression, consent, reply stop, quiet hours, caps and the lane. The first message to someone nobody has ever written to always needs a person.
 
@@ -2463,7 +2615,7 @@ You should see every source read as healthy, or the flagged object name the reas
 A person does this. Goal: by default, nothing customer-facing or live happens without a person's decision.
 
 1. **Approvals** (top of the sidebar) or **Operate > Needs a human**. Open a proposal: **The change** shows exactly what will run.
-2. **Approve** or **Reject**. Then **Execute** runs it.
+2. **Approve** or **Reject**. Approving does not run it: **Run it now** does.
 3. Veto your agent's proposal: as the person the agent acts for, open it and click **Withdraw my agent's request**.
 4. Pause everything customer-facing: **Settings > Safety**, switch **Dry Mode** on. Effects become drafts and a banner shows on every page. More in [Dry Mode and guardrails](#dry-mode).
 
@@ -2485,6 +2637,13 @@ Only an owner or admin signed in as a person changes this setting. An agent can 
 | Any agent, API key, flow step or job | Not by default (see the exceptions below) | Not by default |
 
 **Exceptions a person sets up.** An envelope a person approved lets the autonomy executor run the agent actions it covers, within its caps, without a new approval each time; for example, a play sends on its own only inside a lane that a person activated. In a solo workspace the owner can grant one named agent a limited right to approve and run internal actions (see [Security defaults](#security)). **Settings > Agent authority** shows what each agent can do without a person today. The first message or meeting invite to someone nobody has ever written to always needs a person.
+
+**The Approver seat.** Give someone the role "approver" in **Settings > Members** (console only). An approver decides waiting messages one at a time in **Review** (Approve, Edit, Reject with a reason, Skip) and sees **Your decisions**, and nothing else: no sending, running, settings or record search. While Dry Mode is on, approving sends nothing. See [The Approver seat](https://ay-automate.github.io/gtmos-releases/governance/dry-mode-and-approvals.html#approver-seat).
+
+**Let an agent edit records.** In **Settings > Safety**, an owner or admin can give one agent a standing yes for edits to accounts and contacts, within limits (at most 25 records per call, 500 in total, 7 days). See [Let an agent edit records](https://ay-automate.github.io/gtmos-releases/governance/dry-mode-and-approvals.html#let-an-agent-edit-records).
+
+> [!CHANGED] From 0.3.3
+> On 0.3.2 there is no Approver seat (a team's approver is an admin), no standing permission for record edits, and no notice when only one person can approve under "A second person must approve".
 
 You should see the approval timeline: Proposed, Approved, Executed (or Rejected, Withdrawn, Expired). Proposals expire after 7 days. A decided approval shows its final state instead of Approve and Reject buttons. When the content makes factual claims, the approval shows a claims panel (see [Proof library and claims](#proof)).
 
@@ -2511,6 +2670,11 @@ Goal: see what would have happened before anything real goes out, and keep going
 | The AI hold | **Settings > Safety**, Hold AI calls under Dry Mode | An owner or admin as a person | "... did not use the model: AI calls are held while Dry Mode is on (the AI hold). Nothing was sent to a provider." |
 
 `policy.dry_status` lists each engine's mode in one line per engine.
+
+Organization Dry Mode also holds search reindexing: no embedding spend while it is on. After you turn it off, an owner or admin presses **Reindex now** in **Settings > Search index** to run what was held.
+
+> [!CHANGED] From 0.3.3
+> On 0.3.2 search reindexing is outside the Dry Mode hold and can spend while Dry Mode is on.
 
 > [!CHANGED] From 0.3.2
 > Every held message names the engine, the exact switch and where to change it. Turning organization Dry Mode off offers to set the dry engines live, a banner shows when the two disagree, and a Dry Mode change leaves an audit line agents can read. On 0.3.1 a held message can name the wrong switch: check both the organization Dry Mode switch and the engine's own mode in **Settings > Safety**. On both versions, turning organization Dry Mode off does not by itself set an engine live.
@@ -2742,6 +2906,8 @@ Goal: know what is closed by default and the few settings that change it.
 | App call limits | A monthly limit an owner or admin sets in **Integrations** or with `integrations.usage.set_cap`. An agent key calling apps has a default limit of $1.50 per rolling 24 hours (`GTMOS_INTEGRATIONS_AGENT_DAILY_CAP_USD`; 0 blocks those calls). Background runs share an hourly budget of 3000 calls per organization and 1500 per app (`GTMOS_INTEGRATIONS_JOB_CALLS_PER_HOUR`, `GTMOS_INTEGRATIONS_JOB_CALLS_PER_APP_PER_HOUR`). A run that meets it stops, keeps what it read, and continues on its next scheduled run. |
 | Your master key | `GTMOS_MASTER_KEY` seals every stored credential. Backups do not contain it. Keep it somewhere safe, apart from the backups. A missing or malformed key gives a clear "not configured" error with what to do. |
 | `org.offboard` | Needs a real approval by a second owner or admin, then a run by someone other than the proposer. |
+| Passkeys | **Settings > Security**, the **Passkeys** card: the only factor that unlocks grant scopes wider than the minimum, after a cooling period (`GTMOS_STEPUP_COOLING_HOURS`, default 72) and an owner's confirmation from a different session. Needs an email transport and `PUBLIC_CONSOLE_URL` on https or localhost. See [Passkeys](https://ay-automate.github.io/gtmos-releases/governance/dry-mode-and-approvals.html#passkeys). New in 0.3.3. |
+| The owner password | From CLI 0.3.3 kept in the OS keychain or a sealed private file, not in `.env`. `gtm login --instance <dir> --as owner --reveal` shows it in your own terminal. |
 
 You should see credentials encrypted at rest and never shown again after you save them. Every action is written to a tamper-evident audit log (**Settings > Audit log**).
 
@@ -2783,6 +2949,8 @@ The CLI version and the instance version are separate things. `gtm upgrade --che
 5. **Run the worker on the same version.** The upgrade restarts the api, worker, mcp and console on the new release. A worker you run elsewhere must move to the same version.
 6. In Claude Code run `/mcp` to reconnect, then refresh your project files in each project folder with `gtm init --refresh`.
 
+From CLI 0.3.3 the upgrade ends with a restart checklist (API, worker, console reload, MCP reconnect, `gtm doctor`), and with the updater service installed the console shows a banner with these commands in order when a newer release is available.
+
 > [!IMPORTANT]
 > A plain `gtm upgrade` never moves a pinned install. With neither `--channel` nor `--to` it only re-pulls and re-verifies the release you already run, and its last line reads `RE-VERIFIED <version>, NOT UPGRADED`. To move, choose the target on purpose: `--channel stable`, or `--to <version>` for an exact release.
 
@@ -2804,8 +2972,22 @@ The upgrade's backup is a database dump only. It is not a copy of the Docker vol
 
   It runs a read-only check, stops the api, worker, mcp and console, checks again, then restores the upgrade's own `.env` and `docker-compose.yml` copies and starts. `gtm upgrade --rollback-check <version>` runs the check alone. The previous images must still be in the local cache or on the registry, so do not remove old images until you are sure.
 
-  Before you roll back from 0.3.2 to 0.3.1 or 0.3.0, read the runs with `enrichment.list_runs` and wait until no run is `queued` or `running`: 0.3.2 stores an unfinished enrichment run without a finish time, and the older release cannot read it, so its enrichment run listing fails. The rollback check does not warn about this on 0.3.2. A run whose worker stopped can stay `queued` or `running` until the next run of that record type starts, which first marks it failed. So if a run's `updatedAt` is more than 20 minutes old, start a new run of that record type with the worker running, wait for it to finish, read the list again, then roll back. From 0.3.3 this is fixed. If you already rolled back and the enrichment run listing fails, open an issue at https://github.com/ay-automate/gtmos-releases/issues with the message you see and the output of `gtm upgrade --check`.
+  Before you roll back from 0.3.2 to 0.3.1 or 0.3.0, read the runs with `enrichment.list_runs` and wait until no run is `queued` or `running`: 0.3.2 stores an unfinished enrichment run without a finish time, and the older release cannot read it, so its enrichment run listing fails. The rollback check does not warn about this on 0.3.2. A run whose worker stopped can stay `queued` or `running` until the next run of that record type starts, which first marks it failed. So if a run's `updatedAt` is more than 20 minutes old, start a new run of that record type with the worker running, wait for it to finish, read the list again, then roll back. From 0.3.3 the rollback check refuses while such a run exists. If you already rolled back and the enrichment run listing fails, open an issue at https://github.com/ay-automate/gtmos-releases/issues with the message you see and the output of `gtm upgrade --check`.
 - **Restoring a backup** is the last resort for damaged data, never part of an upgrade: `gtm restore <file>` (see [Backup](#backup)).
+
+#### Moving to 0.3.3 from 0.3.2 {#upgrade-033}
+
+Take a backup with `gtm backup`, then `gtm upgrade --to 0.3.3 --yes` (or `--channel stable` once stable offers 0.3.3). Read these first:
+
+- **Ten additive migrations.** Nothing you stored changes, and nothing is backfilled. One new index, on stored paid lookup results, is built without CONCURRENTLY: with a lot of paid lookup history, upgrade at a quiet time.
+- **Organizations on the schema isolation tier** get the new columns from a step that only `gtm upgrade` runs. Do not upgrade them by pulling images and running `gtm up`.
+- **The owner password moves out of `.env`** into the OS keychain, or a sealed private file, on the first `gtm upgrade`, `gtm up` or `gtm doctor` with CLI 0.3.3. Stay on CLI 0.3.3: CLI 0.3.2 reads it from `.env` only. See [The owner password after the upgrade](https://ay-automate.github.io/gtmos-releases/operate/upgrade-and-rollback.html#owner-password).
+- **Existing organizations keep their settings.** Only new organizations start with every engine dry and every paying or outward background job off.
+- **Envelope permissions granted before 0.3.3 cover no record edit.** Grant "Let an agent edit records" again if you want one.
+- **Work through the restart checklist** at the end of the upgrade: API, worker, a console reload, an MCP reconnect, `gtm doctor`.
+- **Going back** to 0.3.2 swaps the images and keeps the added columns and tables: `gtm upgrade --rollback-check 0.3.2`, then `gtm upgrade --rollback 0.3.2 --yes`. Nothing in 0.3.3's data blocks it.
+
+Full notes: [GTM OS 0.3.3](https://ay-automate.github.io/gtmos-releases/release-0.3.3.html).
 
 #### Moving to 0.3.2 from 0.3.1 {#upgrade-032}
 
@@ -2821,7 +3003,7 @@ Once `gtm upgrade --check` offers 0.3.2, follow the steps above. Read these firs
 - **Signal dates are checked everywhere**, and a two-language market no longer defaults to its first language.
 - **Existing orgs keep the enrichment binding they applied.** Re-apply the blueprint to pick up the new headcount mapping.
 - **Eight additive migrations**: new columns on the enrichment run, the agent record, the worker heartbeat, the instance state row and the HubSpot completeness snapshot, and three new tables. Nothing you stored changes.
-- **Going back** swaps the images to 0.3.1 and keeps the added columns and tables. Wait until no enrichment run is `queued` or `running` first: 0.3.1 cannot read an unfinished 0.3.2 run (see Roll back above). From 0.3.3 this is fixed.
+- **Going back** swaps the images to 0.3.1 and keeps the added columns and tables. Wait until no enrichment run is `queued` or `running` first: 0.3.1 cannot read an unfinished 0.3.2 run (see Roll back above). From 0.3.3 the rollback check refuses while one exists.
 
 Full notes: [GTM OS 0.3.2](https://ay-automate.github.io/gtmos-releases/release-0.3.2.html).
 
@@ -2995,7 +3177,7 @@ Errors carry a `remediation` field: read it first. If nothing matches, ask your 
 
 ## Customize anything with your agent {#flexibility}
 
-Your agent (Claude Code, Codex, or any MCP agent) reaches GTM OS through the same operations the console uses: 1005 of them, and 47 definition kinds. If you can do it in the console, your agent can do it, and much more you would not want to click through: engines, the data model, data, integrations, blueprints and screens. You describe the outcome. It reads the live schema, writes the change in `dev`, verifies it, and tells you what a person must approve.
+Your agent (Claude Code, Codex, or any MCP agent) reaches GTM OS through the same operations the console uses: 1025 of them, and 47 definition kinds. If you can do it in the console, your agent can do it, and much more you would not want to click through: engines, the data model, data, integrations, blueprints and screens. You describe the outcome. It reads the live schema, writes the change in `dev`, verifies it, and tells you what a person must approve.
 
 | Area | Your agent can change |
 |---|---|
@@ -3085,7 +3267,7 @@ Every `gtm` command, grouped by task. `gtm help` prints the same list for your i
 | `gtm init [dir]` | One-command workspace bootstrap: checks the instance and your agent key, writes the Claude Code and Codex harness and `docs/gtmos/`, and prints GO or NO-GO. `gtm init --refresh` updates files made by an older CLI. `gtm harness` is the same scaffold on its own. | `--url`, `--key`, `--env`, `--yes`, `--refresh`, `--offline` |
 | `gtm init secrets` | Generates the random secrets a fresh self-host needs (`BETTER_AUTH_SECRET`, `GTMOS_MASTER_KEY`, `AUDIT_CHECKPOINT_SIGNING_KEY`). | `--write [file]`, `--force`, `--bytes` |
 | `gtm init --org <id> --blueprint <file>` | Seeds the config store directly from a blueprint (it proposes a change set). Add `--git` for an optional git mirror of your configuration. | `--org`, `--env`, `--blueprint`, `--git`, `--repo` |
-| `gtm login` | Signs in and prints the `GTMOS_TOKEN` export line. `--instance <dir>` reads the owner password, email and console URL from that folder's `.env` and never prints them. | `--email`, `--password`, `--console-url`, `--instance` |
+| `gtm login` | Signs in and prints the `GTMOS_TOKEN` export line. `--instance <dir>` reads the stored owner password, and the email and console URL from that folder's `.env`, and never prints them. In your own terminal, `--as owner --reveal` shows the owner password and `--as approver --reveal-once` shows the approver password once. | `--email`, `--password`, `--console-url`, `--instance`, `--as`, `--reveal`, `--reveal-once` |
 | `gtm token create`, `list`, `revoke` | Agent keys for MCP: `create` shows the key once, `list` shows agent, scopes and last use, `revoke <key-id>` stops one at once. | `--name`, `--client` (claude-code, codex or other), `--preset` (full-gtm-engineer, strategist, revops, sales, read-write or read-only), `--scopes`, `--expires-days` (1 to 365, or never), `--json` |
 | `gtm runner login`, `run`, `doctor` | The [subscription runner](#subscription-runner): store the runner key, run the built-in agents on your model subscription CLI, and check the CLI, its sign-in and the key. | `--api-url`, `--org`, `--vendor` (claude or codex), `--dir`, `--once`, `--concurrency` |
 | `gtm doctor` | One line per model provider, capability backend, connector and sender: live, fixture or not configured, with the fix. Also checks default content per environment and your harness. | `--status` (live, fixture or not_configured), `--json`, `--strict` (exit 1 unless everything needed is live) |
@@ -3143,7 +3325,7 @@ Anything that approves, signs, executes or turns Dry Mode off stays with a perso
 
 | Term | Meaning |
 |---|---|
-| Operation | One capability (for example `score.score_account`). Console, CLI, API and MCP all call the same operations, 1005 in all. Classes: Q read, D data write, T stage change, E customer-facing effect, M config. |
+| Operation | One capability (for example `score.score_account`). Console, CLI, API and MCP all call the same operations, 1025 in all. Classes: Q read, D data write, T stage change, E customer-facing effect, M config. |
 | Engine | An installed package that does one GTM job. In the console: Signals, Qualification, Outreach, Performance Ads, SEO & GEO, Enrichment, Merges, Plays and Routing. The research agent supports them. |
 | Qualification | The display name of the Score engine. Its key, its `score.*` operations and its routes keep the word score. |
 | Definition | Versioned config an engine reads: scoring model, lane, play, binding, source mapping, segment, persona. There are 47 definition kinds. |
@@ -3182,7 +3364,7 @@ Plan around these before you promise them to your team.
 - **Company context for AI steps.** Only brand voice, proof and customer phrases reach drafts. The rest of your company context does not yet.
 - **Connectors without a native card:** Instantly, lemlist, Smartlead, Gong, Mixpanel and Amplitude. Connect them as apps.
 - **Deferred engines and features:** new engines (ABM, sales intelligence, lifecycle, reporting); the ads creative loop, audience sync and offline conversions; routing SLAs and escalation; merge batches and learning from rulings; play holdouts and a larger play library; GEO gap fixes and a link graph; more vendor skill packs.
-- **Not in 0.3.2:** the envelope and passkey work, the owner password out of `.env`, holding the re-index spend under Dry Mode, other messaging channels, a console update banner that says to update the CLI first, and a written restart checklist.
+- **Not in 0.3.3:** messaging channels other than email and LinkedIn (WhatsApp, Instagram, Telegram, Messenger). See [Known limits](https://ay-automate.github.io/gtmos-releases/help/known-limits.html) for what else 0.3.3 does not do yet.
 - **White-label per client** (a custom domain per client) is not available. Agencies use delegations. **Settings > Navigation** sets a workspace accent colour, logo and light or dark default.
 - **Expansion and reorder** for existing customers is not a shipped motion. Your agent can compose a custom segment and play, and renewal runway ships as a play.
 - No **DNS** operation: lane activation checks SPF, DKIM and DMARC, but you add the records at your DNS host.
@@ -3234,18 +3416,18 @@ The code is tested against fake providers, contracts and a live database, but tr
 
 ---
 
-GTM OS user guide for 0.3.2. Your project holds more detail in `docs/gtmos/` (refresh it with `gtm init --refresh`). When this page and your live instance disagree, the instance wins.
+GTM OS user guide for 0.3.3. Your project holds more detail in `docs/gtmos/` (refresh it with `gtm init --refresh`). When this page and your live instance disagree, the instance wins.
 
 ---
 
 # GTM OS product documentation
 
-> How GTM OS works: its architecture, core concepts, engines, end-to-end flows, integrations, agents, security and the honest limits of 0.3.2.
-> Written for GTM OS 0.3.2. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/product-documentation.html
+> How GTM OS works: its architecture, core concepts, engines, end-to-end flows, integrations, agents, security and the honest limits of 0.3.3.
+> Written for GTM OS 0.3.3. Updated 2026-12-18. Web page: https://ay-automate.github.io/gtmos-releases/product-documentation.html
 
 GTM OS is a self-hosted platform that holds your go-to-market data in one typed model, runs the work through engines, and lets people and AI agents operate all of it through one governed interface. This page explains how it is built and how it behaves, for GTM teams and for engineers. The [user guide](https://ay-automate.github.io/gtmos-releases/user-guide.html) covers daily work in the console. The [GTM engineer guide](https://ay-automate.github.io/gtmos-releases/gtm-engineer-guide.html) covers install, configuration and operations step by step.
 
-Written for GTM OS 0.3.2. The page never received the 0.3.1 changes, so both are folded in here: see the [0.3.1 release notes](https://ay-automate.github.io/gtmos-releases/release-0.3.1.html) and the [0.3.2 release notes](https://ay-automate.github.io/gtmos-releases/release-0.3.2.html). When this page and a live instance disagree, the live registry (`gtm_describe`) wins.
+Written for GTM OS 0.3.3, which is not released yet. The 0.3.1 and 0.3.2 changes are folded in here: see the [0.3.1 release notes](https://ay-automate.github.io/gtmos-releases/release-0.3.1.html) and the [0.3.2 release notes](https://ay-automate.github.io/gtmos-releases/release-0.3.2.html). For 0.3.3, the [user guide](https://ay-automate.github.io/gtmos-releases/user-guide.html#whats-new-033) lists what changed, [Before you upgrade to 0.3.3](#before-you-upgrade) says what to read first, and the [0.3.3 release notes](https://ay-automate.github.io/gtmos-releases/release-0.3.3.html) have the full list. When this page and a live instance disagree, the live registry (`gtm_describe`) wins.
 
 ## What GTM OS is {#what}
 
@@ -3253,7 +3435,7 @@ An operating system for go-to-market that you host and agents run.
 
 At a glance:
 
-- 1005 operations in one registry.
+- 1025 operations in one registry.
 - 47 definition kinds, plus 4 other config kinds.
 - 35 canon object types.
 - 10 blueprints.
@@ -3331,7 +3513,9 @@ gtm doctor --strict             # what is live, unverified, missing
 
 *Reverse proxy.* Point `app.`, `api.` and optionally `mcp.` hosts at the server (one parent domain, so the session cookie is shared), open only 80 and 443, set `PUBLIC_API_URL`, `PUBLIC_CONSOLE_URL` and `PUBLIC_MCP_URL` in `.env` to the https origins, and proxy each host to `127.0.0.1:3001`, `:3000` and `:3004`. Caddy gets the certificates for you. Verify with `curl https://api.example.com/health` and `ss -tlnp | grep -E ':(3000|3001|3004|5432)\b'`: every line must show `127.0.0.1`. A mismatch between the public URLs and the browser origin shows up as login loops or unstored cookies.
 
-*Upgrade path.* Update the CLI first: `npm i -g @gtmos/cli@latest`, because the CLI renders the compose file (and `gtm backup` exists from CLI 0.3.2). Then take a backup with `gtm backup`. Then `gtm upgrade --check` (read-only), `gtm upgrade --channel stable --dry-run` and `gtm upgrade --channel stable --yes`. A plain `gtm upgrade` never moves a pinned install: use `--channel` or `--to <version>`. Steps: fetch and verify the signed release list (no downgrade, no skipped required stop, additive-only, minimum CLI), preflight (one update at a time, free disk of twice the database plus 2 GB), pull and check image digests, refuse any non-additive migration (no override), stop the services, take and verify a backup, rehearse the migration on a restored copy and compare tables, columns, row counts and checksums, migrate inside the new image, start, verify, keep the newest five backups. Run the worker on the new version. Rollback is an image swap only. Before you roll back from 0.3.2 to 0.3.1 or 0.3.0, read the runs with `enrichment.list_runs` and wait until no run is `queued` or `running`: 0.3.2 stores an unfinished enrichment run without a finish time, and the older release cannot read it, so its enrichment run listing fails. The rollback check does not warn about this on 0.3.2. A run whose worker stopped can stay `queued` or `running` until the next run of that record type starts, which first marks it failed. So if a run's `updatedAt` is more than 20 minutes old, start a new run of that record type with the worker running, wait for it to finish, read the list again, then roll back. From 0.3.3 this is fixed. `gtm restore` is the last resort for damaged data (see [Back up and restore](#backup)).
+*Upgrade path.* Update the CLI first: `npm i -g @gtmos/cli@latest`, because the CLI renders the compose file (and `gtm backup` exists from CLI 0.3.2). Then take a backup with `gtm backup`. Then `gtm upgrade --check` (read-only), `gtm upgrade --channel stable --dry-run` and `gtm upgrade --channel stable --yes` (or `--to 0.3.3`). A plain `gtm upgrade` never moves a pinned install: use `--channel` or `--to <version>`. Steps: fetch and verify the signed release list (no downgrade, no skipped required stop, additive-only, minimum CLI), preflight (one update at a time, free disk of twice the database plus 2 GB), pull and check image digests, refuse any non-additive migration (no override), stop the services, take and verify a backup, rehearse the migration on a restored copy and compare tables, columns, row counts and checksums, migrate inside the new image, start, verify, keep the newest five backups. Run the worker on the new version. Rollback is an image swap only. Before you roll back from 0.3.2 to 0.3.1 or 0.3.0, read the runs with `enrichment.list_runs` and wait until no run is `queued` or `running`: 0.3.2 stores an unfinished enrichment run without a finish time, and the older release cannot read it, so its enrichment run listing fails. The rollback check does not warn about this on 0.3.2. A run whose worker stopped can stay `queued` or `running` until the next run of that record type starts, which first marks it failed. So if a run's `updatedAt` is more than 20 minutes old, start a new run of that record type with the worker running, wait for it to finish, read the list again, then roll back. From 0.3.3 this is fixed. `gtm restore` is the last resort for damaged data (see [Back up and restore](#backup)).
+
+*Migrations in 0.3.3.* Ten, all expand-only: `20270729000000_recommendation_withdraw`, `20270730000000_new_org_safety_defaults`, `20270731000000_workspace_profile_typed`, `20270801000000_dry_mode_held_reindex`, `20270802000000_stepup_passkey`, `20270803000000_provider_data_retention`, `20270803500000_approver_seat_role_profile`, `20270804000000_envelope_record_edits`, `20270805100000_crm_deal_amount_stage_order`, `20270805200000_enrichment_run_kind_result`. They add nullable or defaulted columns, one table (passkeys), one index (on stored paid lookup results, built without CONCURRENTLY), two widened checks and a trigger that writes the safety settings of a new organization. Nothing is backfilled and nothing you stored is rewritten or removed. Organizations on the schema isolation tier get the same changes in their own schema from a step that only `gtm upgrade` runs. Going back swaps the images to 0.3.2, and nothing in the 0.3.3 data blocks it. From CLI 0.3.3 the upgrade ends with a restart checklist, and the owner password moves out of `.env` into the OS keychain or a sealed private file.
 
 *Migrations in 0.3.2.* Eight, all expand-only: `20270720000000_enrichment_run_progress`, `20270721000000_model_runner`, `20270722000000_model_runner_detected`, `20270722000100_worker_heartbeat_detail`, `20270726000000_worker_desired_state`, `20270727000000_dq_not_duplicate`, `20270728000000_b12_agent_lifecycle`, `20270729000000_sync_completeness_archived`. They add columns to the enrichment run, the agent record, the worker heartbeat, the instance state row and the HubSpot completeness snapshot, and three tables (two for the subscription runner, one for "Not a duplicate"). Nothing you stored is rewritten or removed. Going back swaps the images to 0.3.1 and keeps the added columns and tables; wait until no enrichment run is `queued` or `running` first (see the upgrade path above). After the upgrade, the first rescan re-scores every scored account once.
 
@@ -3361,7 +3545,19 @@ gtm restore <file> --yes                       # unattended
 
 There is no organization-scoped restore: `gtm org export` writes one organization's data, but nothing loads that bundle back. Backups are consistent as of one moment, not point-in-time recovery, so schedule `gtm backup` yourself.
 
-### Before you upgrade to 0.3.2 {#before-you-upgrade}
+### Before you upgrade to 0.3.3 {#before-you-upgrade}
+
+> [!CAUTION] Before you upgrade to 0.3.3
+> - **Update the CLI first, then take a backup.** `npm i -g @gtmos/cli@latest`, `gtm backup`, then `gtm upgrade --to 0.3.3 --yes`. The console banner says the same, in this order.
+> - **The owner password leaves `.env`.** The first `gtm upgrade`, `gtm up` or `gtm doctor` with CLI 0.3.3 moves it into the OS keychain or a sealed private file. `gtm login --instance <dir> --as owner --reveal` shows it in your own terminal. CLI 0.3.2 cannot read it there.
+> - **Schema isolation tier:** upgrade with `gtm upgrade`, never by pulling images and running `gtm up`.
+> - **Plan a quiet time** when you have a lot of paid lookup history: one index on those results is built without CONCURRENTLY.
+> - **New organizations start safe:** organization Dry Mode on, every engine dry, every paying or outward background job off. Existing organizations keep their settings.
+> - **Envelope permissions granted before 0.3.3 cover no record edit.** Grant "Let an agent edit records" if you want one.
+> - **A repeated paid lookup replays.** The same idempotency key within 30 days returns the first answer at no cost; the same key with other arguments is refused with `CONFLICT`.
+> - **After the upgrade,** work through the restart checklist: API, worker, a console reload, an MCP reconnect and `gtm doctor`.
+
+### Before you upgrade to 0.3.2 {#before-you-upgrade-032}
 
 > [!CAUTION] Before you upgrade to 0.3.2
 > - **Operations refuse input keys they do not know.** Before, an unknown key was ignored. Now the call fails with `VALIDATION_FAILED` and nothing runs. A script or client that sends extra keys must drop them. Use `gtm_describe` to read an operation's inputs.
@@ -3505,7 +3701,7 @@ The ideas you need before anything else.
 
 **For GTM teams.** Every action in GTM OS has a name, such as `score.score_account` or `outreach.send_message`. Reading data is free to run. Writing your own data is logged. Anything a customer, a CRM or an ad platform would see is only proposed until someone approves it.
 
-**Under the hood.** 1005 operations: 442 Q, 377 D, 5 T, 35 E, 146 M. Q runs as `GET /v1/operations/<name>?input=<json>`; the rest as `POST /v1/operations/<name>` with the operation's fields as the JSON body (there is no `input` wrapper). Each descriptor declares its class, input and output schema, required scopes and whether it needs approval. Errors return `{ error: { code, message, remediation } }`, and a mistake in a request (a bad id, a name already taken, an id that does not exist) comes back as 400, 404 or 409 with a next step.
+**Under the hood.** 1025 operations: 450 Q, 386 D, 5 T, 35 E, 149 M. Q runs as `GET /v1/operations/<name>?input=<json>`; the rest as `POST /v1/operations/<name>` with the operation's fields as the JSON body (there is no `input` wrapper). Each descriptor declares its class, input and output schema, required scopes and whether it needs approval. Errors return `{ error: { code, message, remediation } }`, and a mistake in a request (a bad id, a name already taken, an id that does not exist) comes back as 400, 404 or 409 with a next step.
 
 | Class | Meaning | Example | Gate |
 |---|---|---|---|
@@ -4329,16 +4525,16 @@ Everything in 0.3.2 was tested against fake providers and automated tests. These
 | Create in CRM | There is no gated "create a record in the CRM" action. CRM writes stay update-only, and high-risk writes into connected apps need per-record approval. |
 | Custom field display and filters | "Show in tables" and "Allow filtering" are stored, but the Companies and Contacts lists do not show or filter by custom fields yet. `records.list` filters and your agent can already use the field. |
 | Company context for AI steps | Only brand voice, proof and customer phrases reach drafts. The rest of the company context does not yet. |
-| Draft quality | A best-effort lint. It will miss rephrasings, other languages and facts that are simply wrong. Every send still needs a person, and Dry Mode and the send gates still run. |
+| Draft quality | A best-effort lint. It will miss rephrasings, other languages and facts that are simply wrong. Every send still follows your approval policy, and Dry Mode and the send gates still run. |
 | Model step timeouts | HTTP provider backends ignore the abort signal. When a model step times out, the late call is refused at the model so it cannot spend, but the HTTP request itself is not cancelled. |
-| Long operations | Only enrichment runs over two records are background jobs. Estimates, one- or two-record runs, `enrichment.refresh_stale` and `enrichment.run_steps` still run inside the 30 second operation limit. |
+| Long operations | Enrichment runs over two records are background jobs, and `enrichment.refresh_stale`, `enrichment.run_steps` and the `job_change_detect` step over more than two records can be too, once "Enrichment refresh runs" and "Enrichment step runs" are switched on in Settings > Worker (off by default). Agents always run them inside the call. `identity_dq.scan_duplicates`, `identity_dq.quality_report`, `classification.sweep`, `canon.import`, `sync.completeness.run` and `onboarding.launch`, still run inside the 30 second operation limit. |
 | "Score engine" wording | Operation descriptions (for example `score.kpis`), the vendored skills text and the Score app label still say "Score engine" or "Score". They change with the next skills release and a signed package refresh. |
 | Signal strength thresholds | Because repeated evidence of one kind is now capped, accounts that sat near the enrol (50) and alert (60) thresholds on repeated evidence of one kind may no longer cross them. |
 | Subscription runner | One machine's CLI login, the vendor's rate limits and terms, text only, refused under a residency or zero-data-retention rule, one CLI vendor at a time per organization. |
 | Connectors without a native card | Instantly, lemlist, Smartlead, Gong, Mixpanel and Amplitude. Connect them as apps. |
 | More engines | New engines (ABM, sales intelligence, lifecycle, reporting) are deferred, as are the ads creative loop, audience sync and offline conversions, routing SLAs and escalation, merge batches and learning from rulings, an enrichment catalog with job-change triggers, play holdouts and a larger play library, GEO gap fixes and a link graph, more vendor skill packs, engine-dependent agents and per-agent evaluation sets. |
-| Not in this release | The envelope and passkey work (envelope grants for agents stay off), moving the owner password out of `.env`, holding the re-index spend under Dry Mode, other messaging channels, a console update banner that says to update the CLI first, and a written restart checklist with MCP reconnect. |
-| Signal scan quality | A web result is kept only when it is verifiably about the account. To stop scanning, set the `signals.scan` flag to `enabled: false`. |
+| Not in this release | Messaging channels other than email and LinkedIn. The rest of what 0.3.3 does not do yet is in [Known limits](https://ay-automate.github.io/gtmos-releases/help/known-limits.html). |
+| Signal scan quality | A web result is kept only when it is verifiably about the account. To stop scanning, press "Pause daily scan" on the Signal scan card, or set the `signals.scan` flag to `enabled: false`. |
 | White-label for agencies | Custom branding or domain per client is not available. Delegations, `agency.overview` and agency-private packages exist; `definition.brand_kit` re-themes one app only. |
 | Expansion and reorder motion | Not a shipped motion. You can compose a customer segment plus a custom play; renewal runway ships as a play. |
 | Lineage | Derived and metric lineage are stubbed (empty). Value lineage works. |
@@ -4389,12 +4585,12 @@ This page describes GTM OS release 0.3.2. Counts come from the generated referen
 # GTM engineer guide
 
 > Install, connect, run and govern GTM OS as a GTM engineer, from core concepts and setup to engines, agents, backups, upgrades and security.
-> Written for GTM OS 0.3.2. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/gtm-engineer-guide.html
+> Written for GTM OS 0.3.3. Updated 2026-12-18. Web page: https://ay-automate.github.io/gtmos-releases/gtm-engineer-guide.html
 
 This is the guide for the person who installs, configures and runs GTM OS for a company. It goes in order: the
 ideas you need, installing an instance, connecting tools, the CRM, each engine, the agent harness, day 2
-operations, security, and a reference. It is written for GTM OS 0.3.2. Where behaviour changed in 0.3.2, the
-page says so.
+operations, security, and a reference. It is written for GTM OS 0.3.3. Where behaviour changed in 0.3.3 or 0.3.2,
+the page says so.
 
 When in doubt, `gtm help`, `gtm setup --help` and `gtm describe` print what your installed version supports, the
 `.env` that `gtm up` writes lists every setting with a comment, and `gtm upgrade --check` shows the release your
@@ -4450,8 +4646,8 @@ Every capability is a registered **operation** with a class:
 | **E** Effect | Touches the outside world | `outreach.send_message`, `capability.acquire`, `seo_geo.publish_content_change` |
 | **M** Meta | Changes config, policy or identities | `config.apply`, `agent.register`, `privacy.erase` |
 
-GTM OS 0.3.2 has 1005 operations: 442 Q, 377 D, 5 T,
-35 E and 146 M.
+GTM OS 0.3.3 has 1025 operations: 450 Q, 386 D, 5 T,
+35 E and 149 M.
 
 The REST API, the TypeScript SDK, the `gtm` CLI and the MCP server are all generated from this one registry. Over
 HTTP, call `GET /v1/operations/{name}?input=<json>` for Q, and `POST /v1/operations/{name}` with the input as the
@@ -4468,7 +4664,7 @@ JSON body for the rest, with a bearer token and the `X-Gtmos-Organization-Id` he
 ### Definitions as code {#ch05}
 
 A **definition** is a signed, versioned piece of configuration that an engine reads at run time: a scoring model, a
-stage machine, a brand voice, a capability binding, a lane, an agent and so on. GTM OS 0.3.2 has
+stage machine, a brand voice, a capability binding, a lane, an agent and so on. GTM OS 0.3.3 has
 47 definition kinds and 4 other config kinds. You change them as config,
 never by hand:
 
@@ -4749,9 +4945,9 @@ approves every change. Change it any time in **Settings > Safety**.
    service runs inside it.
 2. It waits for `PUBLIC_API_URL/health`.
 3. `gtm bootstrap` creates the owner and the organization. When you omit `--password`, the password is generated and
-   saved as `GTMOS_OWNER_PASSWORD`. Then it records who approves changes: solo records "I can approve my own changes"
+   kept in your OS keychain (or a sealed private file where there is none), not in `.env` (CLI 0.3.2 saved it in `.env` as `GTMOS_OWNER_PASSWORD`). Then it records who approves changes: solo records "I can approve my own changes"
    (`org.approval_policy.set`, as the signed-in owner), and a team adds the second approver (`gtm member add`, only
-   with `--approver-email`; the password is saved as `GTMOS_APPROVER_PASSWORD`).
+   with `--approver-email`; its password is kept the same way, and CLI 0.3.2 saved it as `GTMOS_APPROVER_PASSWORD`).
 4. `gtm onboard` seeds the blueprint as a **proposed** change in `dev` (only with `--blueprint`).
 5. It reports who approves changes.
 6. It writes `ORGANIZATION_ID` to `.env` (the default organization for `gtm` commands). No worker restart is needed:
@@ -4820,7 +5016,8 @@ Compose recreates every container whose configuration changed.
 1. Open the console at `http://localhost:3000` (`PUBLIC_CONSOLE_URL`). Type **localhost**, not `127.0.0.1`: the
    console's sign-in cookie and trusted origin are set for `localhost`, so signing in through `127.0.0.1` can sit on
    "Signing in..." with no error.
-2. Sign in with the owner email and the password from `.env` (`GTMOS_OWNER_PASSWORD`).
+2. Sign in with the owner email and the owner password. See it in your own terminal with
+   `gtm login --instance <dir> --as owner --reveal` (with CLI 0.3.2 it is `GTMOS_OWNER_PASSWORD` in `.env`).
 3. You land on **Mission Control** (`/org/<orgId>`): today's move, KPIs, ranked risks, the overnight engine log and
    the sales dashboard.
 4. If you seeded a blueprint, approve the seed in **Approvals** and execute it. In a team, sign in as the approver to
@@ -4847,12 +5044,14 @@ Owners can hide whole groups per organization on **Settings > Navigation**. Setu
 `gtm doctor`, `gtm logs`, `gtm play`, `gtm lane`, `gtm plan`, `gtm apply` and `gtm pkg install` call the API. Set
 three variables: `GTMOS_API_URL` (without `/v1`), `GTMOS_TOKEN` (a bearer token) and `GTMOS_ORG` (the organization
 id from `ORGANIZATION_ID` in `.env`). Get a session token by signing in through the API, the same call `gtm setup`
-makes:
+makes. From CLI 0.3.3 the owner password is not in `.env`: set `GTMOS_OWNER_PASSWORD` in your shell first (see
+it with `gtm login --instance . --as owner --reveal`), or use the shorter `gtm login` below.
 
 ```powershell
 # PowerShell, from the instance folder
 $cfg = @{}; Get-Content .env | ForEach-Object { if ($_ -match '^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$') { $cfg[$Matches[1]] = $Matches[2].Trim().Trim('"') } }
-$body = @{ email = $cfg.GTMOS_OWNER_EMAIL; password = $cfg.GTMOS_OWNER_PASSWORD } | ConvertTo-Json
+$pw = if ($env:GTMOS_OWNER_PASSWORD) { $env:GTMOS_OWNER_PASSWORD } else { $cfg.GTMOS_OWNER_PASSWORD }
+$body = @{ email = $cfg.GTMOS_OWNER_EMAIL; password = $pw } | ConvertTo-Json
 $r = Invoke-WebRequest -Method Post -Uri "http://localhost:3001/api/auth/sign-in/email" -ContentType "application/json" -Headers @{ origin = "http://localhost:3000" } -Body $body -UseBasicParsing
 $env:GTMOS_API_URL = "http://localhost:3001"
 $env:GTMOS_TOKEN = $r.Headers["set-auth-token"]
@@ -4868,7 +5067,8 @@ export GTMOS_TOKEN=$(curl -s -D - -o /dev/null -X POST "$GTMOS_API_URL/api/auth/
   -d "{\"email\":\"$GTMOS_OWNER_EMAIL\",\"password\":\"$GTMOS_OWNER_PASSWORD\"}" | awk 'tolower($1)=="set-auth-token:"{print $2}' | tr -d '\r')
 ```
 
-Shorter: `gtm login --email <owner email>` signs in and prints the `GTMOS_TOKEN` line. For a long-lived credential,
+Shorter: `gtm login --email <owner email>` signs in and prints the `GTMOS_TOKEN` line, and
+`gtm login --instance <dir>` reads the stored owner password without printing it. For a long-lived credential,
 mint an organization API key with `apikey.create` (it is shown once). A `gtm_...` key is accepted as
 `Authorization: Bearer gtm_...` or as `x-api-key`. For a coding agent, mint an [agent key](#ch04) instead.
 
@@ -5809,7 +6009,9 @@ row-level security. See [Back up and restore](https://ay-automate.github.io/gtmo
    gtm upgrade --channel stable --yes      # or --to <version> --yes
    ```
 
-4. **Run the worker on the new version**, and run `gtm doctor` afterwards.
+4. **Run the worker on the new version**, and run `gtm doctor` afterwards. From CLI 0.3.3 the upgrade ends with this
+   as a restart checklist: the API, the worker, a console reload, an MCP reconnect in your agent client, and
+   `gtm doctor`.
 
 A pinned install stays pinned: when `GTMOS_VERSION` in your `.env` names a release, a plain `gtm upgrade` only
 re-verifies that release and says `RE-VERIFIED <version>, NOT UPGRADED`. Name the target with `--channel` (`stable`,
@@ -5837,12 +6039,22 @@ database. The previous images must still be available (in the local cache, or pu
 so do not remove them until you are sure. Use `docker compose` as above, not `gtm up`, which writes the compose file
 again from the installed CLI. Then run `gtm upgrade --check` to confirm which release your instance runs. Restoring a
 backup with `gtm restore` is the last resort, for data damaged by something other than the upgrade.
+`gtm upgrade --rollback <version> --yes` does the same swap with a read-only check first (`--rollback-check <version>`
+runs the check alone).
 
-Before you roll back from 0.3.2 to 0.3.1 or 0.3.0, read the runs with `enrichment.list_runs` and wait until no run is `queued` or `running`: 0.3.2 stores an unfinished enrichment run without a finish time, and the older release cannot read it, so its enrichment run listing fails. The rollback check does not warn about this on 0.3.2. A run whose worker stopped can stay `queued` or `running` until the next run of that record type starts, which first marks it failed. So if a run's `updatedAt` is more than 20 minutes old, start a new run of that record type with the worker running, wait for it to finish, read the list again, then roll back. From 0.3.3 this is fixed. If you already rolled back and the enrichment run listing fails, open an issue at https://github.com/ay-automate/gtmos-releases/issues with the message you see and the output of `gtm upgrade --check`.
+Before you roll back from 0.3.2 to 0.3.1 or 0.3.0, read the runs with `enrichment.list_runs` and wait until no run is `queued` or `running`: 0.3.2 stores an unfinished enrichment run without a finish time, and the older release cannot read it, so its enrichment run listing fails. The rollback check does not warn about this on 0.3.2. A run whose worker stopped can stay `queued` or `running` until the next run of that record type starts, which first marks it failed. So if a run's `updatedAt` is more than 20 minutes old, start a new run of that record type with the worker running, wait for it to finish, read the list again, then roll back. From 0.3.3 the rollback check refuses while such a run exists. If you already rolled back and the enrichment run listing fails, open an issue at https://github.com/ay-automate/gtmos-releases/issues with the message you see and the output of `gtm upgrade --check`.
 
 A configuration change is rolled back separately: `gtm rollback <kind> <key> --to-version <n> [--env <env>]` proposes
 it. See [Upgrade and roll back](https://ay-automate.github.io/gtmos-releases/operate/upgrade-and-rollback.html), and
 [Images and architectures](https://ay-automate.github.io/gtmos-releases/operate/images-and-architectures.html) for an arm64 host.
+
+> [!CHANGED] From 0.3.3
+> Moving to 0.3.3 runs ten migrations, all additive, and nothing is backfilled. One index on stored paid lookup
+> results is built without CONCURRENTLY, so upgrade at a quiet time when that history is large. Organizations on the
+> schema isolation tier get the new columns from a step that only `gtm upgrade` runs, never `gtm up`. CLI 0.3.3 moves
+> the owner password out of `.env` into the OS keychain or a sealed private file, and CLI 0.3.2 cannot read it there.
+> Going back to 0.3.2 is an image swap that nothing in the 0.3.3 data blocks. The full list is in the
+> [0.3.3 release notes](https://ay-automate.github.io/gtmos-releases/release-0.3.3.html).
 
 > [!CHANGED] From 0.3.2
 > Moving to 0.3.2 runs eight migrations, all additive. Enrichment over more than two records needs the worker on the
@@ -5975,7 +6187,7 @@ Video: [Tutorial: when something looks wrong](https://ay-automate.github.io/gtmo
 # Help
 
 > How to find the fix for a message you see in GTM OS: search by the words on screen, read the cause, and fix it in the console, by agent or by operation.
-> Written for GTM OS 0.3.2. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/help/
+> Written for GTM OS 0.3.3. Updated 2026-12-18. Web page: https://ay-automate.github.io/gtmos-releases/help/
 
 Help is organised by what you see on screen. Start with the exact words of the message.
 
@@ -6002,14 +6214,14 @@ Every troubleshooting entry has the same parts:
 2. **Why**: what causes it.
 3. **Fix it**: up to three ways. In the console (the page and the labels to click). By asking your coding agent in Claude Code or Codex (what to ask). With an operation over MCP or the `gtm` CLI.
 4. **Who can do it**: the role, and whether only a person may do it.
-5. A "From 0.3.2" box when the behaviour changed since 0.3.1, with what 0.3.1 does instead.
+5. A "From 0.3.3" box when the behaviour changed since 0.3.2, with what 0.3.2 does instead (and a "From 0.3.2" box for a change since 0.3.1).
 
 > [!NOTE]
 > Your coding agent can read, explain and propose. Approving, signing, executing, and loosening Dry Mode, an engine's mode or the AI hold are a person's steps. When an entry says "a person", the agent stops and asks you.
 
 ## Check your version {#check-your-version}
 
-Run `gtm --version` for the CLI and `gtm upgrade --check` for the instance. The CLI and the instance can be on different versions. Entries marked "From 0.3.2" describe 0.3.2 behaviour.
+Run `gtm --version` for the CLI and `gtm upgrade --check` for the instance. The CLI and the instance can be on different versions. Entries marked "From 0.3.3" describe 0.3.3 behaviour, and entries marked "From 0.3.2" describe behaviour since 0.3.2.
 
 ## Still stuck {#still-stuck}
 
@@ -6023,7 +6235,7 @@ Run `gtm --version` for the CLI and `gtm upgrade --check` for the instance. The 
 # Troubleshooting by message
 
 > Find the message GTM OS shows you, learn why it appears, and fix it in the console, through your coding agent, or with an operation.
-> Written for GTM OS 0.3.2. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/help/troubleshooting.html
+> Written for GTM OS 0.3.3. Updated 2026-12-18. Web page: https://ay-automate.github.io/gtmos-releases/help/troubleshooting.html
 
 Find the words you see on screen. Each entry says why it happens and gives up to three ways to fix it:
 in the console, by asking your coding agent (Claude Code or Codex), and with an operation over MCP or the `gtm` CLI.
@@ -6035,7 +6247,7 @@ It also says who is allowed to make the fix.
 > [!NOTE]
 > An agent can read, explain and propose. On its own authority it never approves, signs, executes, or loosens a safety switch. Those steps are a person's. The one exception is a limited right that the sole owner of a one-person organization can give one named agent: see [Approvals](#approvals).
 
-"From 0.3.2" boxes mark behaviour that changed since 0.3.1. If you still run 0.3.1, read the 0.3.1 note in that box. The open limits of each version are on [Known limits](https://ay-automate.github.io/gtmos-releases/help/known-limits.html).
+"From 0.3.3" boxes mark behaviour that changed since 0.3.2, and "From 0.3.2" boxes behaviour that changed since 0.3.1. If you still run the older version, read its note in that box. The open limits of each version are on [Known limits](https://ay-automate.github.io/gtmos-releases/help/known-limits.html).
 
 ## Definitions and going live {#definitions-and-going-live}
 
@@ -6136,7 +6348,7 @@ Two switches hold outward actions, and one setting holds AI calls. Turning one o
 | Organization Dry Mode | Settings > Safety > Dry Mode | `policy.set_dry_mode` | Owner or admin, signed in as a person. An agent can only turn it on: its "off" becomes a proposal. | "Held by organization-wide Dry Mode (the org switch, currently on)." A banner on every page. |
 | Each engine's own mode | Settings > Safety > Engines | `policy.engine_modes.set` | Owner or admin. An agent can set an engine dry at once: "live" from an agent becomes a proposal. | "Held by the `<Engine>` engine's own mode (`<key>` = dry), not by organization Dry Mode." |
 | Plays engine mode | Settings > Safety > Engines | `policy.engine_modes.set` with engine `plays` | Owner or admin. | "Held by the Lifecycle plays engine's own mode (plays = dry), which applies to every action a play takes; organization Dry Mode is not what holds it." |
-| Hold AI calls under Dry Mode | Settings > Safety > AI calls under Dry Mode | `policy.dry_mode.ai_hold.set` | Owner or admin, signed in as a person. Never an agent. | "`<what>` did not use the model: AI calls are held while Dry Mode is on (the AI hold). Nothing was sent to a provider." |
+| The AI hold, switch "AI calls are held while Dry Mode is on" | Settings > Safety > AI calls under Dry Mode | `policy.dry_mode.ai_hold.set` | Owner or admin, signed in as a person. Never an agent. | "`<what>` did not use the model: AI calls are held while Dry Mode is on (the AI hold). Nothing was sent to a provider." |
 
 Read the state at any time with `policy.dry_status`: one line per engine, which switch holds it, and how to change it.
 
@@ -6287,17 +6499,17 @@ Also: `An action cannot be approved by the identity that proposed it`
 
 **Who can do it:** owner or admin, signed in as a person.
 
-### You are the only member and a second person must approve every change {#only-member-second-person}
+### Only one person here can approve changes, and a second person must approve each one {#only-member-second-person}
 
-**Message:** `You are the only member and a second person must approve every change, so your own changes cannot be approved. Choose "I can approve my own changes" in Settings > Safety, or add a second owner or admin (gtm member add).`
+**Message:** `Only one person here can approve changes, and a second person must approve each one, so that person's own changes and their agents' changes cannot be approved. Invite a second owner or admin, or turn on "I can approve my own changes" in Settings > Safety.`
 
-**Why:** a one-person organization still uses the team setting. Nothing can be approved.
+**Why:** the organization uses the team setting ("A second person must approve"), but only one person in it is an owner or admin, the roles that approve. That person's own changes, and their agents' changes, wait for a second approver who does not exist yet. A new organization starts this way. Changes other members propose can still be approved by that person. Nothing changes by itself.
 
 **Fix it**
 
-- **Console:** Settings > Safety > Who can approve changes > "I can approve my own changes".
+- **Console:** the notice's "Open the setting" link, or Settings > Safety > Who can approve changes > "I can approve my own changes". Or invite a second owner or admin in Settings > Members.
 - **Ask your agent:** "Request self-approval for this organization." It records the request only.
-- **MCP or CLI:** a person runs `org.approval_policy.set` with `{"policy": "self_approval_allowed"}`. Or add a second owner or admin with `gtm member add`.
+- **MCP or CLI:** a person runs `org.approval_policy.set` with `{"policy": "self_approval_allowed"}`. Or add a second owner or admin with `gtm member add --email approver@example.com --password <password> --role admin` (without `--role admin` the new person is a member, who cannot approve).
 
 **Who can do it:** owner or admin, signed in as a person.
 
@@ -6383,7 +6595,7 @@ Over MCP or REST: `ActionApproval has expired` (code `CONFLICT`).
 
 ## Outreach and sending {#outreach-and-sending}
 
-A send goes out only when all of these hold: organization Dry Mode is off, the Outreach engine is live, the send has an activated lane with a mailbox, the draft passes its checks, and a person approved it. The [FAQ](https://ay-automate.github.io/gtmos-releases/help/faq.html#why-was-nothing-sent) walks through them in order.
+A send goes out only when all of these hold: organization Dry Mode is off, the Outreach engine is live, the send has an activated lane with a mailbox, the draft passes its checks, and the send was approved under your approval policy. The [FAQ](https://ay-automate.github.io/gtmos-releases/help/faq.html#why-was-nothing-sent) walks through them in order.
 
 ### This draft is not fit to send {#draft-not-fit-to-send}
 
@@ -6412,10 +6624,10 @@ Code `VALIDATION_FAILED`, with `blocked_draft_hygiene` in the details.
 - **Ask your agent:** "Fix the held drafts that need a fix." The agent can edit a draft (`outreach.edit_draft`) or write it again (`outreach.draft_personalized_message`). It cannot approve the send.
 - **MCP or CLI:** `outreach.lint_drafts` lists held drafts with their problems. Then `outreach.edit_draft`, and propose the send again.
 
-**Who can do it:** any member with the operate scope edits a draft. A person approves the send.
+**Who can do it:** any member with the operate scope edits a draft. The send is approved under your approval policy.
 
 > [!NOTE]
-> The "Needs a fix" badge in the console shows the template problems (placeholder text, merge tokens, punctuation, company name, Google claim) and queue problems (empty body, a greeting only, an archived recipient or one with no address, several open drafts for one person). The other problems in the table appear when the send is proposed. The check is a best-effort lint: it misses rephrasings, other languages and facts that are simply wrong. A person still reads every send.
+> The "Needs a fix" badge in the console shows the template problems (placeholder text, merge tokens, punctuation, company name, Google claim) and queue problems (empty body, a greeting only, an archived recipient or one with no address, several open drafts for one person). The other problems in the table appear when the send is proposed. The check is a best-effort lint: it misses rephrasings, other languages and facts that are simply wrong. Each send still waits for approval under the organization's approval policy.
 
 > [!CHANGED] From 0.3.2
 > These checks are new. In 0.3.1 such drafts could be proposed and approved.
@@ -6488,6 +6700,94 @@ Code `FORBIDDEN`, check `lane_required`.
 - **MCP or CLI:** activate the lane first with `gtm lane activate <laneKey> --env <environment id>` (the environment's id from `env.list`, not its key such as prod). It proposes the activation. A different person approves it.
 
 **Who can do it:** anyone with the build scope proposes the activation. A person approves.
+
+### This sequence needs a lane for some steps {#sequence-needs-lane}
+
+**Message:** `This sequence needs a LinkedIn lane for steps 2 and 4: give an activated lane of that channel (lanes.linkedin), then try again.` (or "an email lane for steps ...").
+
+Code `VALIDATION_FAILED`. In the console: "Needs a LinkedIn lane for steps 2 and 4. Those steps are held until one is set."
+
+**Why:** from 0.3.3 a sequence can mix email and LinkedIn steps and takes one sending lane per channel. Each step sends on the lane of its channel, so every channel its steps use needs an activated lane.
+
+**Fix it**
+
+- **Console:** open the sequence, "Sending lanes", "Change lanes", pick the "LinkedIn lane" (or "Email lane"), then "Save lanes". A lane marked "(not activated yet)" cannot be picked: an owner or admin activates it in Outreach > Sending lanes.
+- **Ask your agent:** "Bind an activated LinkedIn lane to this sequence." The agent calls `sequence.update` with `lanes.linkedin`.
+- **MCP or CLI:** `sequence.create` or `sequence.update` with `lanes: { email: { laneKey, environmentId, mailbox }, linkedin: { laneKey, environmentId } }`. Give `lane` or `lanes`, not both.
+
+**Who can do it:** anyone who builds sequences. Activating a lane is proposed and approved by a person.
+
+> [!CHANGED] From 0.3.3
+> New. On 0.3.2 a sequence has one lane, so it cannot mix email and LinkedIn steps.
+
+### The lane sends on another channel {#lane-sends-on-another-channel}
+
+**Message:** `lane "<laneKey>" sends on linkedin, not email: bind the message to an email lane` (or `... not LinkedIn -- bind the message to a LinkedIn lane`).
+
+Code `FORBIDDEN`, check `lane_channel`. On a sequence: `Lane "<laneKey>" sends on LinkedIn, not email: give it as lanes.linkedin, or pick an email lane for lanes.email.`
+
+**Why:** a lane belongs to one channel. From 0.3.3 a lane you choose at send time wins over the lane stamped on the draft, and a lane of the wrong channel is refused before anything is sent.
+
+**Fix it**
+
+- **Console:** pick a "Sending lane" of the message's channel, then propose the send again.
+- **Ask your agent:** "Send this draft on an email lane."
+- **MCP or CLI:** pass a `laneKey` of the right channel to `outreach.send_message`, or set the lane under the right channel key on the sequence.
+
+**Who can do it:** anyone who proposes sends.
+
+### LinkedIn sending is off until an owner or admin accepts the risk {#linkedin-risk-not-accepted}
+
+**Message:** `LinkedIn sending is high-risk (LinkedIn may restrict or ban automated accounts) and is off until an owner or admin accepts the risk for "<capability>".`
+
+Code `FORBIDDEN`, check `linkedin_high_risk_not_accepted`. On a sequence the step shows "Held".
+
+**Why:** LinkedIn may restrict or ban accounts that send automated messages, so a person decides once to take that risk. An agent cannot accept it.
+
+**Fix it**
+
+- **Console:** an owner or admin presses "Accept the LinkedIn risk" in Settings > Safety (High-risk channels), on the Unipile card in Integrations > Other, or in Outreach > Sending lanes, then "Accept the risk". It cannot be withdrawn. After it, each LinkedIn send follows your approval policy.
+- **Ask your agent:** "Where do I accept the LinkedIn risk?" It tells you where; it cannot accept it.
+- **MCP or CLI:** none for an agent: `broker.accept_high_risk` can only be performed by a person.
+
+**Who can do it:** an owner or admin, signed in as a person. Anyone else sees "Only an owner or admin can accept it. Ask an owner or admin."
+
+> [!CHANGED] From 0.3.3
+> On 0.3.2 the risk is accepted only in the Outreach Sending lanes panel, once a LinkedIn lane exists.
+
+### There is no custom field for a merge field {#merge-field-not-defined}
+
+**Message:** `{{custom.x}}: there is no custom field "x" on contacts -- create it first (Settings > Fields), or use a field that exists` (or "on companies" for `{{account.custom.x}}`).
+
+In the Steps editor: `{{custom.x}} is not a custom field on contacts yet -- create it first (Settings > Fields), or pick one from the list`.
+
+Also, on a held step: `step N: the contact has no value for the custom field "x", needed by the template (fill it in, or give the merge field a default in the step, e.g. {{custom.x|there}})`.
+
+**Why:** from 0.3.3 custom fields are merge fields. A field the workspace has not defined is refused before saving, and a contact with no value and no default is held, never sent with a gap.
+
+**Fix it**
+
+- **Console:** create the field in Settings > Fields, or pick one from the fields the Steps editor lists. For a held step, fill the value on the contact, or add a default such as `{{custom.city|there}}`.
+- **Ask your agent:** "Which contacts in this sequence have no value for the field `x`?"
+- **MCP or CLI:** fix the template in the sequence definition, then propose it again.
+
+**Who can do it:** anyone who edits sequences.
+
+### Not enrolled: no lawful basis on record {#no-lawful-basis-not-enrolled}
+
+**Message:** `No lawful basis on record, so this person was not enrolled. On the person's Consent tab, use Record consent to record consent or a legitimate interest, then enroll them.`
+
+In the console: "1 person enrolled. 2 skipped (2 have no lawful basis on record (record consent first))."
+
+**Why:** outreach needs consent or a legitimate interest on record for each person. The others in the same enroll are still enrolled.
+
+**Fix it**
+
+- **Console:** open the person, Consent tab, "Record consent", then enroll them again.
+- **Ask your agent:** "Which people were skipped for no lawful basis?"
+- **MCP or CLI:** record the consent, then enroll again.
+
+**Who can do it:** a person who may record consent for your organization.
 
 ### Email sends require a bound mailbox {#email-sends-require-a-bound-mailbox}
 
@@ -6714,13 +7014,13 @@ Also: `Only a human can verify or dispute a signal.`
 
 ### Web research is not connected, so nothing was scanned {#web-research-not-connected}
 
-**Message:** `Web research is not connected, so nothing was scanned and no sample data was saved. Connect looot in Settings > Connections to scan for signals.`
+**Message:** `Web research is not connected, so nothing was scanned and no sample data was saved. Connect looot in Integrations > Other to scan for signals.` (Before 0.3.3 it named an older page, Settings > Connections.)
 
 **Why:** the signal scan uses the looot data provider and finds no key for your organization.
 
 **Fix it**
 
-- **Console:** Integrations > Other > Looot card: paste your organization's looot key and click Test. The message names an older page: the key goes on Integrations > Other.
+- **Console:** Integrations > Other > Looot card: paste your organization's looot key and click Test.
 - **Ask your agent:** "Test the looot connection and tell me which key real calls use." From 0.3.2 the agent can run `connections.test` itself when its key holds connection.manage, and it reads which key real calls use from `instance.readiness` (`credentials`).
 - **MCP or CLI:** a person's `connections.test` result carries `resolver`: which key a real call uses (console connection, instance .env or missing) and whether it is usable.
 
@@ -6792,6 +7092,8 @@ And above the ranked list: `<n> accounts are marked other and not scored.`
 
 In the console: "Run queued", then Recent runs shows "`<n>` of `<N>`".
 
+From 0.3.3, a refresh or extra step run that cannot start says why: `Queued as run <id>, but it has not started: Enrichment refresh runs are switched off for this organization, so no worker takes this job. An owner or admin can switch them on in Settings > Worker. Nothing is looked up or spent until it runs.` (or that no worker is running, or that the worker is an older version). A run no worker starts within 20 minutes is closed: "No worker started this run within 20 minutes, so nothing was looked up or spent."
+
 **Why:** an enrichment run over more than 2 records is a background job. A worker on the same version must be running.
 
 **Fix it**
@@ -6814,6 +7116,25 @@ In the console: "Run queued", then Recent runs shows "`<n>` of `<N>`".
 **Fix it:** wait for that run, and read it with `enrichment.list_runs`. A run whose worker stopped is closed after 20 minutes with no heartbeat: "The worker stopped before the run finished. Results already stored are kept; start the run again to continue."
 
 **Who can do it:** any member with the operate scope.
+
+### A paid lookup with this idempotency key is in progress or used {#paid-lookup-idempotency-key}
+
+**Message:** `Operation "capability.acquire:<capability>" with this idempotency key is already in progress`
+
+Code `CONFLICT`, reason `idempotency_in_progress`. Also: `idempotency key already used for "<capability>" with different arguments` (reason `idempotency_key_args_mismatch`), and `idempotency key for "<capability>" was already used, and its stored record is past the provider-data retention period ...; nothing was submitted or charged` (reason `idempotency_record_expired`).
+
+**Why:** from 0.3.3 a paid lookup is not paid twice. A repeat with the same idempotency key replays the first answer at no cost (`replayed: true`, `costUsd: 0`) for 30 days. The same key while the first call still runs, or with other arguments, is refused, and nothing is charged.
+
+**Fix it**
+
+- **Console:** wait for the first lookup to finish, then run it again.
+- **Ask your agent:** "Retry after the first lookup finishes, with the same arguments." For a different request it uses a new key.
+- **MCP or CLI:** wait and retry with the same key to get the first result, or use a new idempotency key for a different request. After 30 days, use a new key.
+
+**Who can do it:** whoever made the call.
+
+> [!CHANGED] From 0.3.3
+> New. On 0.3.2 a repeated paid lookup with the same key is looked up and paid again.
 
 ### Headcount was not filled {#headcount-not-filled}
 
@@ -6880,6 +7201,22 @@ Code `FORBIDDEN`, reason `agent_denied_tool`.
 > [!CHANGED] From 0.3.2
 > An agent key that holds an app's grant can read that app's proven read-only tools even when it is labelled automation or developer tools (for example a CRM's pipeline stages). The people-data, enrichment, lead generation, prospecting, search, scraping, browser, HTTP and AI model categories stay closed. In 0.3.1 such reads were refused for apps labelled as marketing automation.
 
+### Unipile v2 has no DSN {#unipile-v2-has-no-dsn}
+
+**Message:** `Unipile v2 has no DSN: it uses one fixed address. Leave the DSN out, or choose Unipile v1.` (from the server: `... Remove the DSN, or choose Unipile v1 (API key and DSN).`)
+
+Also: `A Unipile v2 account id starts with acc_ (accounts copied from v1 get new ids). Copy it from the Unipile v2 dashboard.`
+
+**Why:** from 0.3.3 the Unipile card asks for the version first. v2 uses an API key only. v1 needs the API key and the DSN.
+
+**Fix it**
+
+- **Console:** on the Unipile card in Integrations > Other, choose "Unipile v2 (API key only)" and leave the DSN out, or choose "Unipile v1 (API key and DSN)". Use the key from the dashboard of the same version.
+- **Ask your agent:** "Which Unipile version is this connection?" Keys go in the console, never in chat.
+- **MCP or CLI:** none: a person enters the key.
+
+**Who can do it:** an owner or admin.
+
 ### Google Search Console is required for SEO & GEO {#gsc-required-for-seo-geo}
 
 **Message:** `Google Search Console is required for SEO & GEO -- no Search Console property is connected for this organization.`
@@ -6921,8 +7258,8 @@ Printed as `[gtm upgrade] upgrading to <version> needs gtm CLI <need> or newer (
 **Fix it**
 
 - **Console:** none. This runs on the machine that hosts GTM OS.
-- **Ask your agent:** "Check gtm upgrade --check and tell me which CLI I need."
-- **MCP or CLI:** `npm i -g @gtmos/cli@<need>`, then `gtm upgrade --check`, then `gtm upgrade`.
+- **Ask your agent:** "Explain this message and give me the commands to run." The agent explains it and gives you the commands. It cannot check for or start an update.
+- **MCP or CLI:** `npm i -g @gtmos/cli@<need>`, then `gtm upgrade --check`, then `gtm upgrade`. A person runs these on the machine; `instance.update.check` and `instance.update.request` (Settings > Updates) are for people only, never an agent.
 
 **Who can do it:** the person who runs the instance.
 
@@ -7005,14 +7342,19 @@ Members see: `Background work is off. Some tasks will wait until it is started.`
 
 **Message:** `WARNING: No readable <dump>.meta.json next to this backup: make sure the instance's GTMOS_MASTER_KEY is the key the backed-up data was sealed with.`
 
-**Why:** the `.meta.json` file beside a backup records which master key sealed it. Without it, or when it cannot be read, `gtm restore` cannot compare keys. It warns and goes on, also with `--yes`.
+Also, from 0.3.3, for a pre-upgrade backup: `WARNING: The <dump>.meta.json next to this backup does not record which master key sealed it (a backup taken by gtm upgrade 0.3.2 or earlier): make sure the instance's GTMOS_MASTER_KEY is the key the backed-up data was sealed with.`
+
+**Why:** the `.meta.json` file beside a backup records which master key sealed it. Without it, or when it cannot be read, `gtm restore` cannot compare keys before it starts. It warns and goes on, also with `--yes`, and checks the key once the data is restored.
 
 **Fix it**
 
-- **CLI:** on 0.3.2, run `gtm restore <file>` without `--yes`, and confirm only when you are sure `GTMOS_MASTER_KEY` in `.env` is the key the backed-up instance used. If the key then does not open the restored data, it exits with code 3 and the restored data stays in place: your previous database is kept as `gtmos_before_restore_<stamp>`, but it is not put back for you. From 0.3.3 it is put back in that case. If it happened, open an issue at https://github.com/ay-automate/gtmos-releases/issues with the message you see and the output of `gtm upgrade --check`.
+- **CLI:** make sure `GTMOS_MASTER_KEY` in `.env` is the key the backed-up instance used, then let the restore run. If that key cannot open the restored data, the restore is not kept: your previous database is put back and the apps start again, with exit code 3. See [KEY CHECK FAILED after a restore](#restore-key-check-failed).
 - Keep each backup's `.meta.json` with it when you copy it off the machine.
 
 **Who can do it:** the person who runs the instance.
+
+> [!CHANGED] From 0.3.3
+> A failed key check after such a restore puts your previous database back. On 0.3.2 the restored data stays in place and your previous database is only kept as `gtmos_before_restore_<stamp>`: on 0.3.2, restore such a file without `--yes`, and confirm only when you are sure of the key.
 
 ### Refusing an unattended restore with a mismatched master key {#restore-mismatched-master-key}
 
@@ -7020,14 +7362,12 @@ Members see: `Background work is off. Some tasks will wait until it is started.`
 
 Exit code 3. Before it: `WARNING: GTMOS_MASTER_KEY fingerprint <a> differs from the backup's <b>: restored credentials will NOT open with it.`
 
-On 0.3.2 the warning before it can instead say the backup was sealed with KEK provider "undefined". Then the file is the backup that `gtm upgrade` took before it started (`gtmos-pre-upgrade-<stamp>.dump`).
-
-**Why:** the backup never holds the master key. Your stored credentials are in it, sealed with the master key the backup was made with, and only that key opens them.
+**Why:** the backup never holds the master key. Stored credentials in it are sealed with the master key the backup was made with, so without that key a restore brings your data back but not your connections. The file is not encrypted and holds personal data: keep it private.
 
 **Fix it**
 
 - **MCP or CLI:** put the original `GTMOS_MASTER_KEY` in the instance `.env`, then run `gtm restore <file>` again. Use `--force-key-mismatch` only if you accept that every stored credential must be reconnected.
-- **The file is a `gtmos-pre-upgrade-<stamp>.dump` (0.3.2):** the upgrade wrote its `.meta.json` without the master key details, so `--yes` is refused on every 0.3.2 instance. Run `gtm restore <file>` without `--yes` and type the database name when asked. The refusal did not change your live database, and backups from `gtm backup` are not affected. From 0.3.3 this is fixed. See [Known limits](https://ay-automate.github.io/gtmos-releases/help/known-limits.html).
+- **A pre-upgrade backup and `KEK provider "undefined"`:** on gtm 0.3.2, a `gtmos-pre-upgrade-<stamp>.dump` is refused with `The backup was sealed with KEK provider "undefined"` even with the right key: that `.meta.json` records no key. Update the CLI (`npm i -g @gtmos/cli@latest`): from 0.3.3 such a backup is restored, and if the key check after the restore fails, your previous database is put back and the apps start again (exit code 3, see the next entry).
 
 **Who can do it:** the person who runs the instance.
 
@@ -7036,6 +7376,45 @@ On 0.3.2 the warning before it can instead say the backup was sealed with KEK pr
 
 > [!CHANGED] From 0.3.2
 > `gtm backup` and `gtm restore` are new.
+
+### KEY CHECK FAILED after a restore {#restore-key-check-failed}
+
+**Message:** `KEY CHECK FAILED: GTMOS_MASTER_KEY fingerprint <a> does NOT open this database's data keys; ...`
+
+Printed by `gtm restore` once the data is restored. Exit code 3.
+
+**Why:** the master key in the instance `.env` cannot open the stored credentials (connections, OAuth tokens, SSO) of the restored data. What happened depends on the backup:
+
+- Its `.meta.json` records no key (no `.meta.json`, or a pre-upgrade backup of `gtm upgrade` 0.3.2 or earlier): the restore was not kept. The new database was dropped, your previous database is back and the apps were started again. The last line says `The backup could not be read with this instance's master key` and `Your previous 'gtmos' is back as it was.`
+- Its `.meta.json` records the key, or you passed `--force-key-mismatch`: the restored data stays, the previous database is kept as `gtmos_before_restore_<stamp>`, and stored credentials cannot be opened. Start the apps yourself.
+
+**Fix it**
+
+- **MCP or CLI:** find the key the backup was made with: the `GTMOS_MASTER_KEY` in the `.env` the backed-up instance ran with (a pre-upgrade backup's `.meta.json` names that copy, `.env.pre-upgrade-<stamp>`, in `envBackup`), or the copy in your secret store. Put it in the instance `.env`, then run `gtm restore <file>` again. If that key is lost, `--force-key-mismatch` keeps the restored data, and every stored credential must be reconnected.
+
+**Who can do it:** the person who runs the instance.
+
+> [!CHANGED] From 0.3.3
+> A restore whose key could not be checked first (no key recorded) is put back when this check fails. On 0.3.2 the restored data stays with the apps stopped.
+
+### Rollback refused: an enrichment run is still queued or running {#rollback-refused-enrichment-run}
+
+**Message:** `Rollback to <version> refused: An enrichment run is still queued or running; wait for it to finish (or cancel it) before going back to <version>.`
+
+Printed by `gtm upgrade --rollback-check <version>` and `gtm upgrade --rollback <version> --yes` for a version from 0.2.5 to 0.3.1 (older releases have no list of enrichment runs). Exit code 1. No data is changed. `--rollback-check` changes nothing. `--rollback` refuses before it stops anything when it finds the run at its first check; when the run appears after it stopped api, worker, mcp and console, those services stay stopped, and the message tells you to start them again (`docker compose --env-file .env -f docker-compose.yml up -d`) so the run can finish.
+
+**Why:** since 0.3.2 an enrichment run is stored before it ends, with no end time yet. Releases 0.2.5 to 0.3.1 expect every run to have one, so their list of enrichment runs (the Enrichment page) would fail.
+
+**Fix it**
+
+- **Console:** wait until the run ends on the Enrichment page, then run the check again.
+- **Ask your agent:** "Which enrichment run is still running? Read enrichment.list_runs." The agent cannot cancel it.
+- **MCP or CLI:** a person (owner or admin) cancels a run that has not started yet with `jobs.cancel` and the job id from `jobs.queue`. A run whose worker stopped never ends on its own until another run of that kind starts: after 20 minutes without progress, run the `UPDATE ... enrichment_run ...` statement the refusal prints (it marks only those runs failed and keeps their results), then the check again.
+
+**Who can do it:** the person who runs the instance.
+
+> [!CHANGED] From 0.3.3
+> New. On 0.3.2 the rollback check does not look at enrichment runs: wait until none is `queued` or `running` yourself before you go back to 0.3.1 or 0.3.0.
 
 ### GTMOS_MASTER_KEY is required {#master-key-required}
 
@@ -7188,7 +7567,7 @@ Code `VALIDATION_FAILED`.
 # Frequently asked questions
 
 > Short answers to the questions people ask most when running GTM OS: definitions, Dry Mode, approvals, signals, scores, sends, keys and agents.
-> Written for GTM OS 0.3.2. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/help/faq.html
+> Written for GTM OS 0.3.3. Updated 2026-12-18. Web page: https://ay-automate.github.io/gtmos-releases/help/faq.html
 
 Short answers, each with the place to act. For a message you see on screen, use [Troubleshooting](https://ay-automate.github.io/gtmos-releases/help/troubleshooting.html).
 
@@ -7286,15 +7665,33 @@ After the stack restarts, wait until it is healthy. In Claude Code, type `/mcp`,
 
 REST bodies are flat. Send the operation's fields as the JSON body itself, not wrapped in `{"input": ...}`. From 0.3.2 every operation refuses unknown keys before anything runs. Read an operation's inputs with `gtm_describe` first.
 
+## LinkedIn through Unipile {#unipile}
+
+### Why is my DSN refused with Unipile v2? {#unipile-v2-no-dsn}
+
+Unipile v2 uses one fixed address, so a v2 connection has no DSN, and a DSN given with v2 is refused ("Unipile v2 has no DSN: it uses one fixed address."). On the Unipile card, choose "Unipile v2 (API key only)" and leave the DSN out. The DSN belongs to Unipile v1 only. On an instance, `UNIPILE_API_KEY` alone means v2; add `UNIPILE_DSN` for v1. New in 0.3.3: on 0.3.2 the card takes v1 only.
+
+### My Unipile v2 login does not open the v1 dashboard {#unipile-separate-logins}
+
+Unipile v1 and v2 are separate environments with separate sign-ups, logins and keys. Sign in to the dashboard of the version you chose. If you only have a v1 account, keep the v1 choice on the card, or sign up on v2 and create a key there.
+
+### Why does my Unipile key fail? {#unipile-key-fails}
+
+The test says the credential was rejected (401). A v1 key does not work on v2, and a v2 key does not work on v1. Check that the version chosen on the card matches the dashboard the key came from. Use an Account API key (a scoped one is best), never a Service Key.
+
+### How do I move LinkedIn accounts from v1 to v2? {#unipile-move-to-v2}
+
+Unipile's migration copies an account and gives it a new id that starts with `acc_`, and GTM OS refuses an id without it on a v2 connection. On the Unipile card, "Check accounts" lists each v1 seat with its matching new account, and "Propose the change" prepares the lane seat changes as an approval: a different person approves and runs it, then signs the new lane versions, and v1 keeps sending until then. Seats with no match, or two, are never changed. Copy the connection's own default account id from the v2 dashboard into the connection yourself.
+
 ## Running the instance {#running-the-instance}
 
 ### In what order do I upgrade? {#in-what-order-do-i-upgrade}
 
-Update the CLI first (`npm i -g @gtmos/cli@latest`), take a backup (`gtm backup`), then run `gtm upgrade`. The upgrade refuses when the CLI is older than the target and changes nothing. Its own backup is a verified database dump only: it does not copy the Docker volume or the master key. Keep your `.env` out of git and the master key apart from backups.
+Update the CLI first (`npm i -g @gtmos/cli@latest`), take a backup (`gtm backup`), then run `gtm upgrade` (for example `gtm upgrade --to 0.3.3 --yes`). From 0.3.3, with the updater service installed, the console banner shows these commands in this order. The upgrade refuses when the CLI is older than the target and changes nothing. Its own backup is a verified database dump only: it does not copy the Docker volume or the master key. Keep your `.env` out of git and the master key apart from backups.
 
 ### Will an upgrade touch my data? {#will-an-upgrade-touch-my-data}
 
-Release migrations are additive: new tables and columns, with their indexes and checks. The updater refuses any release whose migrations would drop, rename, retype, delete or overwrite data, so nothing you stored is dropped or rewritten. A failed upgrade rolls back by swapping the images back, never by restoring the database. After an upgrade to 0.3.2, the first rescan re-scores every scored account once.
+Release migrations are additive: new tables and columns, with their indexes and checks. The updater refuses any release whose migrations would drop, rename, retype, delete or overwrite data, so nothing you stored is dropped or rewritten. A failed upgrade rolls back by swapping the images back, never by restoring the database. An upgrade to 0.3.3 changes no stored row and backfills nothing; existing organizations keep their safety settings. After an upgrade to 0.3.2, the first rescan re-scores every scored account once.
 
 ### Why is my enrichment run "Queued"? {#why-is-my-enrichment-run-queued}
 
@@ -7306,129 +7703,187 @@ No worker is running, or the job kind is switched off. Open Settings > Worker: i
 
 ---
 
-# Known limits in 0.3.2
+# Known limits in 0.3.3
 
-> What GTM OS 0.3.2 does not do yet and what to do about it, plus the 0.3.1 problems that 0.3.2 fixes and their workarounds until you upgrade.
-> Written for GTM OS 0.3.2. Updated 2026-11-30. Web page: https://ay-automate.github.io/gtmos-releases/help/known-limits.html
+> What GTM OS 0.3.3 does not do yet and what to do about it, plus the 0.3.2 problems that 0.3.3 fixes and their workarounds until you upgrade.
+> Written for GTM OS 0.3.3. Updated 2026-12-18. Web page: https://ay-automate.github.io/gtmos-releases/help/known-limits.html
 
-This page lists what 0.3.2 does not do yet, and what to do about it. Last checked: 30 November 2026, against the current build. The second half lists problems of 0.3.1 that 0.3.2 fixes, with the workaround for 0.3.1 until you upgrade. Items are removed when they are fixed.
+This page lists what 0.3.3 does not do yet, and what to do about it. Last checked: 18 December 2026, against the 0.3.3 build. 0.3.3 is not released yet, so some items are limits of the build. The second half lists problems of 0.3.2 that 0.3.3 fixes, with the workaround for 0.3.2 until you upgrade. Items are removed when they are fixed.
 
-## Limits that remain in 0.3.2
+## Limits that remain in 0.3.3
 
-1. **Long operations beyond enrichment still run inside one 30 second transaction.**
-   Enrichment runs over more than two records are background jobs from 0.3.2. Other operations that do their work inside one call are not. Examples: `enrichment.refresh_stale`, `enrichment.run_steps`, the `job_change_detect` step of `enrich_contacts`, `identity_dq.scan_duplicates`, `identity_dq.quality_report`, `classification.sweep`, `canon.import`, `sync.completeness.run`, and `onboarding.launch` (a person's launch step). A large run can hit the limit and fail. The limit is `GTMOS_OPERATION_TX_TIMEOUT_MS`, 30000 by default.
+### Data, sends and spend
+
+1. **Long operations beyond enrichment runs still run inside one 30 second transaction.**
+   Enrichment runs over more than two records are background jobs from 0.3.2. From 0.3.3, `enrichment.refresh_stale`, `enrichment.run_steps` and the `job_change_detect` step of `enrich_contacts` over more than 2 records can also run as background jobs, when a worker runs that job kind and the kind is switched on in Settings > Worker ("Enrichment refresh runs", "Enrichment step runs"). Otherwise they run inside the call as before, and agents always run them inside the call. Other operations still do their work inside one call, for example `identity_dq.scan_duplicates`, `identity_dq.quality_report`, `classification.sweep`, `canon.import`, `sync.completeness.run` and `onboarding.launch` (a person's launch step). A large run can hit the limit and fail. The limit is `GTMOS_OPERATION_TX_TIMEOUT_MS`, 30000 by default.
    What to do: run these on small sets, read the result in the run log, and raise the limit only if you run your own instance and understand the load.
 
-2. **MCP reconnect after a restart is verified on Claude Code only.**
-   When the stack is recreated, the MCP server keeps no session, so the same key works again once the stack is healthy. In Claude Code, type `/mcp`, pick gtmos and reconnect. In other clients this has not been checked.
-   What to do: wait for the stack to be healthy, then reconnect. If the tools do not return, restart the coding agent. A 401 after a restart means the key was rotated or revoked.
+2. **Background enrichment refresh and step runs start switched off.**
+   They are off for every organization with a stored job policy until an owner or admin switches them on in Settings > Worker. That is every organization created since 0.3.2. Until then those runs work inside the call as before.
 
-3. **arm64 on real hardware is not confirmed.**
-   The images are built for linux/amd64 and linux/arm64. The emulation proof was done on the mcp image. See [Images and architectures](https://ay-automate.github.io/gtmos-releases/operate/images-and-architectures.html).
-   What to do: on an arm64 host, run the checks on that page and report what you see.
+3. **Stopping a sequence on a reply needs a reply GTM OS captured.**
+   Stopping on a reply applies only to a reply GTM OS captured and matched to the contact. Such a reply stops every sequence the contact is in, on email and LinkedIn alike; a sequence the contact joined after the reply is not stopped. A reply GTM OS does not capture, or cannot match to a contact, stops nothing.
 
-4. **Existing organizations keep their old headcount binding.**
-   The new rule that skips an account without a LinkedIn company URL is part of the blueprint. An organization that applied the blueprint earlier keeps the old binding.
-   What to do: re-apply the blueprint.
+4. **Skipped enrollments are counted, not named.**
+   When enrolling people in a sequence skips some of them (for example for no lawful basis on record), the reason shows only in a short notice that disappears, and skipped people are counted by reason, not named.
 
-5. **Signal strength can move.**
-   Repeated evidence of one kind is capped. An account that sat near the enrol (50) or alert (60) threshold on repeated evidence may no longer cross it.
+5. **The merge-field picker lists your own custom fields only.**
+   It lists your contact and company custom fields. Fields added by an installed package are not offered there.
 
-6. **Scores move once after the update.**
-   Signals age from the event date and the first rescan re-scores every scored account. Accounts with old events recorded recently may drop.
+6. **An agent's record edits count even when they fail.**
+   An agent's record edit under a "Let an agent edit records" permission counts against its record limit even when the edit fails or is still waiting.
 
-7. **Draft quality is a best-effort check.**
-   It misses rephrasings, other languages and facts that are simply wrong. Every send still needs a person.
+7. **Research status is a label.**
+   An agent can be allowed to change an account's research status. Nothing in GTM OS reads it to allow or block an action.
 
-8. **The subscription runner has honest limits.**
-   One computer's CLI login, the vendor's rate limits and terms, text only, refused under a residency or zero-retention rule. See [Subscription runner](https://ay-automate.github.io/gtmos-releases/operate/subscription-runner.html).
+8. **The cleanup windows for paid lookup data are fixed.**
+   The stored answer of a paid lookup is cleared after 30 days, and cached enrichment fields are deleted 7 days after they expire. Your organization's retention policy, including unlimited, does not change these windows.
 
-9. **Some text still says "Score engine".**
-    The console and the guides say Qualification. A few operation descriptions and the Score app label still say Score. The engine key and the `score.*` names do not change.
+9. **A timed-out async lookup can be submitted twice.**
+   An async lookup whose submit timed out after the provider had already accepted it can be submitted again under the same key.
 
-10. **Not in 0.3.2.**
-    The owner password out of `.env`, the re-index spend under Dry Mode, other messaging channels, and a console banner that says to update the CLI first. Upgrade the CLI first on your own, as in [Upgrade and rollback](https://ay-automate.github.io/gtmos-releases/operate/upgrade-and-rollback.html).
+10. **Keyword refreshes that differ only in letter case conflict.**
+    Refreshing keyword data again on the same day with the same keywords that differ only in letter case (for example after re-casing a tracked keyword) is refused with a conflict instead of reusing the earlier answer. Nothing is charged, the earlier data stays, and it works again the next day (UTC).
 
-11. **Not live-verified.**
-    Everything was tested against fake providers and automated tests. Not checked against real accounts or in a browser: visual checks of the new console pages, browser walks of the new pages, live Search Console and a live page crawl, the subscription runner against a real vendor CLI, a live Slack post from an agent, and a 24 hour soak.
+11. **Pausing the daily scan: the last write wins.**
+    If two people pause or edit the daily scan setting at the same moment, the last write wins.
 
-12. **A long draft body blocks the send.**
+12. **Touches due today for "me" leave out records nobody owns.**
+    The count of touches due today for "me" does not count accounts and contacts nobody owns.
+
+13. **Schema isolation tier: upgrade with `gtm upgrade`.**
+    If an organization is on the schema isolation tier, its own database schema gets the new columns from the step that `gtm upgrade` runs after the migrations.
+    What to do: upgrade with `gtm upgrade`, not by pulling images and running `gtm up`.
+
+### Connections, security and setup
+
+14. **Unipile v2 is not verified against a live key.**
+    The Unipile v1 to v2 mapping has been tested against recorded Unipile answers, not yet against a live v2 key.
+    What to do: review the proposed seat changes before you approve them.
+
+15. **LinkedIn post reads do not work through Unipile v2 yet.**
+
+16. **Some 0.3.3 paths are tested, not live.**
+    The Attio deal amount from a custom currency field, the "Accept the LinkedIn risk" control on the Messaging add-on card and on Outreach sending lanes, and a mixed email and LinkedIn sequence are covered by tests and fixtures, not live with a real Attio or Unipile account.
+
+17. **An owner can confirm their own passkey.**
+    An owner can confirm their own passkey from a second session. That is a second look, not an assurance.
+    What to do: when the workspace has another owner, let that owner confirm it.
+
+18. **The session token of `gtm login --instance` acts as you.**
+    The session token that `gtm login --instance` prints is still equivalent to the person.
+    What to do: give agents an agent key, not this token.
+
+19. **Settings > Updates still has "Update now".**
+    It asks the updater to install a version. The new banner has no upgrade button, but this page and its install flow are unchanged.
+    What to do: upgrade from the command line, CLI first, as in [Upgrade and roll back](https://ay-automate.github.io/gtmos-releases/operate/upgrade-and-rollback.html).
+
+20. **The Setup list does not show the LinkedIn risk yet.**
+    It lists the LinkedIn sender as an optional part; the risk state shows on the Unipile card and the Outreach lanes. Email drafts never need it.
+
+21. **The scoring card on Setup can be locked.**
+    It is locked, with the reason, for a model with more than 60 signals when an alternative group has signals both in the first 60 and after them.
+
+### Wording and layout
+
+22. **Two descriptions agents read are behind the product.**
+    The description agents read for `onboarding.first_win` says the path starts at a connected data source. The first milestones are a connected and tested AI model and a ready instance; the milestone list itself is right. Asking to re-draft a card that is waiting for approval says to edit the card, but a waiting card cannot be edited: decide it in Approvals first.
+
+23. **Who accepts the LinkedIn risk.**
+    The description agents read for the LinkedIn seats operation, the bundled messaging add-on skill and the bundled LinkedIn outreach skill say that an owner accepts the LinkedIn risk; an owner or an admin can accept it.
+
+24. **Some names still show.**
+    The detail of an action on the Actions page still shows its technical operation name (for example `outreach.draft_message`) in the Operation row and the audit line. The Members page calls the workspace name field "Organization name", where the rest of the console says workspace.
+
+25. **Layout on narrow or wide screens.**
+    On a 1280 px wide screen the Agents table scrolls sideways. Below 1280 px, the engine side panel opened as a sheet can show two scroll areas, one inside the other, when its LinkedIn section is open. On tablet and phone screens, some buttons and checkboxes on the Signal scan card are smaller than the recommended touch target. On a wide screen with the engine side panel open, the Plays table gives the Steps column more room than the play names.
+
+26. **The Setup page has no main landmark.**
+    On the Setup page, "Skip to main content" has no target yet. Engine pages and pages built on the page shell have one.
+
+### Carried over from 0.3.2
+
+27. **MCP reconnect after a restart is verified on Claude Code only.**
+    When the stack is recreated, the MCP server keeps no session, so the same key works again once the stack is healthy. In Claude Code, type `/mcp`, pick gtmos and reconnect. In other clients this has not been checked.
+    What to do: wait for the stack to be healthy, then reconnect. If the tools do not return, restart the coding agent. A 401 after a restart means the key was rotated or revoked.
+
+28. **arm64 on real hardware is not confirmed.**
+    The images are built for linux/amd64 and linux/arm64. The emulation proof was done on the mcp image. See [Images and architectures](https://ay-automate.github.io/gtmos-releases/operate/images-and-architectures.html).
+    What to do: on an arm64 host, run the checks on that page and report what you see.
+
+29. **Draft quality is a best-effort check.**
+    It misses rephrasings, other languages and facts that are simply wrong. Each send still waits for approval under your approval policy.
+
+30. **A long draft body blocks the send.**
     A first message body over 200 words is refused when its send is proposed. A body of 121 to 200 words only gets a warning. See [Outreach draft quality](https://ay-automate.github.io/gtmos-releases/engines/outreach-draft-quality.html).
     What to do: keep a first message to 120 words or fewer.
 
-13. **Bulk verify skips low-relevance signals without saying so.**
+31. **Bulk verify skips low-relevance signals without saying so.**
     Verifying several signals at once in Signals > Review skips web signals flagged low relevance, and the result does not count them as skipped for that reason.
     What to do: verify low-relevance signals one at a time.
 
-14. **The first-sync preview has no console page.**
+32. **The first-sync preview has no console page.**
     `crm.sync_preview`, which shows what the first CRM sync will do, is available over MCP and the REST API only.
     What to do: ask your coding agent to run it before the first sync.
 
-15. **Companies created from mailbox correspondents are prospects.**
+33. **Companies created from mailbox correspondents are prospects.**
     A company created from the people you email is marked prospect, so Qualification scores it until a person marks it other.
     What to do: review new companies from your mailbox and mark the ones you do not sell to as other.
 
-16. **The unknown-key error does not mention the flat body.**
-    In 0.3.2 an operation refuses an input key it does not know, with `VALIDATION_FAILED` and "Nothing ran". When you call the REST API with the fields wrapped in `{"input": ...}`, the error names the key `input` and does not say that the body must be flat.
-    What to do: send the operation's fields directly as the JSON body, with no `input` wrapper.
+34. **Some text still says "Score engine".**
+    The console and the guides say Qualification. A few operation descriptions (for example `score.kpis`) and the Score app label still say Score. The engine key and the `score.*` names do not change.
 
-17. **Some messages still name the old Connections page.**
-    In 0.3.2 a few product messages still say "Settings > Connections" or "Integrations > Connections", for example when the signal scan has no data provider. That page is now Integrations: AI models are on the Agents tab, and the data provider key and MCP servers are on the Other tab.
-    What to do: read those messages as Integrations.
-
-18. **A model step that times out is not cancelled on the network.**
-    In 0.3.2, when a model step times out, a late answer is refused so it cannot spend, but the HTTP request to the provider is not cancelled.
-    What to do: nothing. The late answer cannot spend.
-
-19. **The console worker buttons need the supervisor.**
-    In 0.3.2 the Start and Stop buttons in Settings > Worker work only when the install runs the worker supervisor (`GTMOS_WORKER_SUPERVISOR=1`). On a usual Docker install the page says the console cannot start or stop the worker.
+35. **The console worker buttons need the supervisor.**
+    The Start and Stop buttons in Settings > Worker work only when the install runs the worker supervisor (`GTMOS_WORKER_SUPERVISOR=1`). On a usual Docker install the page says the console cannot start or stop the worker.
     What to do: run `gtm worker start`, or the worker service of your install (`gtm up` starts it).
 
-20. **Restoring the backup that `gtm upgrade` took is refused with `--yes`.**
-    In 0.3.2 the backup that `gtm upgrade` takes before it starts (`backups/gtmos-pre-upgrade-<stamp>.dump`) is written without the master key details in its `.meta.json`. `gtm restore <file> --yes` reads that as a key mismatch and stops with exit code 3, on every 0.3.2 instance. The refusal changes nothing: your live database is as it was. Backups you take yourself with `gtm backup` are not affected. From 0.3.3 this is fixed.
-    What to do: restore that file without `--yes`. Run `gtm restore backups/gtmos-pre-upgrade-<stamp>.dump` and type the database name when asked. Before the prompt you see a warning that the backup was sealed with KEK provider "undefined": it comes from this limit. Keep the original `GTMOS_MASTER_KEY` in `.env`, as for any restore.
+36. **The subscription runner has honest limits.**
+    One computer's CLI login, the vendor's rate limits and terms, text only, refused under a residency or zero-retention rule. See [Subscription runner](https://ay-automate.github.io/gtmos-releases/operate/subscription-runner.html).
 
-21. **Rolling back while an enrichment run is unfinished breaks the run list on the older release.**
-    In 0.3.2 an enrichment run that is queued or running is stored without a finish time. 0.3.1 and 0.3.0 cannot read such a run, so after `gtm upgrade --rollback 0.3.1` (or `0.3.0`) their enrichment run listing fails. `gtm upgrade --rollback-check` does not warn about this on 0.3.2. From 0.3.3 this is fixed.
-    What to do: before you roll back, read the runs with `enrichment.list_runs` and wait until no run is `queued` or `running`. A run whose worker stopped can stay `queued` or `running` until the next run of that record type starts, which first marks it failed. So if a run's `updatedAt` is more than 20 minutes old, start a new run of that record type with the worker running, wait for it to finish, read the list again, then roll back. If you already rolled back and the enrichment run listing fails, open an issue at https://github.com/ay-automate/gtmos-releases/issues with the message you see and the output of `gtm upgrade --check`.
+37. **A model step timeout does not cancel the HTTP request.**
+    When a model step times out, the late call is refused at the model so it cannot spend, but the HTTP request to the provider runs until its own deadline.
 
-22. **`gtm restore --yes` does not stop for a backup without a readable `.meta.json`.**
-    In 0.3.2, when the `.meta.json` file next to a backup is missing or cannot be read, `gtm restore` cannot compare master keys. It shows a warning and goes on, also with `--yes`. If the master key in `.env` then does not open the restored data, it exits with code 3 and the restored data stays in place: your previous database is kept as `gtmos_before_restore_<stamp>`, but it is not put back for you. From 0.3.3, `gtm restore` puts your previous database back in that case.
-    What to do: restore such a backup without `--yes`. Read the warning, and confirm only when you are sure `GTMOS_MASTER_KEY` in `.env` is the key the backed-up instance used. Keep each backup's `.meta.json` with it when you copy it. If the key check fails after such a restore, open an issue at https://github.com/ay-automate/gtmos-releases/issues with the message you see and the output of `gtm upgrade --check`.
+## Problems of 0.3.2 that 0.3.3 fixes
 
-## Problems of 0.3.1 that 0.3.2 fixes
+If you run 0.3.2, these still apply to you until you upgrade.
 
-If you run 0.3.1, these still apply to you until you upgrade.
+1. **Restoring the backup that `gtm upgrade` took is refused with `--yes`.**
+   On 0.3.2 the backup that `gtm upgrade` takes before it starts (`backups/gtmos-pre-upgrade-<stamp>.dump`) is written without the master key details in its `.meta.json`. `gtm restore <file> --yes` reads that as a key mismatch and stops with exit code 3. The refusal changes nothing, and backups you take yourself with `gtm backup` are not affected. From 0.3.3 `gtm upgrade` records which master key its pre-upgrade backup needs, and restoring that backup with the right key is no longer refused.
+   Workaround on 0.3.2: restore that file without `--yes`. Run `gtm restore backups/gtmos-pre-upgrade-<stamp>.dump` and type the database name when asked. Before the prompt you see a warning that the backup was sealed with KEK provider "undefined": it comes from this limit. Keep the original `GTMOS_MASTER_KEY` in `.env`, as for any restore.
 
-1. **A key saved in the console is not used by the signal scan or the capability broker.**
-   The test button said OK, while a quote or a scan said not connected. Workaround on 0.3.1: put `LOOOT_TOKEN` in the instance env file as well as saving the console connection, then recreate the services (`docker compose up -d`) so `api`, `worker` and `mcp` read it. From 0.3.2 a console key alone is enough and needs no restart. The connection test says which key a real call uses, and the instance readiness check lists where each credential comes from.
+2. **A restore with no readable `.meta.json` keeps the restored data after a failed key check.**
+   On 0.3.2, when the `.meta.json` next to a backup is missing or cannot be read, `gtm restore` warns and goes on, also with `--yes`. If the master key in `.env` then does not open the restored data, it exits with code 3 and the restored data stays in place: your previous database is kept as `gtmos_before_restore_<stamp>`, but it is not put back for you. From 0.3.3 a restore whose key check fails is not kept: your previous database is put back and the apps start again. See [KEY CHECK FAILED after a restore](https://ay-automate.github.io/gtmos-releases/help/troubleshooting.html#restore-key-check-failed).
+   Workaround on 0.3.2: restore such a backup without `--yes`, and confirm only when you are sure `GTMOS_MASTER_KEY` in `.env` is the key the backed-up instance used. Keep each backup's `.meta.json` with it when you copy it.
 
-2. **Dry Mode messages named the wrong switch.**
-   On 0.3.1 many console and approval messages say "Dry Mode is on" even when only the engine's own mode holds the action. Organization Dry Mode off does not make engines live. Check Settings > Safety > Engines. See [Dry Mode and approvals](https://ay-automate.github.io/gtmos-releases/governance/dry-mode-and-approvals.html).
+3. **Rolling back while an enrichment run is unfinished breaks the run list on the older release.**
+   0.3.2 stores an enrichment run that is queued or running without a finish time. 0.3.1 and 0.3.0 cannot read such a run, so after a rollback to one of them their enrichment run listing fails, and on 0.3.2 the rollback check does not warn. From 0.3.3, `gtm upgrade --rollback-check` and `--rollback` refuse to go back to 0.2.5 to 0.3.1 while an enrichment run is queued or running, and print how to close a run whose worker stopped. See [Rollback refused](https://ay-automate.github.io/gtmos-releases/help/troubleshooting.html#rollback-refused-enrichment-run).
+   Workaround on 0.3.2: before you roll back, read the runs with `enrichment.list_runs` and wait until no run is `queued` or `running`. A run whose worker stopped can stay `queued` or `running` until the next run of that record type starts, which first marks it failed. So if a run's `updatedAt` is more than 20 minutes old, start a new run of that record type with the worker running, wait for it to finish, read the list again, then roll back.
 
-3. **An agent key could not read tools it was granted.**
-   For example the HubSpot pipeline stages were refused with `agent_denied_tool` and the text `its app is in the category "<category>"`. Workaround on 0.3.1: an owner or admin, signed in as a person, calls `integrations.tool_policy.set` for that tool with `allowAgents: true`, which a different person approves. The console cannot do this: its tool editor sets only the effect class and on or off. From 0.3.2 a key that holds an app's grant can read that app's read-only tools. Egress, search, scrape, model, enrichment and people-data categories stay denied.
+4. **The owner password is kept in `.env`.**
+   On 0.3.2, `gtm setup` writes the owner password (and a team's approver password) into the instance `.env` as `GTMOS_OWNER_PASSWORD` (and `GTMOS_APPROVER_PASSWORD`). From CLI 0.3.3 `gtm setup` keeps it in the OS keychain, or in a sealed private file where there is none, and `gtm up`, `gtm upgrade` and `gtm doctor` move an installed instance's password out of `.env`. To sign in to the console, run `gtm login --instance <dir> --as owner --reveal` at a terminal.
+   Workaround on 0.3.2: keep `.env` private and out of git.
 
-4. **Scanned signals did not show in the feed.**
-   A scan creates unverified signals. Under Strict they are held until a person verifies them on Signals > Review. On 0.3.1 an agent or MCP client sees an empty feed, so use the console. From 0.3.2 the feed and review queue list them for every caller.
+5. **A re-index can spend while Dry Mode is on.**
+   On 0.3.2, embeddings and search indexing are outside the Dry Mode hold. From 0.3.3 Dry Mode also holds search reindexing, so no embedding spend happens while it is on. Settings > Search index shows what is held. After you turn Dry Mode off, run the reindex yourself ("Reindex now") to do the held work. Definition changes in dev or staging no longer queue organization-wide reindex jobs.
 
-5. **The scan repeated the same 10 accounts.**
-   On 0.3.1 the same 10 repeat when you scan again on the same day. Workaround: name accounts with `accountIds` in `signals.scan_now`, or raise `maxAccounts` in the `signals.scan` flag. From 0.3.2 the scan rotates through your whole list.
+6. **A workspace set up before 0.3.2 keeps its old headcount binding.**
+   An organization that applied the blueprint before 0.3.2 keeps the older headcount lookup. From 0.3.3, `gtm blueprint refresh-check` says whether the lookup is current, an older shipped version, customized or absent, and `gtm blueprint refresh-propose` proposes the shipped version for a person to approve, sign and promote. Settings > Definitions shows "Older shipped version" with a "Propose update" button. A lookup that was changed by hand is never overwritten.
+   Workaround on 0.3.2: re-apply the blueprint.
 
-6. **Bulk enrichment timed out and lost the run.**
-   On 0.3.1 the whole run happens inside one 30 second transaction, `limit` was ignored, and a timeout could book cost without recording the run. An unknown input key was silently ignored, so a typo ran a paid call. Workaround on 0.3.1: enrich a handful, check the run log, never probe an operation with guessed keys, and read inputs with `gtm_describe`. From 0.3.2 runs over more than two records are background jobs, `limit` works, and unknown keys are refused with `VALIDATION_FAILED` and nothing runs.
+7. **Nothing in the console says to update the CLI first.**
+   From 0.3.3, when a newer release exists, owners and admins see one console banner that names the version and the commands in order (`npm i -g @gtmos/cli@latest`, `gtm backup`, `gtm upgrade --to <version>`), and a restart checklist shows once after an upgrade.
+   Workaround on 0.3.2: update the CLI first on your own, as in [Upgrade and roll back](https://ay-automate.github.io/gtmos-releases/operate/upgrade-and-rollback.html).
 
-7. **The first-win checklist stayed unticked.**
-   On 0.3.1 an item completed through Integrations, or before the checklist existed, could stay unticked. From 0.3.2 the data-source item and most others tick from the current state.
+8. **The unknown-key error does not mention the flat body.**
+   On 0.3.2, when you call the REST API with the fields wrapped in `{"input": ...}`, the error names the key `input` and does not say that the body must be flat. From 0.3.3 it says that REST bodies are flat.
+   Workaround on 0.3.2: send the operation's fields directly as the JSON body, with no `input` wrapper.
 
-8. **"No data source has been connected yet" while a CRM is live.**
-   On 0.3.1 this appeared when the CRM was connected through Integrations > Apps. Check Integrations > Apps and run Sync now. From 0.3.2 these count as connected.
-
-9. **A signal with an unreadable date lost its date.**
-   On 0.3.1 `signals.record` dropped an `occurredAt` it could not read, without a word, and the signal aged from its observed time instead of the event date. Workaround on 0.3.1: always send a real ISO date. From 0.3.2 an unreadable date, a date before 1990-01-01 or a date more than 24 hours ahead is refused with `VALIDATION_FAILED`.
+9. **Some messages still name the old Connections page.**
+   On 0.3.2 a few product messages still say "Settings > Connections" or "Integrations > Connections", for example when the signal scan has no data provider. From 0.3.3 they point to Integrations.
+   Workaround on 0.3.2: read those messages as Integrations: AI models are on the Agents tab, and the data provider key and MCP servers are on the Other tab.
 
 ## If something goes wrong
 
-- **Your problem is not listed.** Check Known limits on the [0.3.2 release page](https://ay-automate.github.io/gtmos-releases/release-0.3.2.html), then open an issue at https://github.com/ay-automate/gtmos-releases/issues with the message you saw and the version from `gtm upgrade --check`.
-- **A call returns `VALIDATION_FAILED` "unknown key" after the upgrade.** Your script sends a key the operation does not have. Drop it. Send the fields directly as the JSON body, with no `input` wrapper.
+- **Your problem is not listed.** Check Known limits on the [0.3.3 release page](https://ay-automate.github.io/gtmos-releases/release-0.3.3.html), then open an issue at https://github.com/ay-automate/gtmos-releases/issues with the message you saw and the version from `gtm upgrade --check`.
+- **A call returns `VALIDATION_FAILED` "unknown key".** Your script sends a key the operation does not have. Drop it. Send the fields directly as the JSON body, with no `input` wrapper.
 - **A long operation fails with a timeout.** See item 1 above. Run it on a smaller set.
