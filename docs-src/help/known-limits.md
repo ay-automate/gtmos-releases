@@ -68,7 +68,7 @@ This page lists what 0.3.3 does not do yet, and what to do about it. Last checke
 17. **LinkedIn post reads do not work through Unipile v2 yet.**
 
 18. **Some 0.3.3 paths are tested, not live.**
-    The Attio deal amount from a custom currency field, the "Accept the LinkedIn risk" control on the Messaging add-on card and on Outreach sending lanes, and a mixed email and LinkedIn sequence are covered by tests and fixtures, not live with a real Attio or Unipile account.
+    The Attio deal amount from a custom currency field, the "Accept the LinkedIn risk" control on the Messaging add-on card and on Outreach sending lanes, and a mixed email and LinkedIn sequence are covered by tests and fixtures, not live with a real Attio or Unipile account. The "Accept the LinkedIn risk" control is one shared control. Tests render it in Settings > Safety and on the Messaging add-on card. No test renders the Outreach > Sending lanes panel with it, and the release check had no LinkedIn lane to check it live there.
 
 19. **An owner can confirm their own passkey.**
     An owner can confirm their own passkey from a second session. That is a second look, not an assurance.
