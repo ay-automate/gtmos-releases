@@ -44,7 +44,7 @@ A new organization starts with organization Dry Mode on and every engine dry: en
 
 This is the one-person path. At the end you have a running GTM OS, one AI model, the looot data provider, a first signal scan over 10 accounts and one signal you checked and verified yourself. Nothing is sent to anyone along the way: engines stay dry.
 
-Before you start, check [what you need](https://ay-automate.github.io/gtmos-releases/start/#what-you-need): Docker running, Node.js 22 or later, Claude Code, an AI model key or subscription, and a looot API key. Pages are written for 0.3.3, which is not released yet. Where 0.3.2 behaves differently, a "From 0.3.3" box says so, and a "From 0.3.2" box says what 0.3.1 does.
+Before you start, check [what you need](https://ay-automate.github.io/gtmos-releases/start/#what-you-need): Docker running, Node.js 22 or later, Claude Code, an AI model key or subscription, and a looot API key. Pages are written for 0.3.3. Where 0.3.2 behaves differently, a "From 0.3.3" box says so, and a "From 0.3.2" box says what 0.3.1 does.
 
 ## 1. Install the CLI {#step-1-install-the-cli}
 
@@ -199,7 +199,7 @@ Do these steps in this order. Each one has three parts: **What to do** (in the c
 
 Two rules hold in every step. Your agent never handles a secret: it sends you to the page that takes the key. And by default your agent proposes while a person approves, signs, and loosens a safety switch.
 
-Console paths read like Settings > Safety. Labels are in quotes. Pages are written for 0.3.3, which is not released yet. A "From 0.3.3" box says what 0.3.2 does instead, and a "From 0.3.2" box what 0.3.1 does instead.
+Console paths read like Settings > Safety. Labels are in quotes. Pages are written for 0.3.3. A "From 0.3.3" box says what 0.3.2 does instead, and a "From 0.3.2" box what 0.3.1 does instead.
 
 > [!CHANGED] From 0.3.2
 > Setup is one rail of eight items: Welcome, Connect your AI, Your company, Starting point, Connect your data, Your definitions, Rules and people, Build and launch. In 0.3.1 the rail reads AI model, Welcome, Connect your data, Your definitions, Rules and who approves what, The build, First motion and 90 days.
@@ -560,7 +560,7 @@ If you promise a client exclusivity, set it in Settings > Exclusivity: the organ
 > Move an instance to a new GTM OS version: update the CLI first, rehearse, upgrade with --yes, and roll back by swapping images if it fails.
 > Written for GTM OS 0.3.3. Updated 2026-12-18. Web page: https://ay-automate.github.io/gtmos-releases/operate/upgrade-and-rollback.html
 
-To move a GTM OS instance to 0.3.3, update the CLI first, take a backup with `gtm backup`, then run `gtm upgrade`. The updater takes and checks a database backup of its own before it changes anything, and a failed upgrade goes back by swapping the images. This page covers moving from 0.3.2 to 0.3.3. 0.3.3 is not released yet: the commands below name it so you can rehearse, but do not run the real upgrade until the release date is announced. From an older release, `gtm upgrade --check` shows the path the signed release list plans, and every hop is a full guarded upgrade; read "Before you upgrade" on the release page of each release you skip.
+To move a GTM OS instance to 0.3.3, update the CLI first, take a backup with `gtm backup`, then run `gtm upgrade`. The updater takes and checks a database backup of its own before it changes anything, and a failed upgrade goes back by swapping the images. This page covers moving from 0.3.2 to 0.3.3. From an older release, `gtm upgrade --check` shows the path the signed release list plans, and every hop is a full guarded upgrade; read "Before you upgrade" on the release page of each release you skip.
 
 An upgrade never removes or rewrites your data. 0.3.3 has 10 migrations, all additive: nullable or defaulted columns, one table for passkeys, one index, two widened checks that accept new values, and a trigger that writes the safety settings for new organizations. No existing row is changed or deleted, and nothing is backfilled. The updater refuses any release whose migrations would drop, rename, retype, delete or overwrite data, and there is no override.
 
@@ -1661,7 +1661,8 @@ Goal: install an instance and connect an agent workspace without `/setup-gtmos`.
 - **Dry Mode holds search reindexing,** so no embedding spend happens while it is on. See [Dry Mode](#dry-mode).
 - **Safer upgrades:** the console banner names the commands in order, the upgrade ends with a restart checklist, the owner password leaves `.env`, and `gtm restore` puts your previous database back when the key check fails. See [Moving to 0.3.3 from 0.3.2](#upgrade-033).
 
-Full notes: [GTM OS 0.3.3](https://ay-automate.github.io/gtmos-releases/release-0.3.3.html). 0.3.3 is not released yet.
+Full notes: [GTM OS 0.3.3](https://ay-automate.github.io/gtmos-releases/release-0.3.3.html).
+
 ### What changed in 0.3.2 {#whats-new-032}
 
 - **Engines.** [Signals](#e-hot) is its own engine, first in Engines. The Score engine is shown as [Qualification](#e-score). Outreach, SEO & GEO, Enrichment, Routing, Plays and Performance Ads are Today and Results pages with sub-tabs, and Merges is one page. Old engine addresses open the matching Today or Results page.
@@ -3427,7 +3428,7 @@ GTM OS user guide for 0.3.3. Your project holds more detail in `docs/gtmos/` (re
 
 GTM OS is a self-hosted platform that holds your go-to-market data in one typed model, runs the work through engines, and lets people and AI agents operate all of it through one governed interface. This page explains how it is built and how it behaves, for GTM teams and for engineers. The [user guide](https://ay-automate.github.io/gtmos-releases/user-guide.html) covers daily work in the console. The [GTM engineer guide](https://ay-automate.github.io/gtmos-releases/gtm-engineer-guide.html) covers install, configuration and operations step by step.
 
-Written for GTM OS 0.3.3, which is not released yet. The 0.3.1 and 0.3.2 changes are folded in here: see the [0.3.1 release notes](https://ay-automate.github.io/gtmos-releases/release-0.3.1.html) and the [0.3.2 release notes](https://ay-automate.github.io/gtmos-releases/release-0.3.2.html). For 0.3.3, the [user guide](https://ay-automate.github.io/gtmos-releases/user-guide.html#whats-new-033) lists what changed, [Before you upgrade to 0.3.3](#before-you-upgrade) says what to read first, and the [0.3.3 release notes](https://ay-automate.github.io/gtmos-releases/release-0.3.3.html) have the full list. When this page and a live instance disagree, the live registry (`gtm_describe`) wins.
+Written for GTM OS 0.3.3. The 0.3.1 and 0.3.2 changes are folded in here: see the [0.3.1 release notes](https://ay-automate.github.io/gtmos-releases/release-0.3.1.html) and the [0.3.2 release notes](https://ay-automate.github.io/gtmos-releases/release-0.3.2.html). For 0.3.3, the [user guide](https://ay-automate.github.io/gtmos-releases/user-guide.html#whats-new-033) lists what changed, [Before you upgrade to 0.3.3](#before-you-upgrade) says what to read first, and the [0.3.3 release notes](https://ay-automate.github.io/gtmos-releases/release-0.3.3.html) have the full list. When this page and a live instance disagree, the live registry (`gtm_describe`) wins.
 
 ## What GTM OS is {#what}
 
@@ -7708,7 +7709,7 @@ No worker is running, or the job kind is switched off. Open Settings > Worker: i
 > What GTM OS 0.3.3 does not do yet and what to do about it, plus the 0.3.2 problems that 0.3.3 fixes and their workarounds until you upgrade.
 > Written for GTM OS 0.3.3. Updated 2026-12-18. Web page: https://ay-automate.github.io/gtmos-releases/help/known-limits.html
 
-This page lists what 0.3.3 does not do yet, and what to do about it. Last checked: 18 December 2026, against the 0.3.3 build. 0.3.3 is not released yet, so some items are limits of the build. The second half lists problems of 0.3.2 that 0.3.3 fixes, with the workaround for 0.3.2 until you upgrade. Items are removed when they are fixed.
+This page lists what 0.3.3 does not do yet, and what to do about it. Last checked: 18 December 2026, against the 0.3.3 build. The second half lists problems of 0.3.2 that 0.3.3 fixes, with the workaround for 0.3.2 until you upgrade. Items are removed when they are fixed.
 
 ## Limits that remain in 0.3.3
 

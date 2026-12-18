@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-18T15:53:14.537Z",
-  "expiresAt": "2027-03-18T15:53:14.537Z",
+  "generatedAt": "2026-12-18T15:53:16.581Z",
+  "expiresAt": "2027-03-18T15:53:16.581Z",
   "channels": {
     "beta": "0.3.3",
-    "stable": "0.3.2"
+    "stable": "0.3.3"
   },
   "releases": [
     {
       "version": "0.3.3",
-      "date": "2026-12-18T15:53:14.537Z",
-      "channel": "beta",
+      "date": "2026-12-18T15:53:16.581Z",
+      "channel": "stable",
       "security": false,
       "summary": "GTM OS 0.3.3: safe defaults for new workspaces, mixed email and LinkedIn sequences, an Approver seat and passkeys",
       "notesUrl": "https://ay-automate.github.io/gtmos-releases/release-0.3.3.html",

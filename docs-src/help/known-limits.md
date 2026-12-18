@@ -6,7 +6,7 @@ order: 40
 nav: Known limits
 updated: 2026-12-18
 ---
-This page lists what 0.3.3 does not do yet, and what to do about it. Last checked: 18 December 2026, against the 0.3.3 build. <!-- release-status:start -->0.3.3 is not released yet, so some items are limits of the build. <!-- release-status:end -->The second half lists problems of 0.3.2 that 0.3.3 fixes, with the workaround for 0.3.2 until you upgrade. Items are removed when they are fixed.
+This page lists what 0.3.3 does not do yet, and what to do about it. Last checked: 18 December 2026, against the 0.3.3 build. The second half lists problems of 0.3.2 that 0.3.3 fixes, with the workaround for 0.3.2 until you upgrade. Items are removed when they are fixed.
 
 ## Limits that remain in 0.3.3
 

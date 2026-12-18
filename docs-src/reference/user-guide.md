@@ -220,7 +220,7 @@ Goal: install an instance and connect an agent workspace without `/setup-gtmos`.
 - **Dry Mode holds search reindexing,** so no embedding spend happens while it is on. See [Dry Mode](#dry-mode).
 - **Safer upgrades:** the console banner names the commands in order, the upgrade ends with a restart checklist, the owner password leaves `.env`, and `gtm restore` puts your previous database back when the key check fails. See [Moving to 0.3.3 from 0.3.2](#upgrade-033).
 
-Full notes: [GTM OS 0.3.3](../release-0.3.3.html).<!-- release-status:start --> 0.3.3 is not released yet.<!-- release-status:end -->
+Full notes: [GTM OS 0.3.3](../release-0.3.3.html).
 
 ### What changed in 0.3.2 {#whats-new-032}
 

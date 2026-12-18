@@ -11,7 +11,7 @@ output: product-documentation.html
 
 GTM OS is a self-hosted platform that holds your go-to-market data in one typed model, runs the work through engines, and lets people and AI agents operate all of it through one governed interface. This page explains how it is built and how it behaves, for GTM teams and for engineers. The [user guide](user-guide.md) covers daily work in the console. The [GTM engineer guide](engineer-guide.md) covers install, configuration and operations step by step.
 
-Written for GTM OS 0.3.3<!-- release-status:start -->, which is not released yet<!-- release-status:end -->. The 0.3.1 and 0.3.2 changes are folded in here: see the [0.3.1 release notes](../release-0.3.1.html) and the [0.3.2 release notes](../release-0.3.2.html). For 0.3.3, the [user guide](user-guide.md#whats-new-033) lists what changed, [Before you upgrade to 0.3.3](#before-you-upgrade) says what to read first, and the [0.3.3 release notes](../release-0.3.3.html) have the full list. When this page and a live instance disagree, the live registry (`gtm_describe`) wins.
+Written for GTM OS 0.3.3. The 0.3.1 and 0.3.2 changes are folded in here: see the [0.3.1 release notes](../release-0.3.1.html) and the [0.3.2 release notes](../release-0.3.2.html). For 0.3.3, the [user guide](user-guide.md#whats-new-033) lists what changed, [Before you upgrade to 0.3.3](#before-you-upgrade) says what to read first, and the [0.3.3 release notes](../release-0.3.3.html) have the full list. When this page and a live instance disagree, the live registry (`gtm_describe`) wins.
 
 ## What GTM OS is {#what}
 

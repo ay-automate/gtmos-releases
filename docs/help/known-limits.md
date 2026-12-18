@@ -3,7 +3,7 @@
 > What GTM OS 0.3.3 does not do yet and what to do about it, plus the 0.3.2 problems that 0.3.3 fixes and their workarounds until you upgrade.
 > Written for GTM OS 0.3.3. Updated 2026-12-18. Web page: https://ay-automate.github.io/gtmos-releases/help/known-limits.html
 
-This page lists what 0.3.3 does not do yet, and what to do about it. Last checked: 18 December 2026, against the 0.3.3 build. 0.3.3 is not released yet, so some items are limits of the build. The second half lists problems of 0.3.2 that 0.3.3 fixes, with the workaround for 0.3.2 until you upgrade. Items are removed when they are fixed.
+This page lists what 0.3.3 does not do yet, and what to do about it. Last checked: 18 December 2026, against the 0.3.3 build. The second half lists problems of 0.3.2 that 0.3.3 fixes, with the workaround for 0.3.2 until you upgrade. Items are removed when they are fixed.
 
 ## Limits that remain in 0.3.3
 

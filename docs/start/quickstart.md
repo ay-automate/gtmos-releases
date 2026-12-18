@@ -5,7 +5,7 @@
 
 This is the one-person path. At the end you have a running GTM OS, one AI model, the looot data provider, a first signal scan over 10 accounts and one signal you checked and verified yourself. Nothing is sent to anyone along the way: engines stay dry.
 
-Before you start, check [what you need](https://ay-automate.github.io/gtmos-releases/start/#what-you-need): Docker running, Node.js 22 or later, Claude Code, an AI model key or subscription, and a looot API key. Pages are written for 0.3.3, which is not released yet. Where 0.3.2 behaves differently, a "From 0.3.3" box says so, and a "From 0.3.2" box says what 0.3.1 does.
+Before you start, check [what you need](https://ay-automate.github.io/gtmos-releases/start/#what-you-need): Docker running, Node.js 22 or later, Claude Code, an AI model key or subscription, and a looot API key. Pages are written for 0.3.3. Where 0.3.2 behaves differently, a "From 0.3.3" box says so, and a "From 0.3.2" box says what 0.3.1 does.
 
 ## 1. Install the CLI {#step-1-install-the-cli}
 

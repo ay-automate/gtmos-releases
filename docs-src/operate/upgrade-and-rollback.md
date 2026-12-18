@@ -7,7 +7,7 @@ nav: Upgrade and roll back
 schema: howto
 updated: 2026-12-18
 ---
-To move a GTM OS instance to 0.3.3, update the CLI first, take a backup with `gtm backup`, then run `gtm upgrade`. The updater takes and checks a database backup of its own before it changes anything, and a failed upgrade goes back by swapping the images. This page covers moving from 0.3.2 to 0.3.3.<!-- release-status:start --> 0.3.3 is not released yet: the commands below name it so you can rehearse, but do not run the real upgrade until the release date is announced.<!-- release-status:end --> From an older release, `gtm upgrade --check` shows the path the signed release list plans, and every hop is a full guarded upgrade; read "Before you upgrade" on the release page of each release you skip.
+To move a GTM OS instance to 0.3.3, update the CLI first, take a backup with `gtm backup`, then run `gtm upgrade`. The updater takes and checks a database backup of its own before it changes anything, and a failed upgrade goes back by swapping the images. This page covers moving from 0.3.2 to 0.3.3. From an older release, `gtm upgrade --check` shows the path the signed release list plans, and every hop is a full guarded upgrade; read "Before you upgrade" on the release page of each release you skip.
 
 An upgrade never removes or rewrites your data. 0.3.3 has 10 migrations, all additive: nullable or defaulted columns, one table for passkeys, one index, two widened checks that accept new values, and a trigger that writes the safety settings for new organizations. No existing row is changed or deleted, and nothing is backfilled. The updater refuses any release whose migrations would drop, rename, retype, delete or overwrite data, and there is no override.
 
